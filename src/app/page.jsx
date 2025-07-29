@@ -72,17 +72,17 @@ function MainComponent() {
       name: "Bole Bulbula",
     services: [
   "Caesarian Section",
+  "Obstetric Ultrasound",
+  "Labor and Delivery",
+  "Family Planning",
   "The Outpatient Department (OPD)",
   "Ante Natal Care and Post Natal Service",
   "Cervical Cancer Screening and Pediatric",
   "Maternity and Children Health Care Service",
   "Internal Medicine & MCH Specialty Center",
-  "Advanced and Basic Life Support Ambulance Service",
-  "Family Planning",
-  "Labor and Delivery",
-  "Obstetric Ultrasound",
-  "Inpatient Care Services",
-  "Laboratory Services",
+  "Ambulance Service",
+  "Inpatient Care ",
+  "Laboratory ",
   "Pharmacy"
 ],
       doctors: [
