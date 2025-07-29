@@ -717,12 +717,12 @@ function MainComponent() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center space-x-4 mb-2 md:mb-0">
             <img
-              src="https://ucarecdn.com/f0a60953-46d2-4980-b95b-feab98f2e46b/-/format/auto/"
-              alt="Washington Healthcare Logo"
-              className="w-12 h-12 md:w-16 md:h-16 hover:scale-105 transition-transform duration-300"
+              src="/assets/logo.webp"
+              alt="Logo"
+              className="w-14 h-13 md:w-16 md:h-16 hover:scale-105 transition-transform duration-300"
             />
             <div className="hidden md:block">
-              <h1 className="text-xl font-bold">Washington Medical Center</h1>
+              <h1 className="text-xl font-bold">Washington Healthcare</h1>
               <p className="text-sm opacity-90">Leaders and Partners in Healthcare</p>
             </div>
           </div>
