@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React from 'react';
 function MainComponent() {
   const [currentPage, setCurrentPage] = React.useState("home");
   const [selectedBranch, setSelectedBranch] = React.useState(null);
@@ -33,15 +33,23 @@ function MainComponent() {
   });
 
   const branches = {
-    "bole-rewanda": {
-      name: "Bole Rewanda",
-      services: [
-        "General Medicine",
-        "Surgery",
-        "Emergency Care",
-        "Radiology",
-        "Laboratory Services",
-      ],
+    "bole-rwanda": {
+      name: "Bole Rwanda",
+ services: [
+  "Dialysis ",
+  "Emergency ",
+  "Inpatient Care",
+  "Outpatient Department",
+  "General Internal Medicine",
+  "Intensive Care Unit (ICU)",
+  "Diagnostic Imaging",
+  "Laboratory Services",
+  "Pharmacy",
+  "Ambulance service",
+  "Obstetrics and Gynecology Services",
+  "Patient Rooms"
+],
+
       doctors: [
         {
           name: "Dr. Alemayehu Tadesse",
@@ -62,13 +70,21 @@ function MainComponent() {
     },
     "bole-bulbula": {
       name: "Bole Bulbula",
-      services: [
-        "Maternity Care",
-        "Pediatrics",
-        "Neonatal Care",
-        "Family Planning",
-        "Child Vaccination",
-      ],
+    services: [
+  "Caesarian Section",
+  "The Outpatient Department (OPD)",
+  "Ante Natal Care and Post Natal Service",
+  "Cervical Cancer Screening and Pediatric",
+  "Maternity and Children Health Care Service",
+  "Internal Medicine & MCH Specialty Center",
+  "Advanced and Basic Life Support Ambulance Service",
+  "Family Planning",
+  "Labor and Delivery",
+  "Obstetric Ultrasound",
+  "Inpatient Care Services",
+  "Laboratory Services",
+  "Pharmacy"
+],
       doctors: [
         {
           name: "Dr. Meron Asefa",
@@ -87,8 +103,8 @@ function MainComponent() {
         },
       ],
     },
-    beshale: {
-      name: "Beshale",
+    "gurd-sholla": {
+      name: "Gurd Sholla",
       services: [
         "General Medicine",
         "Cardiology",
@@ -259,7 +275,7 @@ function MainComponent() {
     const message = userMessage.toLowerCase();
 
     if (message.includes("emergency") || message.includes("urgent")) {
-      return "🚨 For emergencies, please call +251-911-123456 immediately or visit your nearest hospital. Our emergency services are available 24/7 at all branches.";
+      return "🚨 For emergencies, please call 6511 immediately or visit your nearest hospital. Our emergency services are available 24/7 at all branches.";
     }
 
     if (message.includes("appointment") || message.includes("book")) {
@@ -275,7 +291,7 @@ function MainComponent() {
     }
 
     if (message.includes("services") || message.includes("treatment")) {
-      return "🏥 We offer comprehensive medical services across our three branches:\n• Bole Rewanda: General Medicine, Surgery, Emergency Care\n• Bole Bulbula: Maternity Care, Pediatrics, Neonatal Care\n• Beshale: Cardiology, Orthopedics, Physiotherapy\n\nWhich service interests you?";
+      return "🏥 We offer comprehensive medical services across our three branches:\n• Bole Rwanda: General Medicine, Surgery, Emergency Care\n• Bole Bulbula: Maternity Care, Pediatrics, Neonatal Care\n• Gurd Sholla: Cardiology, Orthopedics, Physiotherapy\n\nWhich service interests you?";
     }
 
     if (
@@ -283,7 +299,7 @@ function MainComponent() {
       message.includes("branch") ||
       message.includes("address")
     ) {
-      return "📍 We have three convenient locations:\n• Bole Rewanda: +251-911-111111\n• Bole Bulbula: +251-911-222222\n• Beshale: +251-911-333333\n\nWhich branch would you like to visit?";
+      return "📍 We have three convenient locations:\n• Bole Rwanda: +251-911-111111\n• Bole Bulbula: +251-911-222222\n• Gurd Sholla: +251-911-333333\n\nWhich branch would you like to visit?";
     }
 
     if (message.includes("doctor") || message.includes("specialist")) {
@@ -474,7 +490,7 @@ function MainComponent() {
               </button>
             </div>
             <p className="text-xs text-gray-500 mt-2 text-center">
-              ⚠️ For medical emergencies, call +251-911-123456
+              ⚠️ For medical emergencies, call 6511
             </p>
           </div>
         </div>
@@ -581,9 +597,9 @@ function MainComponent() {
               className="w-full border border-gray-300 rounded px-3 py-2"
             >
               <option value="">Select Branch</option>
-              <option value="bole-rewanda">Bole Rewanda</option>
+              <option value="bole-rwanda">Bole Rwanda</option>
               <option value="bole-bulbula">Bole Bulbula</option>
-              <option value="beshale">Beshale</option>
+              <option value="gurd-sholla">Gurd Sholla</option>
             </select>
           </div>
 
@@ -714,12 +730,9 @@ function MainComponent() {
             <div className="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-6">
               <div className="flex items-center space-x-2">
                 <i className="fas fa-phone text-red-400"></i>
-                <span>Emergency: 6511</span>
+                <span>info: 6511</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <i className="fas fa-info-circle text-blue-400"></i>
-                <span>Info: +251-911-654321</span>
-              </div>
+            
             </div>
             <div className="flex items-center space-x-4">
               <a
@@ -790,11 +803,11 @@ function MainComponent() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 text-center">
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold mb-2">15+</div>
+              <div className="text-4xl font-bold mb-2">10+</div>
               <div className="text-lg opacity-90">Years of Excellence</div>
             </div>
             <div className="transform hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold mb-2">50,000+</div>
+              <div className="text-4xl font-bold mb-2">1 Million +</div>
               <div className="text-lg opacity-90">Patients Served</div>
             </div>
             <div className="transform hover:scale-105 transition-transform duration-300">
@@ -830,7 +843,7 @@ function MainComponent() {
               <p className="text-gray-600 mb-4 leading-relaxed">
                 24/7 Emergency services available with immediate response
               </p>
-              <p className="text-[#A181A] font-bold text-lg">+251-911-123456</p>
+              <p className="text-[#A181A] font-bold text-lg">6511</p>
             </div>
 
             <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-l-4 border-[#1C603B]">
@@ -1053,7 +1066,7 @@ function MainComponent() {
               <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
                 <i className="fas fa-map-marker-alt text-white text-xl"></i>
               </div>
-              <h4 className="font-bold mb-3 text-xl">Bole Rewanda</h4>
+              <h4 className="font-bold mb-3 text-xl">Bole Rwanda</h4>
               <p className="mb-2">+251-911-111111</p>
               <p className="text-sm opacity-90">
                 bole.rewanda@washmedcenter.et
@@ -1073,9 +1086,9 @@ function MainComponent() {
               <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
                 <i className="fas fa-map-marker-alt text-white text-xl"></i>
               </div>
-              <h4 className="font-bold mb-3 text-xl">Beshale</h4>
+              <h4 className="font-bold mb-3 text-xl">Gurd Sholla</h4>
               <p className="mb-2">+251-911-333333</p>
-              <p className="text-sm opacity-90">beshale@washmedcenter.et</p>
+              <p className="text-sm opacity-90">Gurd Sholla@washmedcenter.et</p>
             </div>
           </div>
         </div>
@@ -1230,12 +1243,12 @@ function MainComponent() {
                 Specialized Maternity and Pediatric Care Center
               </p>
             )}
-            {selectedBranch === "bole-rewanda" && (
+            {selectedBranch === "bole-rwanda" && (
               <p className="text-lg mb-6">
                 Comprehensive General Medical Services
               </p>
             )}
-            {selectedBranch === "beshale" && (
+            {selectedBranch === "gurd-sholla" && (
               <p className="text-lg mb-6">
                 Advanced Cardiac and Orthopedic Care
               </p>

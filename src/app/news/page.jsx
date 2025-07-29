@@ -61,7 +61,7 @@ function MainComponent() {
       id: 2,
       title: "Washington Medical Center Opens New Cardiac Wing",
       excerpt:
-        "Our state-of-the-art cardiac facility at Beshale branch is now operational, featuring advanced equipment and specialized care units.",
+        "Our state-of-the-art cardiac facility at Gurd Sholla branch is now operational, featuring advanced equipment and specialized care units.",
       category: "hospital-updates",
       author: "Hospital Administration",
       date: "2025-01-24",
@@ -85,7 +85,7 @@ function MainComponent() {
       id: 4,
       title: "Sarah's Journey: From Emergency to Recovery",
       excerpt:
-        "A mother's inspiring story of recovery after emergency surgery at our Bole Rewanda branch, highlighting our emergency care excellence.",
+        "A mother's inspiring story of recovery after emergency surgery at our Bole Rwanda branch, highlighting our emergency care excellence.",
       category: "patient-stories",
       author: "Sarah Alemayehu",
       date: "2025-01-22",
