@@ -723,14 +723,14 @@ function MainComponent() {
             />
             <div className="hidden md:block">
               <h1 className="text-xl font-bold">Washington Medical Center</h1>
-              <p className="text-sm opacity-90">Excellence in Healthcare</p>
+              <p className="text-sm opacity-90">Leaders and Partners in Healthcare</p>
             </div>
           </div>
           <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm">
             <div className="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-6">
               <div className="flex items-center space-x-2">
                 <i className="fas fa-phone text-red-400"></i>
-                <span>info: 6511</span>
+                <span>Info: 6511</span>
               </div>
             
             </div>
