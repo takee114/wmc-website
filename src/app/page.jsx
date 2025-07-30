@@ -475,8 +475,8 @@ function MainComponent() {
   );
 
   const renderHomePage = () => (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="min-h-screen ">
+      {/* <Navbar /> */}
       <Hero />
       <HeroDetails />
       <FeaturedServices />
