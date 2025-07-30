@@ -12,9 +12,7 @@ const Navbar = () => {
           />
           <div className="hidden md:block">
             <h1 className="text-xl font-bold">Washington Healthcare</h1>
-            <p className="text-sm opacity-90">
-              Leaders and Partners in Healthcare
-            </p>
+            <p className="text-sm opacity-90"></p>
           </div>
         </div>
         <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm">
