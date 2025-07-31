@@ -1,13 +1,13 @@
 "use client";
-
 import Branches from "@/components/branches";
 import Chatbot from "@/components/Chatbot";
 import FeaturedServices from "@/components/FeaturedServices";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import Chatbot from "@/components/Chatbot";
+import Header from "@/components/Header";
 import HeroDetails from "@/components/HeroDetails";
 import Leadership from "@/components/Leadership";
-import Navbar from "@/components/Navbar";
 import { useState } from "react";
 function MainComponent() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -474,8 +474,7 @@ function MainComponent() {
   );
 
   const renderHomePage = () => (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="min-h-screen ">
       <Hero />
       <HeroDetails />
       <FeaturedServices />
@@ -749,17 +748,15 @@ function MainComponent() {
     </div>
   );
 
-  if (currentPage === "doctors") {
-    return renderDoctorsPage();
-  }
-  if (currentPage === "branches") {
-    return renderBranchesPage();
-  }
-  if (currentPage === "branch") {
-    return renderBranchPage();
-  }
-
-  return renderHomePage();
+  return (
+    <>
+      <Header />
+      {currentPage === "doctors" && renderDoctorsPage()}
+      {currentPage === "branches" && renderBranchesPage()}
+      {currentPage === "branch" && renderBranchPage()}
+      {currentPage === "home" && renderHomePage()}
+    </>
+  );
 }
 
 export default MainComponent;
