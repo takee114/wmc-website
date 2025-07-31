@@ -1,15 +1,14 @@
 "use client";
-
-import React from "react";
-import { useState } from "react";
 import Branches from "@/components/branches";
-import HeroDetails from "@/components/HeroDetails";
+import Chatbot from "@/components/Chatbot";
 import FeaturedServices from "@/components/FeaturedServices";
-import Leadership from "@/components/Leadership";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Chatbot from "@/components/Chatbot";
 import Header from "@/components/Header";
+import HeroDetails from "@/components/HeroDetails";
+import Leadership from "@/components/Leadership";
+import { useState } from "react";
 function MainComponent() {
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedBranch, setSelectedBranch] = useState(null);
@@ -479,247 +478,90 @@ function MainComponent() {
       <Hero />
       <HeroDetails />
       <FeaturedServices />
-      <Branches />
+      <div id="branches">
+        <Branches />
+      </div>
       <Leadership />
       <Footer />
       <Chatbot />
-      {/* <section className="py-20 px-4 bg-gradient-to-r from-[#1362A1] to-[#0A3161] text-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold mb-4">Contact Us</h3>
-            <p className="text-lg opacity-90">
-              Get in touch with any of our branches
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
-              <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
-                <i className="fas fa-map-marker-alt text-white text-xl"></i>
-              </div>
-              <h4 className="font-bold mb-3 text-xl">Bole Rwanda</h4>
-              <p className="mb-2">+251-911-111111</p>
-              <p className="text-sm opacity-90">
-                bole.rewanda@washmedcenter.et
-              </p>
-            </div>
-            <div className="text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
-              <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
-                <i className="fas fa-map-marker-alt text-white text-xl"></i>
-              </div>
-              <h4 className="font-bold mb-3 text-xl">Bole Bulbula</h4>
-              <p className="mb-2">+251-911-222222</p>
-              <p className="text-sm opacity-90">
-                bole.bulbula@washmedcenter.et
-              </p>
-            </div>
-            <div className="text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300">
-              <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
-                <i className="fas fa-map-marker-alt text-white text-xl"></i>
-              </div>
-              <h4 className="font-bold mb-3 text-xl">Gurd Sholla</h4>
-              <p className="mb-2">+251-911-333333</p>
-              <p className="text-sm opacity-90">Gurd Sholla@washmedcenter.et</p>
-            </div>
-          </div>
-        </div>
-      </section> */}
     </div>
   );
 
-  const renderBranchesPage = () => (
-    <div className="min-h-screen bg-white">
-      <header className="bg-[#0A3161] text-white py-4 px-4">
-        <div className="max-w-6xl mx-auto flex justify-between items-center">
-          <h1 className="text-2xl font-bold">Our Branches</h1>
-          <button
-            onClick={() => setCurrentPage("home")}
-            className="bg-[#A181A] hover:bg-[#8A181A] px-4 py-2 rounded transition-colors"
-          >
-            Back to Home
-          </button>
-        </div>
-      </header>
+  // const renderBranchesPage = () => (
+  //   <div className="min-h-screen bg-white">
+  //     <header className="bg-[#0A3161] text-white py-4 px-4">
+  //       <div className="max-w-6xl mx-auto flex justify-between items-center">
+  //         <h1 className="text-2xl font-bold">Our Branches</h1>
+  //         <button
+  //           onClick={() => setCurrentPage("home")}
+  //           className="bg-[#A181A] hover:bg-[#8A181A] px-4 py-2 rounded transition-colors"
+  //         >
+  //           Back to Home
+  //         </button>
+  //       </div>
+  //     </header>
 
-      <div className="py-12 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid gap-8">
-            {Object.entries(branches).map(([key, branch]) => (
-              <div
-                key={key}
-                className="bg-white border-2 border-[#1362A1] rounded-lg p-8"
-              >
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-                  <h2 className="text-2xl font-bold text-[#0A3161] mb-4 md:mb-0">
-                    {branch.name}
-                  </h2>
-                  <button
-                    onClick={() => {
-                      setSelectedBranch(key);
-                      setCurrentPage("branch");
-                    }}
-                    className="bg-[#1C603B] hover:bg-[#28965B] text-white px-6 py-2 rounded-lg transition-colors"
-                  >
-                    Visit Branch
-                  </button>
-                </div>
+  //     <div className="py-12 px-4">
+  //       <div className="max-w-6xl mx-auto">
+  //         <div className="grid gap-8">
+  //           {Object.entries(branches).map(([key, branch]) => (
+  //             <div
+  //               key={key}
+  //               className="bg-white border-2 border-[#1362A1] rounded-lg p-8"
+  //             >
+  //               <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+  //                 <h2 className="text-2xl font-bold text-[#0A3161] mb-4 md:mb-0">
+  //                   {branch.name}
+  //                 </h2>
+  //                 <button
+  //                   onClick={() => {
+  //                     setSelectedBranch(key);
+  //                     setCurrentPage("branch");
+  //                   }}
+  //                   className="bg-[#1C603B] hover:bg-[#28965B] text-white px-6 py-2 rounded-lg transition-colors"
+  //                 >
+  //                   Visit Branch
+  //                 </button>
+  //               </div>
 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <h3 className="font-bold text-[#A181A] mb-3">
-                      Services Offered:
-                    </h3>
-                    <ul className="space-y-2">
-                      {branch.services.map((service, idx) => (
-                        <li key={idx} className="text-gray-700">
-                          • {service}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+  //               <div className="grid md:grid-cols-2 gap-6">
+  //                 <div>
+  //                   <h3 className="font-bold text-[#A181A] mb-3">
+  //                     Services Offered:
+  //                   </h3>
+  //                   <ul className="space-y-2">
+  //                     {branch.services.map((service, idx) => (
+  //                       <li key={idx} className="text-gray-700">
+  //                         • {service}
+  //                       </li>
+  //                     ))}
+  //                   </ul>
+  //                 </div>
 
-                  <div>
-                    <h3 className="font-bold text-[#A181A] mb-3">
-                      Medical Staff:
-                    </h3>
-                    <div className="space-y-2">
-                      {branch.doctors.slice(0, 2).map((doctor, idx) => (
-                        <div key={idx} className="text-gray-700">
-                          <span className="font-semibold">{doctor.name}</span> -{" "}
-                          {doctor.specialty}
-                        </div>
-                      ))}
-                      <p className="text-sm text-gray-500">
-                        + more specialists available
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  const renderBranchPage = () => {
-    const branch = branches[selectedBranch];
-    if (!branch) return null;
-
-    return (
-      <div className="min-h-screen bg-white">
-        <header className="bg-[#0A3161] text-white py-4 px-4">
-          <div className="max-w-6xl mx-auto flex justify-between items-center">
-            <div className="flex items-center space-x-4">
-              <img
-                src="https://ucarecdn.com/f0a60953-46d2-4980-b95b-feab98f2e46b/-/format/auto/"
-                alt="Washington Healthcare Logo"
-                className="w-10 h-10 md:w-12 md:h-12"
-              />
-              <h1 className="text-2xl font-bold">{branch.name} Branch</h1>
-            </div>
-            <div className="flex space-x-2">
-              <button
-                onClick={() => setCurrentPage("branches")}
-                className="bg-[#1362A1] hover:bg-[#0A3161] px-4 py-2 rounded transition-colors"
-              >
-                All Branches
-              </button>
-              <button
-                onClick={() => setCurrentPage("home")}
-                className="bg-[#A181A] hover:bg-[#8A181A] px-4 py-2 rounded transition-colors"
-              >
-                Home
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <section className="bg-gradient-to-r from-[#1C603B] to-[#28965B] text-white py-12 px-4">
-          <div className="max-w-6xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              {branch.name}
-            </h2>
-            {selectedBranch === "bole-bulbula" && (
-              <p className="text-lg mb-6">
-                Specialized Maternity and Pediatric Care Center
-              </p>
-            )}
-            {selectedBranch === "bole-rwanda" && (
-              <p className="text-lg mb-6">
-                Comprehensive General Medical Services
-              </p>
-            )}
-            {selectedBranch === "gurd-sholla" && (
-              <p className="text-lg mb-6">
-                Advanced Cardiac and Orthopedic Care
-              </p>
-            )}
-          </div>
-        </section>
-
-        <section className="py-12 px-4">
-          <div className="max-w-6xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-[#0A3161]">
-              Our Services
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {branch.services.map((service, idx) => (
-                <div
-                  key={idx}
-                  className="bg-[#FFFFF] border-2 border-[#1362A1] rounded-lg p-6 text-center hover:shadow-lg transition-shadow"
-                >
-                  <div className="w-16 h-16 bg-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i className="fas fa-heartbeat text-white text-2xl"></i>
-                  </div>
-                  <h4 className="font-bold text-[#0A3161] mb-2">{service}</h4>
-                  <p className="text-gray-600 text-sm">
-                    Professional {service.toLowerCase()} services with
-                    experienced medical staff
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-12 px-4 bg-[#FFFFF]">
-          <div className="max-w-6xl mx-auto">
-            <h3 className="text-2xl font-bold text-center mb-8 text-[#0A3161]">
-              Our Medical Team
-            </h3>
-            <div className="grid md:grid-cols-3 gap-8">
-              {branch.doctors.map((doctor, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border-2 border-[#1362A1] rounded-lg p-6 text-center"
-                >
-                  <div className="w-20 h-20 bg-[#A181A] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i className="fas fa-user-md text-white text-2xl"></i>
-                  </div>
-                  <h3 className="text-xl font-bold text-[#0A3161] mb-2">
-                    {doctor.name}
-                  </h3>
-                  <p className="text-[#1C603B] font-semibold mb-2">
-                    {doctor.specialty}
-                  </p>
-                  <p className="text-gray-600 mb-4">
-                    {doctor.experience} experience
-                  </p>
-                  <div className="mb-4">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-[#1362A1]/10 text-[#1362A1] font-medium">
-                      <i className="fas fa-map-marker-alt mr-1"></i>
-                      {doctor.branch}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-    );
-  };
+  //                 <div>
+  //                   <h3 className="font-bold text-[#A181A] mb-3">
+  //                     Medical Staff:
+  //                   </h3>
+  //                   <div className="space-y-2">
+  //                     {branch.doctors.slice(0, 2).map((doctor, idx) => (
+  //                       <div key={idx} className="text-gray-700">
+  //                         <span className="font-semibold">{doctor.name}</span> -{" "}
+  //                         {doctor.specialty}
+  //                       </div>
+  //                     ))}
+  //                     <p className="text-sm text-gray-500">
+  //                       + more specialists available
+  //                     </p>
+  //                   </div>
+  //                 </div>
+  //               </div>
+  //             </div>
+  //           ))}
+  //         </div>
+  //       </div>
+  //     </div>
+  //   </div>
+  // );
 
   const renderDoctorsPage = () => (
     <div className="min-h-screen bg-white">

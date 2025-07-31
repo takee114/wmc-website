@@ -1,6 +1,7 @@
 "use client";
 import Footer from "@/components/Footer";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation"; // For Next.js 13+ app directory
 
 function MainComponent() {
   const [currentCategory, setCurrentCategory] = useState("all");
@@ -12,8 +13,11 @@ function MainComponent() {
   const [imagesLoaded, setImagesLoaded] = useState({});
   const articlesPerPage = 6;
 
+  const searchParams = useSearchParams();
+  const categoryTabsRef = useRef(null);
+
   // Debounce search term
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
       setCurrentPage(1);
@@ -23,11 +27,33 @@ function MainComponent() {
   }, [searchTerm]);
 
   // Loading state for category/search changes
-  React.useEffect(() => {
+  useEffect(() => {
     setIsLoading(true);
     const timer = setTimeout(() => setIsLoading(false), 400);
     return () => clearTimeout(timer);
   }, [currentCategory, debouncedSearchTerm]);
+
+  useEffect(() => {
+    const urlCategory = searchParams.get("category");
+    if (
+      urlCategory &&
+      [
+        "health-tips",
+        "medical-news",
+        "hospital-updates",
+        "patient-stories",
+      ].includes(urlCategory)
+    ) {
+      setCurrentCategory(urlCategory);
+      // Scroll to category tabs after setting category
+      setTimeout(() => {
+        categoryTabsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }, 100); // Delay to ensure DOM is ready
+    }
+  }, [searchParams]);
 
   const categories = [
     { id: "all", name: "All Articles", icon: "fas fa-newspaper" },
@@ -369,7 +395,10 @@ function MainComponent() {
       )}
 
       {/* Category Filter */}
-      <section className="py-6 md:py-8 px-4 bg-white border-b border-gray-200">
+      <section
+        className="py-6 md:py-8 px-4 bg-white border-b border-gray-200"
+        ref={categoryTabsRef}
+      >
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-wrap justify-center gap-2 md:gap-4">
             {categories.map((category) => (
