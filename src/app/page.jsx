@@ -7,9 +7,9 @@ import HeroDetails from "@/components/HeroDetails";
 import FeaturedServices from "@/components/FeaturedServices";
 import Leadership from "@/components/Leadership";
 import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Chatbot from "@/components/Chatbot";
+import Header from "@/components/Header";
 function MainComponent() {
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedBranch, setSelectedBranch] = useState(null);
@@ -476,7 +476,6 @@ function MainComponent() {
 
   const renderHomePage = () => (
     <div className="min-h-screen ">
-      {/* <Navbar /> */}
       <Hero />
       <HeroDetails />
       <FeaturedServices />
@@ -907,17 +906,15 @@ function MainComponent() {
     </div>
   );
 
-  if (currentPage === "doctors") {
-    return renderDoctorsPage();
-  }
-  if (currentPage === "branches") {
-    return renderBranchesPage();
-  }
-  if (currentPage === "branch") {
-    return renderBranchPage();
-  }
-
-  return renderHomePage();
+  return (
+    <>
+      <Header />
+      {currentPage === "doctors" && renderDoctorsPage()}
+      {currentPage === "branches" && renderBranchesPage()}
+      {currentPage === "branch" && renderBranchPage()}
+      {currentPage === "home" && renderHomePage()}
+    </>
+  );
 }
 
 export default MainComponent;

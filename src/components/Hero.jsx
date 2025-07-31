@@ -6,41 +6,6 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen bg-cover bg-center bg-no-repeat">
-      <header className="bg-ref-500 bg-opacity-0 text-white py-4 px-4  z-10 sticky top-0">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center space-x-4 mb-2 md:mb-0">
-            <img
-              src="/assets/logo.webp"
-              alt="Logo"
-              className="w-14 h-13 md:w-16 md:h-16 hover:scale-105 transition-transform duration-300"
-            />
-            <div className="hidden md:block">
-              <h1 className="text-xl font-bold">Washington Healthcare</h1>
-              <p className="text-sm opacity-90"></p>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm">
-            <div className="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-6">
-              <div className="flex items-center space-x-2">
-                <i className="fas fa-phone text-red-400"></i>
-                <span>Info: 6511</span>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4">
-              <a
-                href="/news"
-                className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center space-x-2"
-              >
-                <i className="fas fa-newspaper"></i>
-                <span>News & Blog</span>
-              </a>
-              <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
-                Book Appointment
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
       {/* Placeholder image while video loads */}
       <img
         src="https://res.cloudinary.com/do7zynrhs/image/upload/v1753882223/heroImg_wsswkx.jpg"
@@ -64,7 +29,7 @@ const Hero = () => {
         onCanPlayThrough={() => setVideoReady(true)}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
-      <div className="relative min-h-screen flex items-center justify-center px-4">
+      <div className="relative min-h-screen flex items-center justify-center px-4 pt-20">
         <div className="max-w-6xl mx-auto text-center text-white">
           <div className="animate-fadeInUp">
             <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
