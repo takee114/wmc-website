@@ -26,18 +26,44 @@ const Footer = () => {
     <footer className="bg-[#0A3161] text-white py-12 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
-          <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <img
-                src="/assets/logo.webp"
-                alt="Washington Healthcare Logo"
-                className="w-12 h-12"
-              />
-              <div>
-                <h4 className="font-bold">Washington Healthcare</h4>
-              </div>
-            </div>
-          </div>
+     <div>
+  <h5 className="font-bold mb-4">Locations</h5>
+  <ul className="space-y-2 text-sm">
+    <li>
+      <a
+        href="https://maps.app.goo.gl/vDNeVhemn2irwoVu5"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-[#28965B] transition-colors flex items-center"
+      >
+        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+        Rwanda Branch
+      </a>
+    </li>
+    <li>
+      <a
+        href="https://maps.app.goo.gl/TMnUSwjh6rimVUZ49"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-[#28965B] transition-colors flex items-center"
+      >
+        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+        Bulbula Branch
+      </a>
+    </li>
+    <li>
+      <a
+        href="https://maps.app.goo.gl/sjqFyjdbvx5w44uV6"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:text-[#28965B] transition-colors flex items-center"
+      >
+        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+        Gurdsholla Branch
+      </a>
+    </li>
+  </ul>
+</div>
 
           <div>
             <h5 className="font-bold mb-4">Quick Links</h5>
@@ -57,7 +83,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/#services"
+                  href="/#doctors"
                   className="hover:text-[#28965B] transition-colors"
                 >
                   Our Doctors
@@ -65,10 +91,10 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/#contact"
+                  href="/#csr"
                   className="hover:text-[#28965B] transition-colors"
                 >
-                  Contact
+                  CSR
                 </a>
               </li>
             </ul>
