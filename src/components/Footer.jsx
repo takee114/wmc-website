@@ -1,4 +1,4 @@
-import React from "react";
+import Link from "next/link";
 
 const Footer = () => {
   const categories = [
@@ -20,6 +20,8 @@ const Footer = () => {
       icon: "fas fa-user-friends",
     },
   ];
+  const currentDate = new Date();
+  const year = currentDate.getFullYear();
   return (
     <footer className="bg-[#0A3161] text-white py-12 px-4">
       <div className="max-w-6xl mx-auto">
@@ -27,13 +29,12 @@ const Footer = () => {
           <div>
             <div className="flex items-center space-x-3 mb-4">
               <img
-                src="https://ucarecdn.com/f0a60953-46d2-4980-b95b-feab98f2e46b/-/format/auto/"
+                src="/assets/logo.webp"
                 alt="Washington Healthcare Logo"
                 className="w-12 h-12"
               />
               <div>
-                <h4 className="font-bold">Washington Medical Center</h4>
-                <p className="text-sm opacity-75">Excellence in Healthcare</p>
+                <h4 className="font-bold">Washington Healthcare</h4>
               </div>
             </div>
           </div>
@@ -59,7 +60,7 @@ const Footer = () => {
                   href="/#services"
                   className="hover:text-[#28965B] transition-colors"
                 >
-                  Services
+                  Our Doctors
                 </a>
               </li>
               <li>
@@ -76,44 +77,111 @@ const Footer = () => {
           <div>
             <h5 className="font-bold mb-4">Categories</h5>
             <ul className="space-y-2 text-sm">
-              {categories.slice(1).map((category) => (
-                <li key={category.id}>
-                  <button
-                    onClick={() => {
-                      setCurrentCategory(category.id);
-                      setCurrentPage(1);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
-                    className="hover:text-[#28965B] transition-colors text-left"
-                  >
-                    {category.name}
-                  </button>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/news?category=health-tips"
+                  className="hover:text-[#28965B] transition-colors"
+                >
+                  Health Tips
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/news?category=medical-news"
+                  className="hover:text-[#28965B] transition-colors"
+                >
+                  Medical News
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/news?category=hospital-updates"
+                  className="hover:text-[#28965B] transition-colors"
+                >
+                  Hospital Updates
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/news?category=patient-stories"
+                  className="hover:text-[#28965B] transition-colors"
+                >
+                  Patient Stories
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
             <h5 className="font-bold mb-4">Contact Info</h5>
             <div className="space-y-2 text-sm">
-              <p className="flex items-center">
+              <div className="flex items-center">
                 <i className="fas fa-phone mr-2 text-[#28965B]"></i>
-                Emergency: +251-911-123456
-              </p>
+                <div className="flex flex-col">
+                  <a
+                    href="tel:+251939515151"
+                    className="hover:text-[#28965B]"
+                  >
+                    +251-939515151
+                  </a>
+                  <a
+                    href="tel:+251939525252"
+                    className="hover:text-[#28965B]"
+                  >
+                    +251-939525252
+                  </a>
+                </div>
+              </div>
               <p className="flex items-center">
-                <i className="fas fa-envelope mr-2 text-[#28965B]"></i>
-                info@washmedcenter.et
+                <a href="mailto:info@washmedcenter.et">
+                  <i className="fas fa-envelope mr-2 text-[#28965B]"></i>
+                  info@washmedcenter.et
+                </a>
               </p>
               <p className="flex items-center">
                 <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
                 Addis Ababa, Ethiopia
               </p>
             </div>
+            {/* Social Media Links */}
+            <div className="socials flex space-x-4 mt-4">
+              <a
+                href="https://x.com/WashHealthcare"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-twitter hover:text-[#28965B] text-lg"></i>
+              </a>
+              <a
+                href="https://web.facebook.com/WashingtonMedCenter"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-facebook hover:text-[#28965B] text-lg"></i>
+              </a>
+              <a href="#" target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-instagram hover:text-[#28965B] text-lg"></i>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/wmcethiopia/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-linkedin hover:text-[#28965B] text-lg"></i>
+              </a>
+              <a
+                href="https://www.youtube.com/@WashingtonHealthcare"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fab fa-youtube hover:text-[#28965B] text-lg"></i>
+              </a>
+            </div>
           </div>
         </div>
 
         <div className="border-t border-white/20 mt-8 pt-8 text-center text-sm opacity-75">
-          <p>&copy; 2025 Washington Medical Center. All rights reserved.</p>
+          <p>&copy; {year} Washington Medical Center. All rights reserved.</p>
         </div>
       </div>
     </footer>
