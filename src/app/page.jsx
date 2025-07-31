@@ -4,10 +4,12 @@ import Chatbot from "@/components/Chatbot";
 import FeaturedServices from "@/components/FeaturedServices";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import AboutUs from "@/components/AboutUs";
 import Header from "@/components/Header";
 import HeroDetails from "@/components/HeroDetails";
 import Leadership from "@/components/Leadership";
 import { useState } from "react";
+
 function MainComponent() {
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedBranch, setSelectedBranch] = useState(null);
@@ -476,6 +478,7 @@ function MainComponent() {
     <div className="min-h-screen ">
       <Hero />
       <HeroDetails />
+      <AboutUs />
       <FeaturedServices />
       <div id="branches">
         <Branches />
