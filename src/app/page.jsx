@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Chatbot from "@/components/Chatbot";
+import AboutUs from "@/components/AboutUs";
 function MainComponent() {
   const [currentPage, setCurrentPage] = useState("home");
   const [selectedBranch, setSelectedBranch] = useState(null);
@@ -479,6 +480,7 @@ function MainComponent() {
       <Navbar />
       <Hero />
       <HeroDetails />
+      <AboutUs />
       <FeaturedServices />
       <Branches />
       <Leadership />

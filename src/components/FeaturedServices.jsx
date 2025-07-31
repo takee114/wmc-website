@@ -1,76 +1,262 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 const FeaturedServices = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [activeCard, setActiveCard] = useState(null);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    setIsVisible(true);
+
+    // Handle clicks outside cards to close active card
+    const handleClickOutside = (event) => {
+      if (sectionRef.current && !event.target.closest(".service-card")) {
+        setActiveCard(null);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
+
+  // Toggle card active state on touch/click
+  const toggleCard = (id, e) => {
+    e.stopPropagation();
+    setActiveCard(activeCard === id ? null : id);
+  };
+
+  // Color palette
+  const colors = {
+    navy: "#0a3161",
+    red: "#8a181a",
+    green: "#1c603b",
+    gold: "#b98e2e",
+    blue: "#1362a1",
+  };
+
+  const services = [
+    {
+      id: 1,
+      title: "Advanced Imaging",
+      description:
+        "State-of-the-art imaging services with expert interpretation",
+      details: [
+        "MRI & CT Scan",
+        "Ultrasound",
+        "X-Ray & Fluoroscopy",
+        "Digital Mammography",
+      ],
+      icon: "fas fa-brain",
+      color: colors.red,
+      image: "/assets/imaging-9.jpg",
+      imageAlt: "MRI scanning equipment",
+    },
+    {
+      id: 2,
+      title: "Advanced Laboratory",
+      description: "Comprehensive testing with rapid and accurate results",
+      details: [
+        "Clinical Chemistry",
+        "Hematology",
+        "Microbiology",
+        "Molecular Diagnostics",
+      ],
+      icon: "fas fa-microscope",
+      color: colors.blue,
+      image: "/assets/bulbula-26.jpg",
+      imageAlt: "Laboratory equipment and microscope",
+    },
+    {
+      id: 3,
+      title: "Surgery",
+      description:
+        "Minimally invasive surgical procedures with faster recovery",
+      details: [
+        "General Surgery",
+        "Gynecological Procedures",
+        "Bariatric Surgery",
+        "Hernia Repair",
+      ],
+      icon: "fas fa-procedures",
+      color: colors.green,
+      image: "/assets/photo_2025-01-15_11-38-56.jpg",
+      imageAlt: "Surgical equipment",
+    },
+    {
+      id: 4,
+      title: "Package",
+      description:
+        "Customized health packages for preventive care and wellness",
+      details: [
+        "Executive Health Check",
+        "Cardiac Evaluation",
+        "Women's Wellness",
+        "Senior Citizen Care",
+      ],
+      icon: "fas fa-box",
+      color: colors.gold,
+      image: "/assets/bulbula-5.jpg",
+      imageAlt: "Health checkup package",
+      action: { type: "button", label: "View Packages", href: "/packages" },
+    },
+  ];
+
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <h3 className="text-4xl font-bold mb-4 text-[#0A3161]">
-            Quick Access
+    <section
+      className="py-24 px-6 bg-gradient-to-b from-gray-50 to-white"
+      ref={sectionRef}
+    >
+      <div className="max-w-7xl mx-auto">
+        <div
+          className={`text-center mb-20 transition-all duration-700 transform ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <h3
+            className="text-5xl font-bold mb-5"
+            style={{ color: colors.navy }}
+          >
+            Featured Services
           </h3>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Access our essential services quickly and efficiently
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Experience healthcare excellence with our exceptional services and
+            facilities
           </p>
         </div>
-        <div className="grid md:grid-cols-4 gap-8">
-          <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-l-4 border-[#A181A]">
-            <div className="w-16 h-16 bg-gradient-to-r from-[#A181A] to-[#8A181A] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-ambulance text-white text-2xl"></i>
-            </div>
-            <h4 className="font-bold text-[#0A3161] mb-3 text-lg">
-              Emergency Care
-            </h4>
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              24/7 Emergency services available with immediate response
-            </p>
-            <p className="text-[#A181A] font-bold text-lg">6511</p>
-          </div>
 
-          <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-l-4 border-[#1C603B]">
-            <div className="w-16 h-16 bg-gradient-to-r from-[#1C603B] to-[#28965B] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-calendar-check text-white text-2xl"></i>
-            </div>
-            <h4 className="font-bold text-[#0A3161] mb-3 text-lg">
-              Appointments
-            </h4>
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              Schedule your visit online with our specialists
-            </p>
-            <button
-              onClick={() => setShowAppointmentForm(true)}
-              className="text-[#1C603B] font-bold hover:underline transition-all duration-300 hover:text-[#28965B]"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+          {services.map((service, index) => (
+            <div
+              key={service.id}
+              className={`relative service-card h-96 overflow-hidden rounded-xl transition-all duration-500 shadow-lg hover:shadow-2xl cursor-pointer group ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-12"
+              }`}
+              style={{
+                transitionDelay: `${index * 100}ms`,
+                minWidth: "280px",
+              }}
+              onClick={(e) => toggleCard(service.id, e)}
             >
-              Book Now →
-            </button>
-          </div>
+              {/* Background image */}
+              <div className="absolute inset-0 w-full h-full">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  className={`w-full h-full object-cover transition-transform duration-700 ${
+                    activeCard === service.id
+                      ? "scale-110"
+                      : "group-hover:scale-110"
+                  }`}
+                />
+                <div
+                  className={`absolute inset-0 bg-black transition-all duration-500 ${
+                    activeCard === service.id
+                      ? "bg-opacity-0"
+                      : "bg-opacity-50 group-hover:bg-opacity-0"
+                  }`}
+                ></div>
 
-          <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-l-4 border-[#1362A1]">
-            <div className="w-16 h-16 bg-gradient-to-r from-[#1362A1] to-[#0A3161] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-flask text-white text-2xl"></i>
-            </div>
-            <h4 className="font-bold text-[#0A3161] mb-3 text-lg">
-              Lab Results
-            </h4>
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              Access your test results securely online
-            </p>
-            <button className="text-[#1362A1] font-bold hover:underline transition-all duration-300 hover:text-[#0A3161]">
-              View Results →
-            </button>
-          </div>
+                {/* Colored overlay that appears on hover/tap */}
+                <div
+                  className={`absolute inset-0 transition-all duration-500 ${
+                    activeCard === service.id
+                      ? "opacity-90"
+                      : "opacity-0 group-hover:opacity-90"
+                  }`}
+                  style={{
+                    background: `linear-gradient(135deg, ${service.color} 0%, rgba(10, 49, 97, 0.95) 100%)`,
+                  }}
+                ></div>
+              </div>
 
-          <div className="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border-l-4 border-[#28965B]">
-            <div className="w-16 h-16 bg-gradient-to-r from-[#28965B] to-[#1C603B] rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-pills text-white text-2xl"></i>
+              {/* Default centered content (non-hover/tap state) */}
+              <div
+                className={`absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-10 transition-opacity duration-300 ${
+                  activeCard === service.id
+                    ? "opacity-0"
+                    : "group-hover:opacity-0"
+                }`}
+              >
+                <div
+                  className="w-20 h-20 rounded-full flex items-center justify-center mb-6 bg-white"
+                  style={{
+                    boxShadow: "0 4px 15px rgba(0,0,0,0.2)",
+                  }}
+                >
+                  <i
+                    className={`${service.icon} text-3xl`}
+                    style={{ color: service.color }}
+                  ></i>
+                </div>
+
+                <h4
+                  className="text-2xl font-bold text-white"
+                  style={{ textShadow: "0 2px 4px rgba(0,0,0,0.5)" }}
+                >
+                  {service.title}
+                </h4>
+              </div>
+
+              {/* Hover/tap state content */}
+              <div
+                className={`absolute inset-0 flex flex-col justify-center p-10 transition-all duration-500 transform ${
+                  activeCard === service.id
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0"
+                } z-10`}
+              >
+                <h4
+                  className="text-2xl font-bold text-white mb-4"
+                  style={{ textShadow: "0 2px 4px rgba(0,0,0,0.3)" }}
+                >
+                  {service.title}
+                </h4>
+
+                <p
+                  className="text-white text-lg mb-6 font-medium"
+                  style={{ textShadow: "0 1px 3px rgba(0,0,0,0.3)" }}
+                >
+                  {service.description}
+                </p>
+
+                {/* Details section */}
+                <div className="mb-6">
+                  <div className="grid grid-cols-1 gap-y-3">
+                    {service.details.map((detail, idx) => (
+                      <div key={idx} className="flex items-center">
+                        <i className="fas fa-check-circle text-white mr-3 text-sm"></i>
+                        <span
+                          className="text-white text-base font-medium"
+                          style={{ textShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
+                        >
+                          {detail}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Button - prevent default for navigation links */}
+                {service.action?.type === "button" && (
+                  <a
+                    href={service.action.href}
+                    className="inline-block px-6 py-3 bg-white rounded-full font-medium transition-all duration-300 hover:bg-opacity-90 hover:shadow-lg mt-auto self-start"
+                    style={{ color: service.color }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span>{service.action.label}</span>
+                    <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </a>
+                )}
+              </div>
             </div>
-            <h4 className="font-bold text-[#0A3161] mb-3 text-lg">Pharmacy</h4>
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              Prescription refills and medication management
-            </p>
-            <button className="text-[#28965B] font-bold hover:underline transition-all duration-300 hover:text-[#1C603B]">
-              Order Refill →
-            </button>
-          </div>
+          ))}
         </div>
       </div>
     </section>
