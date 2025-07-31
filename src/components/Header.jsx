@@ -1,20 +1,33 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-const Navbar = () => {
+const Header = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50); // Change 50 to your preferred threshold
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="bg-[#0A3161] text-white py-4 px-4 shadow-lg  z-10 sticky top-0">
+    <header
+      className={`w-full text-white py-4 px-4 z-30 fixed top-0 left-0 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#0A3161] shadow-lg"
+          : "bg-transparent  bg-gradient-to-b from-black/30 via-black/10 to-transparent"
+      }`}
+    >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
         <div className="flex items-center space-x-4 mb-2 md:mb-0">
           <img
-            src="/assets/logo.webp"
+            src={scrolled ? "/assets/logo.webp" : "/assets/logo.webp"}
             alt="Logo"
             className="w-14 h-13 md:w-16 md:h-16 hover:scale-105 transition-transform duration-300"
           />
           <div className="hidden md:block">
             <h1 className="text-xl font-bold">Washington Healthcare</h1>
-            <p className="text-sm opacity-90">
-              Leaders and Partners in Healthcare
-            </p>
           </div>
         </div>
         <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6 text-sm">
@@ -42,4 +55,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default Header;
