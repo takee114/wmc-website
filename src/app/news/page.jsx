@@ -1,7 +1,7 @@
 "use client";
 import Footer from "@/components/Footer";
-import React, { useState, useEffect, useRef } from "react";
-import { useSearchParams } from "next/navigation"; // For Next.js 13+ app directory
+import React, { useState, useEffect, useRef,Suspense} from "react";
+import { useSearchParams } from "next/navigation"; // For Next.js 13+ app director
 
 function MainComponent() {
   const [currentCategory, setCurrentCategory] = useState("all");
@@ -641,5 +641,11 @@ function MainComponent() {
     </div>
   );
 }
-
-export default MainComponent;
+function NewsPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <MainComponent />
+    </Suspense>
+  );
+}
+export default NewsPage;
