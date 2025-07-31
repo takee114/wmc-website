@@ -4,7 +4,6 @@ import Chatbot from "@/components/Chatbot";
 import FeaturedServices from "@/components/FeaturedServices";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import Chatbot from "@/components/Chatbot";
 import Header from "@/components/Header";
 import HeroDetails from "@/components/HeroDetails";
 import Leadership from "@/components/Leadership";
