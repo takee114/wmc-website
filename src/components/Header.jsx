@@ -51,12 +51,11 @@ const Header = () => {
               <i className="fas fa-newspaper"></i>
               <span>News & Blog</span>
             </Link>
-            <Link href=""> 
-             <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
-              App
-            </button>
+            <Link href="">
+              <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Download App
+              </button>
             </Link>
-           
           </div>
         </div>
       </div>
