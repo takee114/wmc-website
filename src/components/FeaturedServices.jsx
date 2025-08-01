@@ -1,12 +1,42 @@
 import React, { useState, useEffect, useRef } from "react";
 
 const FeaturedServices = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [sectionVisible, setSectionVisible] = useState(false);
+  const [visibleCards, setVisibleCards] = useState([]);
   const [activeCard, setActiveCard] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    setIsVisible(true);
+    // Create Intersection Observer to detect when section is in viewport
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry.isIntersecting) {
+          setSectionVisible(true);
+
+          // Animate cards one by one with sequential timeouts
+          const services = [1, 2, 3, 4]; // Card IDs
+          services.forEach((id, index) => {
+            setTimeout(() => {
+              setVisibleCards((prev) => [...prev, id]);
+            }, 300 * index); // 300ms delay between each card
+          });
+
+          // Once animation is triggered, we can disconnect the observer
+          observer.disconnect();
+        }
+      },
+      {
+        root: null, // viewport
+        threshold: 0.2, // trigger when 20% of the section is visible
+        rootMargin: "0px",
+      }
+    );
+
+    // Start observing the section
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
 
     // Handle clicks outside cards to close active card
     const handleClickOutside = (event) => {
@@ -16,7 +46,10 @@ const FeaturedServices = () => {
     };
 
     document.addEventListener("click", handleClickOutside);
+
     return () => {
+      // Clean up the observers when component unmounts
+      observer.disconnect();
       document.removeEventListener("click", handleClickOutside);
     };
   }, []);
@@ -111,7 +144,9 @@ const FeaturedServices = () => {
       <div className="max-w-7xl mx-auto">
         <div
           className={`text-center mb-20 transition-all duration-700 transform ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            sectionVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8"
           }`}
         >
           <h3
@@ -127,16 +162,15 @@ const FeaturedServices = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
-          {services.map((service, index) => (
+          {services.map((service) => (
             <div
               key={service.id}
-              className={`relative service-card h-96 overflow-hidden rounded-xl transition-all duration-500 shadow-lg hover:shadow-2xl cursor-pointer group ${
-                isVisible
+              className={`relative service-card h-96 overflow-hidden rounded-xl transition-all duration-700 shadow-lg hover:shadow-2xl cursor-pointer group ${
+                visibleCards.includes(service.id)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
               }`}
               style={{
-                transitionDelay: `${index * 100}ms`,
                 minWidth: "280px",
               }}
               onClick={(e) => toggleCard(service.id, e)}
