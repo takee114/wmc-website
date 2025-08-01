@@ -7,6 +7,9 @@ module.exports = {
         sans: ['Spectral', 'serif'],
         spectral: ["Spectral", "serif"],
       },
+      colors: {
+        tertiary: '#B98e2E',
+      },
     },
     plugins: [],
   },
