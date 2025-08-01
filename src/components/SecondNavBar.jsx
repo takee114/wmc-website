@@ -17,7 +17,7 @@ const SecondNavBar = () => {
         </Link>
         <Link
           href="/"
-          className="px-4 py-2 rounded-full bg-[#B98e2E] hover:bg-[#8A181A] transition-colors text-white font-medium text-sm md:text-base"
+          className="px-4 py-2 rounded-full bg-tertiary hover:bg-[#8A181A] transition-colors text-white font-medium text-sm md:text-base"
         >
           <i className="fas fa-home mr-2"></i>
           Home
