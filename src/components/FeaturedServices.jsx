@@ -83,7 +83,7 @@ const FeaturedServices = () => {
       ],
       icon: "fas fa-brain",
       color: colors.red,
-      image: "/assets/imaging-9.jpg",
+      image: "/assets/imaging.JPG",
       imageAlt: "MRI scanning equipment",
     },
     {
@@ -98,7 +98,7 @@ const FeaturedServices = () => {
       ],
       icon: "fas fa-microscope",
       color: colors.blue,
-      image: "/assets/bulbula-26.jpg",
+      image: "/assets/img1.JPG",
       imageAlt: "Laboratory equipment and microscope",
     },
     {
@@ -130,7 +130,7 @@ const FeaturedServices = () => {
       ],
       icon: "fas fa-box",
       color: colors.gold,
-      image: "/assets/bulbula-5.jpg",
+      image: "/assets/img1.JPG",
       imageAlt: "Health checkup package",
       action: { type: "button", label: "View Packages", href: "/packages" },
     },
