@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 const Leadership = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(1024); // Default desktop width
   const sectionRef = useRef(null);
   const timerRef = useRef(null);
 
@@ -48,6 +49,20 @@ const Leadership = () => {
   ];
 
   useEffect(() => {
+    // Set initial window width
+    if (typeof window !== "undefined") {
+      setWindowWidth(window.innerWidth);
+    }
+
+    // Add resize listener
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth);
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("resize", handleResize);
+    }
+
     // Detect when section is visible
     const observer = new IntersectionObserver(
       (entries) => entries[0].isIntersecting && setIsVisible(true),
@@ -67,6 +82,9 @@ const Leadership = () => {
     return () => {
       observer?.disconnect();
       clearInterval(timerRef.current);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", handleResize);
+      }
     };
   }, [isVisible, leaders.length]);
 
@@ -114,16 +132,16 @@ const Leadership = () => {
       zIndex = 10;
     } else if (adjustedDiff === 1 || adjustedDiff === -leaders.length + 1) {
       // Next card
-      translateX = window.innerWidth < 768 ? "50%" : "75%";
+      translateX = windowWidth < 768 ? "50%" : "75%";
       translateY = "7%";
-      scale = window.innerWidth < 768 ? 0.8 : 0.85;
+      scale = windowWidth < 768 ? 0.8 : 0.85;
       opacity = 0.65;
       zIndex = 5;
     } else if (adjustedDiff === -1 || adjustedDiff === leaders.length - 1) {
       // Previous card
-      translateX = window.innerWidth < 768 ? "-50%" : "-75%";
+      translateX = windowWidth < 768 ? "-50%" : "-75%";
       translateY = "7%";
-      scale = window.innerWidth < 768 ? 0.8 : 0.85;
+      scale = windowWidth < 768 ? 0.8 : 0.85;
       opacity = 0.65;
       zIndex = 5;
     } else {
