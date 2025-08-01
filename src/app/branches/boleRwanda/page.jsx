@@ -1,21 +1,12 @@
 "use client";
 import React from "react";
+import SecondNavBar from "@/components/SecondNavBar";
 
 const page = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header with Back Button */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-6xl mx-auto px-4 py-4">
-          <button
-            onClick={() => window.history.back()}
-            className="flex items-center text-[#0A3161] hover:text-[#8A181A] transition-colors"
-          >
-            <i className="fas fa-arrow-left mr-2"></i>
-            Back to Home
-          </button>
-        </div>
-      </div>
+      <SecondNavBar/>
 
       {/* Header Section */}
       <div className="bg-[#0A3161] py-12">
