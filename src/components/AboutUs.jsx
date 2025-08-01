@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const AboutUs = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -155,22 +156,13 @@ const AboutUs = () => {
               style={{
                 border: `1px solid #e5e7eb`,
                 boxShadow: isVisible
-                  ? `0 ${isHovering ? "30px" : "20px"} 50px rgba(0,0,0,0.1), 
-                   0 ${isHovering ? "15px" : "10px"} 20px rgba(0,0,0,0.05)`
+                  ? "0 20px 50px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.05)"
                   : "0 5px 15px rgba(0,0,0,0.05)",
                 transform: isVisible
-                  ? `perspective(1000px) 
-                   rotateX(${cardTilt.x}deg) 
-                   rotateY(${cardTilt.y}deg) 
-                   translateZ(${isHovering ? "10px" : "0"})`
+                  ? "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)"
                   : "perspective(1000px) rotateX(5deg) rotateY(0deg) translateZ(0)",
-                transition: isHovering
-                  ? "transform 0.1s ease-out, box-shadow 0.3s ease-out"
-                  : "transform 0.5s ease-out, box-shadow 0.5s ease-out",
+                transition: "transform 0.5s ease-out, box-shadow 0.5s ease-out",
               }}
-              onMouseMove={handleMouseMove}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
             >
               {/* Header with gold accent */}
               <div className="relative py-6 px-8 border-b border-gray-100">
@@ -193,6 +185,15 @@ const AboutUs = () => {
                   {paragraphSections.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
+                  {/* Add CSR link below paragraphs */}
+                  <p>
+                    <Link
+                      href="/csr"
+                      className="text-[#28965B] underline font-semibold hover:text-[#1362A1] transition-colors"
+                    >
+                      Corporate Social Responsibility
+                    </Link>
+                  </p>
                 </div>
               </div>
 
