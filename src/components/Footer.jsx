@@ -27,14 +27,14 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8">
           <div>
             <h5 className="font-bold mb-4">Locations</h5>
-            <div className="flex flex-col space-y-4">
+            <div className="flex flex-col space-y-2">
               <div className="flex items-center space-x-3">
                 <i className="fas fa-map-marker-alt text-2xl text-tertiary"></i>
                 <a
                   href="https://maps.app.goo.gl/vDNeVhemn2irwoVu5"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-tertiary transition-colors font-medium"
+                  className="hover:text-tertiary transition-colors font-medium text-sm"
                 >
                   Rwanda Branch
                 </a>
@@ -45,7 +45,7 @@ const Footer = () => {
                   href="https://maps.app.goo.gl/TMnUSwjh6rimVUZ49"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-tertiary transition-colors font-medium"
+                  className="hover:text-tertiary transition-colors font-medium text-sm"
                 >
                   Bulbula Branch
                 </a>
@@ -56,7 +56,7 @@ const Footer = () => {
                   href="https://maps.app.goo.gl/sjqFyjdbvx5w44uV6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-tertiary transition-colors font-medium"
+                  className="hover:text-tertiary transition-colors font-medium text-sm"
                 >
                   Gurdsholla Branch
                 </a>
