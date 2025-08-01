@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const Footer = () => {
   const categories = [
-    { id: "all", name: "All Articles", icon: "fas fa-newspaper" },
     { id: "health-tips", name: "Health Tips", icon: "fas fa-heart" },
     {
       id: "medical-news",
@@ -26,76 +25,76 @@ const Footer = () => {
     <footer className="bg-[#0A3161] text-white py-12 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
-     <div>
-  <h5 className="font-bold mb-4">Locations</h5>
-  <ul className="space-y-2 text-sm">
-    <li>
-      <a
-        href="https://maps.app.goo.gl/vDNeVhemn2irwoVu5"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-[#28965B] transition-colors flex items-center"
-      >
-        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
-        Rwanda Branch
-      </a>
-    </li>
-    <li>
-      <a
-        href="https://maps.app.goo.gl/TMnUSwjh6rimVUZ49"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-[#28965B] transition-colors flex items-center"
-      >
-        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
-        Bulbula Branch
-      </a>
-    </li>
-    <li>
-      <a
-        href="https://maps.app.goo.gl/sjqFyjdbvx5w44uV6"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-[#28965B] transition-colors flex items-center"
-      >
-        <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
-        Gurdsholla Branch
-      </a>
-    </li>
-  </ul>
-</div>
+          <div>
+            <h5 className="font-bold mb-4">Locations</h5>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="https://maps.app.goo.gl/vDNeVhemn2irwoVu5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#28965B] transition-colors flex items-center"
+                >
+                  <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+                  Rwanda Branch
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://maps.app.goo.gl/TMnUSwjh6rimVUZ49"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#28965B] transition-colors flex items-center"
+                >
+                  <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+                  Bulbula Branch
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://maps.app.goo.gl/sjqFyjdbvx5w44uV6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#28965B] transition-colors flex items-center"
+                >
+                  <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
+                  Gurdsholla Branch
+                </Link>
+              </li>
+            </ul>
+          </div>
 
           <div>
             <h5 className="font-bold mb-4">Quick Links</h5>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="/" className="hover:text-[#28965B] transition-colors">
+                <Link href="/" className="hover:text-[#28965B] transition-colors">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#branches"
                   className="hover:text-[#28965B] transition-colors"
                 >
                   Our Branches
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/#doctors"
+                <Link
+                  href="/doctors"
                   className="hover:text-[#28965B] transition-colors"
                 >
                   Our Doctors
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/#csr"
+                <Link
+                  href="/csr"
                   className="hover:text-[#28965B] transition-colors"
                 >
                   CSR
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -144,25 +143,25 @@ const Footer = () => {
               <div className="flex items-center">
                 <i className="fas fa-phone mr-2 text-[#28965B]"></i>
                 <div className="flex flex-col">
-                  <a
+                  <Link
                     href="tel:+251939515151"
                     className="hover:text-[#28965B]"
                   >
                     +251-939515151
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="tel:+251939525252"
                     className="hover:text-[#28965B]"
                   >
                     +251-939525252
-                  </a>
+                  </Link>
                 </div>
               </div>
               <p className="flex items-center">
-                <a href="mailto:info@washmedcenter.et">
+                <Link href="mailto:info@washmedcenter.et" className="hover:text-[#28965B] flex items-center">
                   <i className="fas fa-envelope mr-2 text-[#28965B]"></i>
                   info@washmedcenter.et
-                </a>
+                </Link>
               </p>
               <p className="flex items-center">
                 <i className="fas fa-map-marker-alt mr-2 text-[#28965B]"></i>
@@ -171,37 +170,37 @@ const Footer = () => {
             </div>
             {/* Social Media Links */}
             <div className="socials flex space-x-4 mt-4">
-              <a
+              <Link
                 href="https://x.com/WashHealthcare"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <i className="fab fa-twitter hover:text-[#28965B] text-lg"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="https://web.facebook.com/WashingtonMedCenter"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <i className="fab fa-facebook hover:text-[#28965B] text-lg"></i>
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer">
+              </Link>
+              <Link href="#" target="_blank" rel="noopener noreferrer">
                 <i className="fab fa-instagram hover:text-[#28965B] text-lg"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="https://www.linkedin.com/company/wmcethiopia/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <i className="fab fa-linkedin hover:text-[#28965B] text-lg"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="https://www.youtube.com/@WashingtonHealthcare"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <i className="fab fa-youtube hover:text-[#28965B] text-lg"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

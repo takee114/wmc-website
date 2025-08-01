@@ -1,5 +1,5 @@
-import React, { useState, useRef } from "react";
 import Link from "next/link";
+import { useRef, useState } from "react";
 
 const Hero = () => {
   const [videoReady, setVideoReady] = useState(false);
@@ -42,10 +42,12 @@ const Hero = () => {
               care.
             </p>
             <div className="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
-              <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-10 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl">
+             <Link href="https://appointment.whethiopia.com"> 
+             <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-10 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl">
                 <i className="fas fa-map-marker-alt mr-2"></i>
-                Find Your Branch
+              Book Appointment
               </button>
+             </Link> 
               <Link href="/doctors" passHref>
                 <button
                   className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-10 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-2xl"
