@@ -22,20 +22,17 @@ const AboutUs = () => {
   // Breaking the paragraph into more readable sections
   const paragraphSections = [
     "Founded in 2015, Washington Healthcare PLC has emerged as Ethiopia's premier healthcare provider, operating two medical centers with 80 beds, two pharmacies, and a diagnostic center with over 300 healthcare professionals serving more than 2 million patients.",
-
-    "Our ambitious plan includes establishing 10 hospitals, 30 medical centers, and 100 pharmacies across the region.",
-
     "We combine cutting-edge technology with Washington State's healthcare expertise to deliver exceptional care to both local communities and international patients through our commitment to accessibility, excellence, and innovation.",
   ];
 
   // Slideshow images with colors for indicators
   const slides = [
     {
-      image: "/assets/bes.jpg",
+      image: "/assets/gurdSholla.jpg",
       color: colors.navy,
     },
     {
-      image: "/assets/imaging-9.jpg",
+      image: "/assets/imaging.JPG",
       color: colors.red,
     },
     {
@@ -43,7 +40,7 @@ const AboutUs = () => {
       color: colors.green,
     },
     {
-      image: "/assets/bulbula-5.jpg",
+      image: "/assets/bulbula1.jpg",
       color: colors.blue,
     },
   ];
