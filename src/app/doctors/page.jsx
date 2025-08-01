@@ -105,7 +105,10 @@ function MainComponent() {
                   <i className="fas fa-filter mr-3 text-[#1C603B]"></i>
                   Filter by Specialty
                 </h2>
-                <div className="space-y-2">
+                <div
+                  className="space-y-2 max-h-96 overflow-y-auto pr-2"
+                  style={{ scrollbarWidth: "thin" }}
+                >
                   {specialties.map((specialty) => (
                     <label
                       key={specialty}
