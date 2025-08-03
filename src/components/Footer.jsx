@@ -212,7 +212,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/20 mt-8 pt-8 text-center text-sm opacity-75">
-          <p>&copy; {year} Washington Medical Center. All rights reserved.</p>
+          <p>&copy; {year} Washington Healthcare. All rights reserved.</p>
         </div>
       </div>
     </footer>
