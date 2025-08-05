@@ -1,7 +1,7 @@
 "use client";
 import Footer from "@/components/Footer";
-import React, { useState, useEffect, useRef,Suspense} from "react";
 import { useSearchParams } from "next/navigation"; // For Next.js 13+ app director
+import { Suspense, useEffect, useRef, useState } from "react";
 
 function MainComponent() {
   const [currentCategory, setCurrentCategory] = useState("all");
@@ -86,7 +86,7 @@ function MainComponent() {
     },
     {
       id: 2,
-      title: "Washington Medical Center Opens New Cardiac Wing",
+      title: "Washington Healthcare Opens New Cardiac Wing",
       excerpt:
         "Our state-of-the-art cardiac facility at Gurd Sholla branch is now operational, featuring advanced equipment and specialized care units.",
       category: "hospital-updates",
@@ -148,7 +148,7 @@ function MainComponent() {
       id: 7,
       title: "Mental Health Awareness: Breaking the Stigma",
       excerpt:
-        "Understanding mental health challenges and available support services at Washington Medical Center.",
+        "Understanding mental health challenges and available support services at Washington Healthcare.",
       category: "health-tips",
       author: "Dr. Hanan Mohammed",
       date: "2025-01-19",
@@ -267,7 +267,7 @@ function MainComponent() {
             />
             <div>
               <h1 className="text-xl md:text-2xl font-bold">News & Blog</h1>
-              <p className="text-sm opacity-90">Washington Medical Center</p>
+              <p className="text-sm opacity-90">Washington Healthcare</p>
             </div>
           </div>
           <div className="flex items-center space-x-4">
@@ -290,7 +290,7 @@ function MainComponent() {
           </h2>
           <p className="text-base md:text-lg lg:text-xl mb-6 md:mb-8 opacity-90 max-w-3xl mx-auto">
             Stay informed with the latest medical news, health tips, and updates
-            from Washington Medical Center
+            from Washington Healthcare
           </p>
 
           {/* Search Bar */}

@@ -194,7 +194,7 @@ const Footer = () => {
                 <i className="fab fa-instagram text-tertiary hover:text-pink-500 text-lg"></i>
               </Link>
               <Link
-                href="https://www.linkedin.com/company/wmcethiopia/"
+                href="https://www.linkedin.com/company/Washington Healthcareethiopia/"
                 target="_blank"
                 rel="noopener noreferrer"
               >

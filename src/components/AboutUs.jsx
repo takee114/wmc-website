@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const AboutUs = () => {
@@ -182,15 +181,6 @@ const AboutUs = () => {
                   {paragraphSections.map((paragraph, index) => (
                     <p key={index}>{paragraph}</p>
                   ))}
-                  {/* Add CSR link below paragraphs */}
-                  <p>
-                    <Link
-                      href="/csr"
-                      className="text-[#28965B] underline font-semibold hover:text-[#1362A1] transition-colors"
-                    >
-                      Corporate Social Responsibility
-                    </Link>
-                  </p>
                 </div>
               </div>
 

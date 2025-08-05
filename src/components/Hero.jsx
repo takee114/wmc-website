@@ -36,11 +36,6 @@ const Hero = () => {
             <h2 className="text-5xl md:text-6xl font-bold mb-6 leading-tight bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
               <i> Leaders and Partners in Healthcare </i>
             </h2>
-            <p className="text-lg md:text-xl mb-10 opacity-90 max-w-4xl mx-auto leading-relaxed">
-              Providing comprehensive medical services across three specialized
-              branches, committed to healing, balance, and harmony in patient
-              care.
-            </p>
             <div className="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
               <Link href="/doctors" passHref>
                 <button

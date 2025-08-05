@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 body {
-  @apply font-sans;
+  font-family: 'Spectral';
 }
 html {
   scroll-behavior: smooth;
