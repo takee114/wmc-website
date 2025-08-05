@@ -1,0 +1,227 @@
+// Chatbot.jsx
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const Chatbot = () => {
+  const [showChatBot, setShowChatBot] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const [currentMessage, setCurrentMessage] = useState("");
+  const [chatMessages, setChatMessages] = useState([
+    {
+      type: "bot",
+      message:
+        "Hello! I'm your AI Health Assistant. How can I help you today?",
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+    },
+  ]);
+
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    if (chatEndRef.current) {
+      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [chatMessages]);
+
+  const quickQuestions = [
+    "What are your emergency contact numbers?",
+    "How can I book an appointment?",
+    "What are your operating hours?",
+  ];
+
+  const handleSendMessage = async () => {
+    if (!currentMessage.trim()) return;
+    const userText = currentMessage.trim();
+    const timestamp = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    setChatMessages((prev) => [
+      ...prev,
+      { type: "user", message: userText, timestamp },
+    ]);
+    setCurrentMessage("");
+    setIsTyping(true);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: userText }),
+      });
+      const data = await res.json();
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          type: "bot",
+          message: data.response,
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
+    } catch (err) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          type: "bot",
+          message: "⚠️ Sorry, something went wrong. Please try again later.",
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
+    }
+    setIsTyping(false);
+  };
+
+  const handleQuickQuestion = (question) => {
+    setCurrentMessage(question);
+    handleSendMessage();
+  };
+
+  const renderChatBot = () => (
+    <>
+      <div
+        className="fixed inset-0 bg-black bg-opacity-20 z-40"
+        onClick={() => setShowChatBot(false)}
+      ></div>
+
+      <div className="fixed bottom-24 right-6 w-80 max-w-[calc(100vw-3rem)] z-50 md:w-96">
+        <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
+          <div className="bg-gradient-to-r from-[#1C603B] to-[#28965B] p-4 text-white">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                  <i className="fas fa-robot text-white"></i>
+                </div>
+                <div>
+                  <h4 className="font-semibold">AI Health Assistant</h4>
+                  <p className="text-xs opacity-90">Always here to help</p>
+                </div>
+              </div>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowChatBot(false);
+                }}
+                className="text-white hover:text-gray-200 transition-colors p-2 hover:bg-white/10 rounded-full flex items-center justify-center min-w-[32px] min-h-[32px]"
+                title="Close chat"
+              >
+                <i className="fas fa-times text-lg font-bold"></i>
+              </button>
+            </div>
+          </div>
+
+          <div className="h-80 max-h-[50vh] overflow-y-auto p-4 bg-gray-50">
+            <div className="space-y-4">
+              {chatMessages.map((msg, index) => (
+                <div
+                  key={index}
+                  className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  <div
+                    className={`max-w-[85%] px-4 py-2 rounded-2xl ${
+                      msg.type === "user"
+                        ? "bg-[#1C603B] text-white"
+                        : "bg-white text-gray-800 shadow-sm border"
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-line">{msg.message}</p>
+                    <p
+                      className={`text-xs mt-1 ${
+                        msg.type === "user" ? "text-green-100" : "text-gray-500"
+                      }`}
+                    >
+                      {msg.timestamp}
+                    </p>
+                  </div>
+                </div>
+              ))}
+              <div ref={chatEndRef} />
+              {isTyping && (
+                <div className="flex justify-start">
+                  <div className="bg-white text-gray-800 shadow-sm border px-4 py-2 rounded-2xl">
+                    <div className="flex space-x-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                      <div
+                        className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                        style={{ animationDelay: "0.1s" }}
+                      ></div>
+                      <div
+                        className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                        style={{ animationDelay: "0.2s" }}
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="p-3 border-t bg-white">
+            <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
+            <div className="flex flex-wrap gap-1">
+              {quickQuestions.map((question, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleQuickQuestion(question)}
+                  className="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full transition-colors text-gray-700"
+                >
+                  {question.length > 20
+                    ? question.substring(0, 20) + "..."
+                    : question}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-4 border-t bg-white">
+            <div className="flex space-x-2">
+              <input
+                type="text"
+                value={currentMessage}
+                onChange={(e) => setCurrentMessage(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                placeholder="Ask me anything..."
+                className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#1C603B]"
+              />
+              <button
+                onClick={handleSendMessage}
+                className="bg-[#1C603B] hover:bg-[#28965B] text-white px-4 py-2 rounded-full transition-colors"
+              >
+                <i className="fas fa-paper-plane"></i>
+              </button>
+            </div>
+            <p className="text-xs text-gray-500 mt-2 text-center">
+              ⚠️ For medical emergencies, call 6511
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      <div className="fixed bottom-6 right-6 z-40">
+        <button
+          onClick={() => setShowChatBot((prev) => !prev)}
+          className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 animate-pulse"
+        >
+          <i className="fas fa-robot text-xl"></i>
+        </button>
+      </div>
+      {showChatBot && renderChatBot()}
+    </>
+  );
+};
+
+export default Chatbot;

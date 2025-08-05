@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 
 const SecondNavBar = () => {
@@ -12,7 +11,7 @@ const SecondNavBar = () => {
             className="w-10 h-10 md:w-12 md:h-12"
           />
           <span className="text-lg md:text-xl font-bold tracking-tight">
-            Washington Medical Center
+            Washington Healthcare
           </span>
         </Link>
         <Link

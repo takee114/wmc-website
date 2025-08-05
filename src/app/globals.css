@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  @apply font-spectral;
+  font-family: 'Spectral';
 }
 
 html {

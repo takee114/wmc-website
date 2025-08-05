@@ -51,6 +51,15 @@ const Header = () => {
               <i className="fas fa-newspaper"></i>
               <span>News & Blog</span>
             </Link>
+             <Link
+              href="/csr"
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center space-x-2"
+            >
+           <i className="fas fa-people-group"></i>
+
+
+              <span>CSR</span>
+            </Link>
             <Link href="">
               <button className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
                 Download App
