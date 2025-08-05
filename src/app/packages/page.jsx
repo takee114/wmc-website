@@ -1,32 +1,59 @@
 import SecondNavBar from "@/components/SecondNavBar";
-import Footer from "@/components/Footer";
 
 export default function PackagesPage() {
   const packages = [
     {
-      id: "comprehensive-male",
-      name: "Comprehensive Advance Program - Male Health Check-up",
-      price: "฿15,900",
-      description: "Complete health screening package for adult males",
-      ageGroup: "Adult Male",
+      id: "comprehensive-male-over40",
+      name: "Comprehensive Advance Program - Health Check-up Male (Over40)",
+      price: "45000",
       duration: "3-4 hours",
+      description: "Complete health screening package for adult males",
+      ageGroup: "Male Over 40",
       tests: 15,
     },
     {
       id: "comprehensive-female-over40",
+      name: "Comprehensive Advance Program-Female (Under40)",
+      price: "30000",
+      description: "Specialized health screening for women over 40",
+      ageGroup: "Female Under 40",
+      duration: "4-5 hours",
+      tests: 18,
+    },
+    {
+      id: "adolescent-male-program",
+      name: "Adolescent Age Program Health Check-up - Male (12-18 Years)",
+      price: "55000",
+      description: "Health screening designed for teenagers and adolescents",
+      ageGroup: "Male 12-18 Years",
+      duration: "2-3 hours",
+      tests: 10,
+    },
+    {
+      id: "comprehensive-male-under40",
+      name: "Comprehensive Advance Program - Male Health Check-up",
+      price: "55000",
+      duration: "3-4 hours",
+      description: "Complete health screening package for adult males",
+      ageGroup: "Male Under 40",
+      tests: 15,
+    },
+
+    {
+      id: "comprehensive-female-under40",
       name: "Comprehensive Advance Program-Female (Over40)",
-      price: "฿17,900",
+      price: "37,900",
       description: "Specialized health screening for women over 40",
       ageGroup: "Female Over 40",
       duration: "4-5 hours",
       tests: 18,
     },
     {
-      id: "adolescent-program",
-      name: "Adolescent Age Program Health Check-up(12-18 Years)",
-      price: "฿8,900",
+      id: "adolescent-female-program",
+      name: "Adolescent Age Program Health Check-up Female (12-18 Years)",
+      price: "38,900",
       description: "Health screening designed for teenagers and adolescents",
-      ageGroup: "12-18 Years",
+      ageGroup: "Female 12-18 Years",
       duration: "2-3 hours",
       tests: 10,
     },
@@ -166,7 +193,6 @@ export default function PackagesPage() {
           </div>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }
