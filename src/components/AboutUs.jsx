@@ -27,19 +27,19 @@ const AboutUs = () => {
   // Slideshow images with colors for indicators
   const slides = [
     {
-      image: "/assets/gurdSholla.jpg",
+      image: "/assets/about_us/beshale.webp",
       color: colors.navy,
     },
     {
-      image: "/assets/imaging.JPG",
+      image: "/assets/about_us/bulbula_1.webp",
       color: colors.red,
     },
     {
-      image: "/assets/img1.jpg",
+      image: "/assets/about_us/bulbula_2.webp",
       color: colors.green,
     },
     {
-      image: "/assets/bulbula1.jpg",
+      image: "/assets/about_us/bulbula_3.webp",
       color: colors.blue,
     },
   ];
