@@ -1,7 +1,7 @@
 "use client";
 import AboutUs from "@/components/AboutUs";
 import Branches from "@/components/Branches";
-import Chatbot from "@/components/Chatbot";
+import Chatbot from "@/components/chatbot/Chatbot";
 import FeaturedServices from "@/components/FeaturedServices";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";

@@ -1,9 +1,11 @@
 import React, { useState, useRef, useEffect } from "react";
-
+import axios from 'axios';
+const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 const Chatbot = () => {
   const [showChatBot, setShowChatBot] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [currentMessage, setCurrentMessage] = useState("");
+   const [messages, setMessages] = useState([]);
   const [chatMessages, setChatMessages] = useState([
     {
       type: "bot",
@@ -74,35 +76,103 @@ const Chatbot = () => {
 
     return "Thank you for your question. For specific medical concerns, please consult with our healthcare professionals. You can book an appointment or contact our branches directly for personalized assistance.";
   };
-  const handleSendMessage = async () => {
-    if (!currentMessage.trim()) return;
+const handleSendMessage = async () => {
+  if (!currentMessage.trim()) return;
 
-    const userMessage = {
-      type: "user",
-      message: currentMessage,
+  const userText = currentMessage.trim();
+  const timestamp = new Date().toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  // Add user message
+  const userMsg = {
+    type: 'user',
+    message: userText,
+    timestamp,
+  };
+  setChatMessages((prev) => [...prev, userMsg]);
+  setCurrentMessage('');
+  setIsTyping(true);
+
+  try {
+    const intent = detectIntent(userText.toLowerCase());
+    let botText = '';
+
+    switch (intent) {
+      case 'appointment':
+        const appointmentRes = await axios.get('https://appointment.whethiopia.com/api/appointments');
+        botText = `📅 Available appointments:\n${appointmentRes.data
+          .map(app => `- ${app.date} at ${app.time}`)
+          .join('\n')}`;
+        break;
+
+      case 'service':
+        const serviceRes = await axios.get('https://appointment.whethiopia.com/api/services');
+        botText = `🏥 Our services include:\n${serviceRes.data
+          .map(s => `- ${s.name}`)
+          .join('\n')}`;
+        break;
+
+      case 'specialist':
+        const specialistRes = await axios.get('https://appointment.whethiopia.com/api/specialists');
+        botText = `👨‍⚕️ Available specialists:\n${specialistRes.data
+          .map(doc => `- Dr. ${doc.name} (${doc.specialty})`)
+          .join('\n')}`;
+        break;
+
+      default:
+        // GPT fallback
+        const openaiRes = await axios.post(
+          'https://api.openai.com/v1/chat/completions',
+          {
+            model: 'gpt-3.5-turbo',
+            messages: [
+              { role: 'system', content: 'You are a helpful healthcare assistant for an Ethiopian hospital.' },
+              { role: 'user', content: userText },
+            ],
+            temperature: 0.5,
+          },
+          {
+            headers: {
+              'Authorization': `Bearer ${OPENAI_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+
+        botText = openaiRes.data.choices[0].message.content;
+        break;
+    }
+
+    const botMsg = {
+      type: 'bot',
+      message: botText,
       timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
+        hour: '2-digit',
+        minute: '2-digit',
       }),
     };
 
-    setChatMessages((prev) => [...prev, userMessage]);
-    setCurrentMessage("");
-    setIsTyping(true);
-
-    setTimeout(() => {
-      const botResponse = {
-        type: "bot",
-        message: getBotResponse(currentMessage),
+    setChatMessages((prev) => [...prev, botMsg]);
+  } catch (error) {
+    console.error('Chatbot error:', error);
+    setChatMessages((prev) => [
+      ...prev,
+      {
+        type: 'bot',
+        message: '⚠️ Sorry, something went wrong. Please try again later.',
         timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
+          hour: '2-digit',
+          minute: '2-digit',
         }),
-      };
-      setChatMessages((prev) => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 1500);
-  };
+      },
+    ]);
+  } finally {
+    setIsTyping(false);
+  }
+};
+
 
   const handleQuickQuestion = (question) => {
     const userMessage = {

@@ -4,8 +4,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Spectral', 'serif'],
-        spectral: ["Spectral", "serif"],
+        sans: ['Spectral'],
+        spectral: ["Spectral"],
       },
       colors: {
         tertiary: '#B98e2E',
