@@ -1,4 +1,4 @@
-import { packages } from "./packagesData";
+
 
 export default function BookingPage() {
   return (
