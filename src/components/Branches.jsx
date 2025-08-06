@@ -156,7 +156,7 @@ const Branches = () => {
               </h4>
 
               <p className="text-gray-700 mb-8">
-                Our new branch opening soon to serve the Gurd Sholla community.
+                Our new branch opening soon.
               </p>
 
               {/* Construction Progress Bar with animation */}
