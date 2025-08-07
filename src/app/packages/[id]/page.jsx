@@ -170,7 +170,10 @@ export default function PackageDetailPage({ params }) {
           </div>
         </div>
       </div>
+<<<<<<< HEAD
       <Footer />
+=======
+>>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
     </div>
   );
 }
