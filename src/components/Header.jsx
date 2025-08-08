@@ -38,7 +38,11 @@ const Header = () => {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
         <div className="flex items-center space-x-4 mb-2 md:mb-0">
           <img
-            src={scrolled ? "/assets/logo.webp" : "/assets/FinalLogo.png"}
+            src={
+              scrolled
+                ? "/assets/logo.webp"
+                : "https://res.cloudinary.com/do7zynrhs/image/upload/v1754635685/Final_Logo-04_bbxece.png"
+            }
             alt="Logo"
             className="w-16 h-16 hover:scale-105 transition-transform duration-300"
           />

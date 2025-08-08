@@ -22,7 +22,7 @@ const Hero = () => {
         className={`absolute inset-0 w-full h-full object-cover z-0 transition-opacity duration-700 ${
           videoReady ? "opacity-100" : "opacity-0"
         }`}
-        src="https://res.cloudinary.com/do7zynrhs/video/upload/v1753882995/video_2025-07-30_16-42-53_fjgigs.mp4"
+        src="https://res.cloudinary.com/do7zynrhs/video/upload/v1754634743/video_2025-08-08_09-27-22_ialuzj.mp4"
         autoPlay
         loop
         muted
