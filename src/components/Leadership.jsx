@@ -48,17 +48,17 @@ const Leadership = () => {
     {
       id: 6,
       name: "Biruk Nikodimos",
-      title: "Director, Ict & Digital Health",
+      title: "Director, ICT & Digital Health",
       subtitle: "",
-      image: "/assets/leadership/zelalem.webp",
+      image: "/assets/leadership/biruk.webp",
       level: 2,
     },
     {
       id: 7,
-      name: "Alodian Zeru",
+      name: "Alodia Zeru",
       title: "Director, Buisness Development & Partnerships",
       subtitle: "",
-      image: "/assets/leadership/wedu.webp",
+      image: "/assets/leadership/alodia.webp",
       level: 2,
     },
   ];
@@ -139,7 +139,7 @@ const Leadership = () => {
             <img
               src={leader.image}
               alt={leader.name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className=" h-full object-cover transition-transform duration-500 group-hover:scale-110"
               onError={(e) => {
                 e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                   leader.name
