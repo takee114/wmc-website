@@ -1,38 +1,4 @@
 import SecondNavBar from "@/components/SecondNavBar";
-<<<<<<< HEAD
-import Footer from "@/components/Footer";
-
-export default function PackagesPage() {
-  const packages = [
-    {
-      id: "comprehensive-male",
-      name: "Comprehensive Advance Program - Male Health Check-up",
-      price: "฿15,900",
-      description: "Complete health screening package for adult males",
-      ageGroup: "Adult Male",
-      duration: "3-4 hours",
-      tests: 15,
-    },
-    {
-      id: "comprehensive-female-over40",
-      name: "Comprehensive Advance Program-Female (Over40)",
-      price: "฿17,900",
-      description: "Specialized health screening for women over 40",
-      ageGroup: "Female Over 40",
-      duration: "4-5 hours",
-      tests: 18,
-    },
-    {
-      id: "adolescent-program",
-      name: "Adolescent Age Program Health Check-up(12-18 Years)",
-      price: "฿8,900",
-      description: "Health screening designed for teenagers and adolescents",
-      ageGroup: "12-18 Years",
-      duration: "2-3 hours",
-      tests: 10,
-    },
-  ];
-=======
 import packages from "./packageData";
 
 export default function PackagesPage() {
@@ -43,7 +9,6 @@ export default function PackagesPage() {
   }));
 
   const icons = ["👴", "👵", "🧒", "👨", "👩", "👧"];
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
 
   return (
     <div className="min-h-screen bg-gradient-to-tr from-emerald-50 via-white to-blue-50">
@@ -61,40 +26,12 @@ export default function PackagesPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-<<<<<<< HEAD
-          {packages.map((pkg, idx) => (
-=======
           {packageList.map((pkg, idx) => (
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
             <a key={pkg.id} href={`/packages/${pkg.id}`} className="group">
               <div className="bg-white rounded-3xl shadow-xl border border-gray-100 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl relative flex flex-col min-h-[420px]">
                 {/* Decorative icon */}
                 <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-10">
                   <div
-<<<<<<< HEAD
-                    className={`w-20 h-20 rounded-full flex items-center justify-center shadow-lg border-4 border-white
-                    ${
-                      idx === 0
-                        ? "bg-emerald-100"
-                        : idx === 1
-                        ? "bg-pink-100"
-                        : "bg-blue-100"
-                    }`}
-                    style={{ overflow: "visible" }}
-                  >
-                    <span
-                      className={`text-5xl
-                      ${
-                        idx === 0
-                          ? "text-emerald-600"
-                          : idx === 1
-                          ? "text-pink-600"
-                          : "text-blue-600"
-                      }`}
-                      style={{ lineHeight: 1 }}
-                    >
-                      {idx === 0 ? "🧑‍⚕️" : idx === 1 ? "👩‍⚕️" : "🧒"}
-=======
                     className="w-20 h-20 rounded-full flex items-center justify-center shadow-lg border-4 border-white bg-gray-100"
                     style={{ overflow: "visible" }}
                   >
@@ -103,7 +40,6 @@ export default function PackagesPage() {
                       style={{ lineHeight: 1 }}
                     >
                       {icons[idx % icons.length]}
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
                     </span>
                   </div>
                 </div>
@@ -118,11 +54,7 @@ export default function PackagesPage() {
                   </div>
                   <div className="flex flex-col gap-4 mb-6">
                     <div className="flex justify-center gap-3 flex-wrap">
-<<<<<<< HEAD
-                      <span className="bg-emerald-50 text-emerald-700 text-sm font-semibold px-4 py-2 rounded-full border border-emerald-100">
-=======
                       <span className="bg-gray-100 text-gray-800 text-sm font-semibold px-4 py-2 rounded-full border border-gray-200">
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
                         {pkg.ageGroup}
                       </span>
                       <span className="bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-2 rounded-full border border-blue-100">
@@ -198,10 +130,6 @@ export default function PackagesPage() {
           </div>
         </div>
       </div>
-<<<<<<< HEAD
-      <Footer />
-=======
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
     </div>
   );
 }

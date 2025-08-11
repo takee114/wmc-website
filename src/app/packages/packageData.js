@@ -1,17 +1,11 @@
 
   // Package data for different packages
   const  packageData = {
-<<<<<<< HEAD
-    "comprehensive-male": {
-      name: "Comprehensive Advance Program - Male Health Check-up",
-      price: "฿15,900",
-=======
     "comprehensive-male-over40": {
       name: "Comprehensive Advance Program - Health Check-up Male (Over40)",
       ageGroup: "Male Over 40",
       tests: 15,
       price: "45,000",
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -44,25 +38,15 @@
       preparation: "12-hour fasting required",
       results: "Available within 7 days",
     },
-<<<<<<< HEAD
-    "comprehensive-female-over40": {
-      name: "Comprehensive Advance Program - Female (Over 40)",
-      price: "฿17,900",
-=======
      "comprehensive-female-over40": {
       name: "Comprehensive Advance Program-Female (Over40)",
       ageGroup: "Female Over 40",
       tests: 18,
       price: "50,000",
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
         "Tourism Activity Price is not included in procedure package price and if you are interested in travel activities after health screening, please contact our Business Center for recommendation of the travel agency that meets our standard.",
-<<<<<<< HEAD
-        "Prices are valid until 31 December 2025",
-=======
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
         "The service is available 365 days from the date of purchase.",
       ],
       inclusions: {
@@ -97,17 +81,11 @@
       preparation: "12-hour fasting required",
       results: "Available within 7 days",
     },
-<<<<<<< HEAD
-    "adolescent-program": {
-      name: "Adolescent Age Program Health Check-up Package (12-18 Years)",
-      price: "฿8,900",
-=======
      "adolescent-male-program": {
       name: "Adolescent Age Program Health Check-up - Male (12-24 Years)",
       ageGroup: "Male 12-24 Years",
       tests: 10,
       price: "30,000",
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -138,11 +116,6 @@
       preparation: "8-hour fasting required",
       results: "Available within 5 days",
     },
-<<<<<<< HEAD
-  };
-
-  export default packageData;
-=======
     "comprehensive-male-under40": {
       name: "Comprehensive Advance Program - Male Health Check-up (Under40)",
       ageGroup: "Male Under 40",
@@ -320,4 +293,3 @@
   //     tests: 10,
   //   },
   // ];
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1

@@ -87,21 +87,11 @@ const Header = () => {
               <i className="fas fa-newspaper"></i>
               <span>News & Blog</span>
             </Link>
-<<<<<<< HEAD
-             <Link
-              href="/csr"
-              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center space-x-2"
-            >
-           <i className="fas fa-people-group"></i>
-
-
-=======
             <Link
               href="/csr"
               className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
             >
               <i className="fas fa-people-group"></i>
->>>>>>> 2b9db1723f920a70c940e30c1efa945dac4395e1
               <span>CSR</span>
             </Link>
             <Link href="">
