@@ -1,19 +1,16 @@
-// components/PatientStories.jsx
+"use client";
 import React, { useState, useEffect } from "react";
-import {
-  articles,
-  categories,
-  formatDate,
-  getCategoryColor,
-} from "./articleData";
+import ReactMarkdown from "react-markdown";
+import { articles, formatDate } from "./articleData";
 
 function PatientStories({ searchTerm }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [imagesLoaded, setImagesLoaded] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState(null);
   const articlesPerPage = 6;
 
-  // Filter articles for patient-stories category and search term
+  // Filter patient-stories articles and search term
   const filteredArticles = articles.filter((article) => {
     const matchesCategory = article.category === "patient-stories";
     const matchesSearch =
@@ -23,7 +20,7 @@ function PatientStories({ searchTerm }) {
     return matchesCategory && matchesSearch;
   });
 
-  // Calculate pagination
+  // Pagination
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
   const startIndex = (currentPage - 1) * articlesPerPage;
   const currentArticles = filteredArticles.slice(
@@ -31,7 +28,7 @@ function PatientStories({ searchTerm }) {
     startIndex + articlesPerPage
   );
 
-  // Loading state for search changes
+  // Loading on search change
   useEffect(() => {
     setIsLoading(true);
     const timer = setTimeout(() => setIsLoading(false), 400);
@@ -60,6 +57,7 @@ function PatientStories({ searchTerm }) {
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-16">
+      {/* Header */}
       <div className="flex items-center justify-between mb-8 border-b border-gray-200 pb-4">
         <h2 className="text-2xl font-bold text-[#B98C2E]">
           <i className="fas fa-user-friends mr-2"></i> Patient Stories
@@ -70,6 +68,7 @@ function PatientStories({ searchTerm }) {
         </div>
       </div>
 
+      {/* Loading */}
       {isLoading ? (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {Array.from({ length: articlesPerPage }).map((_, index) => (
@@ -89,18 +88,10 @@ function PatientStories({ searchTerm }) {
               ? `No patient story articles match "${searchTerm}". Try adjusting your search terms.`
               : "We couldn't find any patient story articles. Check back soon for updates."}
           </p>
-          <button
-            onClick={() => {
-              setSearchTerm("");
-              setCurrentPage(1);
-            }}
-            className="bg-[#B98C2E] text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg"
-          >
-            Clear Filters
-          </button>
         </div>
       ) : (
         <>
+          {/* Article Cards */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {currentArticles.map((article, index) => (
               <div
@@ -145,11 +136,10 @@ function PatientStories({ searchTerm }) {
                     {article.title}
                   </h3>
 
-                  <p className="text-gray-600 mb-4 text-sm leading-relaxed line-clamp-3">
-                    {article.excerpt}
-                  </p>
+                  <div className="prose prose-sm max-w-none mb-4 line-clamp-3 text-gray-600">
+                    <ReactMarkdown>{article.excerpt}</ReactMarkdown>
+                  </div>
 
-                  {/* Author & Read Time Section */}
                   <div
                     className="bg-gradient-to-r from-amber-50 to-amber-100 p-4 rounded-lg mb-4 border-l-4"
                     style={{
@@ -176,9 +166,12 @@ function PatientStories({ searchTerm }) {
                     </div>
                   </div>
 
-                  {/* Read More Button */}
+                  {/* Read More button */}
                   <div className="flex justify-end mt-4">
-                    <button className="px-4 py-2 rounded-lg text-white font-semibold transition-all transform hover:scale-105 shadow-md bg-[#B98C2E]">
+                    <button
+                      onClick={() => setSelectedArticle(article)}
+                      className="px-4 py-2 rounded-lg text-white font-semibold transition-all transform hover:scale-105 shadow-md bg-[#B98C2E]"
+                    >
                       Read More
                       <i className="fas fa-arrow-right ml-2"></i>
                     </button>
@@ -271,6 +264,42 @@ function PatientStories({ searchTerm }) {
                 <span className="hidden sm:inline">Next</span>
                 <i className="fas fa-chevron-right"></i>
               </button>
+            </div>
+          )}
+
+          {/* Modal */}
+          {selectedArticle && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4 py-6">
+              <div className="bg-white rounded-xl shadow-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+                {/* Close Button */}
+                <button
+                  onClick={() => setSelectedArticle(null)}
+                  className="absolute top-4 right-4 text-gray-600 hover:text-gray-900 transition-colors text-2xl font-bold"
+                  aria-label="Close modal"
+                >
+                  &times;
+                </button>
+
+                {/* Modal Content */}
+                <img
+                  src={selectedArticle.image}
+                  alt={selectedArticle.title}
+                  className="w-full h-64 object-cover rounded-t-xl"
+                />
+                <div className="p-6">
+                  <h2 className="text-2xl font-bold text-[#0A3161] mb-4">
+                    {selectedArticle.title}
+                  </h2>
+                  <p className="text-gray-500 text-sm mb-4">
+                    {formatDate(selectedArticle.date)} • {selectedArticle.readTime}
+                  </p>
+                  <div className="prose max-w-none text-gray-700 leading-relaxed">
+                    <ReactMarkdown>
+                      {selectedArticle.content || selectedArticle.excerpt}
+                    </ReactMarkdown>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </>
