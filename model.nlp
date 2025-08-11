@@ -1,0 +1,1476 @@
+{
+  "settings": {
+    "languages": [
+      "en"
+    ],
+    "nlu": {
+      "log": false
+    },
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager",
+      "log": false
+    },
+    "locales": [
+      "en"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "en": {
+        "settings": {
+          "locale": "en",
+          "trainByDomain": false,
+          "tag": "domain-manager-en",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "%doctor%,avail,is,when": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%doctor%,avail,of": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%doctor%,can,day,i,visit,what": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%day%,doctor,on,work": {
+            "intent": "doctor.by_day",
+            "domain": "default"
+          },
+          "%day%,are,avail,doctor,on,which": {
+            "intent": "doctor.by_day",
+            "domain": "default"
+          },
+          "%specialty%,doctor,for,show": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          },
+          "%specialty%,is,the,who": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          },
+          "%specialty%,a,i,see,to,want": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          },
+          "branch,do,have,which,you": {
+            "intent": "list.branches",
+            "domain": "default"
+          },
+          "branch,do,have,what,you": {
+            "intent": "list.branches",
+            "domain": "default"
+          },
+          "in,rwanda,servic": {
+            "intent": "services.rwanda",
+            "domain": "default"
+          },
+          "branch,bulbula,depart,in": {
+            "intent": "services.bulbula",
+            "domain": "default"
+          },
+          "doctor,list": {
+            "intent": "list.doctors",
+            "domain": "default"
+          },
+          "emerg,number": {
+            "intent": "emergency.contact",
+            "domain": "default"
+          },
+          "contact,do,emerg,how,i,in": {
+            "intent": "emergency.contact",
+            "domain": "default"
+          },
+          "%doctor%,for,schedul": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%doctor%,for,schedul,show": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%doctor%,doctor,schedul": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%doctor%,for,is,schedul,the,what": {
+            "intent": "doctor.availability",
+            "domain": "default"
+          },
+          "%specialty%,doctor,schedul": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          },
+          "%specialty%,for,schedul": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          },
+          "%specialty%,for,schedul,show": {
+            "intent": "doctor.by_specialty",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "doctor.availability": "default",
+          "doctor.by_day": "default",
+          "doctor.by_specialty": "default",
+          "list.branches": "default",
+          "services.rwanda": "default",
+          "services.bulbula": "default",
+          "list.doctors": "default",
+          "emergency.contact": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "when is %doctor% available",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "availability of %doctor%",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "what day can I visit %doctor%",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "doctor working on %day%",
+            "intent": "doctor.by_day"
+          },
+          {
+            "domain": "default",
+            "utterance": "which doctors are available on %day%",
+            "intent": "doctor.by_day"
+          },
+          {
+            "domain": "default",
+            "utterance": "show doctors for %specialty%",
+            "intent": "doctor.by_specialty"
+          },
+          {
+            "domain": "default",
+            "utterance": "who is the %specialty%",
+            "intent": "doctor.by_specialty"
+          },
+          {
+            "domain": "default",
+            "utterance": "i want to see a %specialty%",
+            "intent": "doctor.by_specialty"
+          },
+          {
+            "domain": "default",
+            "utterance": "which branches do you have",
+            "intent": "list.branches"
+          },
+          {
+            "domain": "default",
+            "utterance": "what branches do you have",
+            "intent": "list.branches"
+          },
+          {
+            "domain": "default",
+            "utterance": "services in rwanda",
+            "intent": "services.rwanda"
+          },
+          {
+            "domain": "default",
+            "utterance": "departments in bulbula branch",
+            "intent": "services.bulbula"
+          },
+          {
+            "domain": "default",
+            "utterance": "list doctors",
+            "intent": "list.doctors"
+          },
+          {
+            "domain": "default",
+            "utterance": "emergency number",
+            "intent": "emergency.contact"
+          },
+          {
+            "domain": "default",
+            "utterance": "how do I contact in emergency",
+            "intent": "emergency.contact"
+          },
+          {
+            "domain": "default",
+            "utterance": "schedule for %doctor%",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "show schedule for %doctor%",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "doctor %doctor% schedule",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "what is the schedule for %doctor%",
+            "intent": "doctor.availability"
+          },
+          {
+            "domain": "default",
+            "utterance": "doctor %specialty% schedule",
+            "intent": "doctor.by_specialty"
+          },
+          {
+            "domain": "default",
+            "utterance": "schedule for %specialty%",
+            "intent": "doctor.by_specialty"
+          },
+          {
+            "domain": "default",
+            "utterance": "show schedule for %specialty%",
+            "intent": "doctor.by_specialty"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "en",
+              "tag": "nlu-en",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "when": 1,
+              "is": 1,
+              "%doctor%": 1,
+              "avail": 1,
+              "of": 1,
+              "what": 1,
+              "day": 1,
+              "can": 1,
+              "i": 1,
+              "visit": 1,
+              "doctor": 1,
+              "work": 1,
+              "on": 1,
+              "%day%": 1,
+              "which": 1,
+              "are": 1,
+              "show": 1,
+              "for": 1,
+              "%specialty%": 1,
+              "who": 1,
+              "the": 1,
+              "want": 1,
+              "to": 1,
+              "see": 1,
+              "a": 1,
+              "branch": 1,
+              "do": 1,
+              "you": 1,
+              "have": 1,
+              "servic": 1,
+              "in": 1,
+              "rwanda": 1,
+              "depart": 1,
+              "bulbula": 1,
+              "list": 1,
+              "emerg": 1,
+              "number": 1,
+              "how": 1,
+              "contact": 1,
+              "schedul": 1
+            },
+            "intents": {
+              "doctor.availability": 1,
+              "doctor.by_day": 1,
+              "doctor.by_specialty": 1,
+              "list.branches": 1,
+              "services.rwanda": 1,
+              "services.bulbula": 1,
+              "list.doctors": 1,
+              "emergency.contact": 1
+            },
+            "intentFeatures": {
+              "doctor.availability": {
+                "when": 1,
+                "is": 1,
+                "%doctor%": 1,
+                "avail": 1,
+                "of": 1,
+                "what": 1,
+                "day": 1,
+                "can": 1,
+                "i": 1,
+                "visit": 1,
+                "schedul": 1,
+                "for": 1,
+                "show": 1,
+                "doctor": 1,
+                "the": 1
+              },
+              "doctor.by_day": {
+                "doctor": 1,
+                "work": 1,
+                "on": 1,
+                "%day%": 1,
+                "which": 1,
+                "are": 1,
+                "avail": 1
+              },
+              "doctor.by_specialty": {
+                "show": 1,
+                "doctor": 1,
+                "for": 1,
+                "%specialty%": 1,
+                "who": 1,
+                "is": 1,
+                "the": 1,
+                "i": 1,
+                "want": 1,
+                "to": 1,
+                "see": 1,
+                "a": 1,
+                "schedul": 1
+              },
+              "list.branches": {
+                "which": 1,
+                "branch": 1,
+                "do": 1,
+                "you": 1,
+                "have": 1,
+                "what": 1
+              },
+              "services.rwanda": {
+                "servic": 1,
+                "in": 1,
+                "rwanda": 1
+              },
+              "services.bulbula": {
+                "depart": 1,
+                "in": 1,
+                "bulbula": 1,
+                "branch": 1
+              },
+              "list.doctors": {
+                "list": 1,
+                "doctor": 1
+              },
+              "emergency.contact": {
+                "emerg": 1,
+                "number": 1,
+                "how": 1,
+                "do": 1,
+                "i": 1,
+                "contact": 1,
+                "in": 1
+              }
+            },
+            "featuresToIntent": {
+              "when": [
+                "doctor.availability"
+              ],
+              "is": [
+                "doctor.availability",
+                "doctor.by_specialty"
+              ],
+              "%doctor%": [
+                "doctor.availability"
+              ],
+              "avail": [
+                "doctor.availability",
+                "doctor.by_day"
+              ],
+              "of": [
+                "doctor.availability"
+              ],
+              "what": [
+                "doctor.availability",
+                "list.branches"
+              ],
+              "day": [
+                "doctor.availability"
+              ],
+              "can": [
+                "doctor.availability"
+              ],
+              "i": [
+                "doctor.availability",
+                "doctor.by_specialty",
+                "emergency.contact"
+              ],
+              "visit": [
+                "doctor.availability"
+              ],
+              "schedul": [
+                "doctor.availability",
+                "doctor.by_specialty"
+              ],
+              "for": [
+                "doctor.availability",
+                "doctor.by_specialty"
+              ],
+              "show": [
+                "doctor.availability",
+                "doctor.by_specialty"
+              ],
+              "doctor": [
+                "doctor.availability",
+                "doctor.by_day",
+                "doctor.by_specialty",
+                "list.doctors"
+              ],
+              "the": [
+                "doctor.availability",
+                "doctor.by_specialty"
+              ],
+              "work": [
+                "doctor.by_day"
+              ],
+              "on": [
+                "doctor.by_day"
+              ],
+              "%day%": [
+                "doctor.by_day"
+              ],
+              "which": [
+                "doctor.by_day",
+                "list.branches"
+              ],
+              "are": [
+                "doctor.by_day"
+              ],
+              "%specialty%": [
+                "doctor.by_specialty"
+              ],
+              "who": [
+                "doctor.by_specialty"
+              ],
+              "want": [
+                "doctor.by_specialty"
+              ],
+              "to": [
+                "doctor.by_specialty"
+              ],
+              "see": [
+                "doctor.by_specialty"
+              ],
+              "a": [
+                "doctor.by_specialty"
+              ],
+              "branch": [
+                "list.branches",
+                "services.bulbula"
+              ],
+              "do": [
+                "list.branches",
+                "emergency.contact"
+              ],
+              "you": [
+                "list.branches"
+              ],
+              "have": [
+                "list.branches"
+              ],
+              "servic": [
+                "services.rwanda"
+              ],
+              "in": [
+                "services.rwanda",
+                "services.bulbula",
+                "emergency.contact"
+              ],
+              "rwanda": [
+                "services.rwanda"
+              ],
+              "depart": [
+                "services.bulbula"
+              ],
+              "bulbula": [
+                "services.bulbula"
+              ],
+              "list": [
+                "list.doctors"
+              ],
+              "emerg": [
+                "emergency.contact"
+              ],
+              "number": [
+                "emergency.contact"
+              ],
+              "how": [
+                "emergency.contact"
+              ],
+              "contact": [
+                "emergency.contact"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "en",
+                "tag": "nlu-en",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true
+              },
+              "features": [
+                "when",
+                "is",
+                "%doctor%",
+                "avail",
+                "of",
+                "what",
+                "day",
+                "can",
+                "i",
+                "visit",
+                "doctor",
+                "work",
+                "on",
+                "%day%",
+                "which",
+                "are",
+                "show",
+                "for",
+                "%specialty%",
+                "who",
+                "the",
+                "want",
+                "to",
+                "see",
+                "a",
+                "branch",
+                "do",
+                "you",
+                "have",
+                "servic",
+                "in",
+                "rwanda",
+                "depart",
+                "bulbula",
+                "list",
+                "emerg",
+                "number",
+                "how",
+                "contact",
+                "schedul"
+              ],
+              "intents": [
+                "doctor.availability",
+                "doctor.by_day",
+                "doctor.by_specialty",
+                "list.branches",
+                "services.rwanda",
+                "services.bulbula",
+                "list.doctors",
+                "emergency.contact"
+              ],
+              "perceptrons": [
+                [
+                  0.9478331208229065,
+                  0.4248408377170563,
+                  9.992166519165039,
+                  1.8284515142440796,
+                  1.5450036525726318,
+                  0.1269814670085907,
+                  0.8964536190032959,
+                  0.8964536190032959,
+                  0.44734615087509155,
+                  0.8964536190032959,
+                  0.12231958657503128,
+                  -0.20390313863754272,
+                  -0.8972026109695435,
+                  -0.8972026109695435,
+                  -0.7832194566726685,
+                  -0.6373002529144287,
+                  0.025046061724424362,
+                  0.36357465386390686,
+                  -4.329544544219971,
+                  -0.1449107527732849,
+                  -0.5243662595748901,
+                  -0.12595902383327484,
+                  -0.12595902383327484,
+                  -0.12595902383327484,
+                  -0.12595902383327484,
+                  -0.6731184720993042,
+                  -0.775471031665802,
+                  -0.4973622262477875,
+                  -0.4973622262477875,
+                  -0.28674080967903137,
+                  -0.6945218443870544,
+                  -0.28674080967903137,
+                  -0.11290492862462997,
+                  -0.11290492862462997,
+                  -0.9525166153907776,
+                  -0.6865895390510559,
+                  -0.4295436143875122,
+                  -0.19705288112163544,
+                  -0.19705288112163544,
+                  2.922290086746216,
+                  1.0284936713793738
+                ],
+                [
+                  -0.21407772600650787,
+                  -0.2914872169494629,
+                  -1.1224007606506348,
+                  0.8595679402351379,
+                  -0.2954711318016052,
+                  -0.01910150982439518,
+                  0,
+                  0,
+                  -0.07256276160478592,
+                  0,
+                  1.6099797487258911,
+                  3.2242770195007324,
+                  4.665318489074707,
+                  4.665318489074707,
+                  1.0170252323150635,
+                  1.4354389905929565,
+                  -0.5336386561393738,
+                  -0.5599415898323059,
+                  -1.0747592449188232,
+                  -0.05019863322377205,
+                  -0.05019863322377205,
+                  -0.04121747985482216,
+                  -0.04121747985482216,
+                  -0.04121747985482216,
+                  -0.04121747985482216,
+                  -0.4601399898529053,
+                  -0.42529869079589844,
+                  -0.3999200165271759,
+                  -0.3999200165271759,
+                  -0.10470456629991531,
+                  -0.19117282330989838,
+                  -0.10470456629991531,
+                  -0.03705238178372383,
+                  -0.03705238178372383,
+                  -1.5739015340805054,
+                  -0.12098213285207748,
+                  -0.09499473869800568,
+                  -0.01572539284825325,
+                  -0.01572539284825325,
+                  -0.9133846163749695,
+                  0.04391603725763207
+                ],
+                [
+                  -0.17470687627792358,
+                  0.6127354502677917,
+                  -4.472152233123779,
+                  -0.5585030317306519,
+                  -0.05819696933031082,
+                  -1.3605271577835083,
+                  -0.0814262181520462,
+                  -0.0814262181520462,
+                  0.3148055374622345,
+                  -0.0814262181520462,
+                  1.3266278505325317,
+                  -0.5438454747200012,
+                  -0.7931917905807495,
+                  -0.7931917905807495,
+                  -0.41664841771125793,
+                  -0.20154999196529388,
+                  0.5664830803871155,
+                  1.211419701576233,
+                  10.190605163574219,
+                  1.9142922163009644,
+                  0.8537103533744812,
+                  0.7625972628593445,
+                  0.7625972628593445,
+                  0.7625972628593445,
+                  0.7625972628593445,
+                  -0.5295552611351013,
+                  -0.5863955020904541,
+                  -0.2946837246417999,
+                  -0.2946837246417999,
+                  -0.2801567614078522,
+                  -0.7919504642486572,
+                  -0.2801567614078522,
+                  -0.16097702085971832,
+                  -0.16097702085971832,
+                  -1.8278778791427612,
+                  -0.6431286334991455,
+                  -0.3562738597393036,
+                  -0.21528248488903046,
+                  -0.21528248488903046,
+                  1.927815556526184,
+                  0.7284766757862378
+                ],
+                [
+                  -0.017980454489588737,
+                  -0.26773905754089355,
+                  -0.651814341545105,
+                  -0.31514981389045715,
+                  -0.02077965810894966,
+                  1.3776346445083618,
+                  -0.21321941912174225,
+                  -0.21321941912174225,
+                  -0.7185869216918945,
+                  -0.21321941912174225,
+                  -0.5118997693061829,
+                  -0.04008026421070099,
+                  -0.30627191066741943,
+                  -0.30627191066741943,
+                  1.338139295578003,
+                  -0.2548164427280426,
+                  -0.03377031162381172,
+                  -0.3212724030017853,
+                  -0.08857046812772751,
+                  -0.017760708928108215,
+                  -0.2373313456773758,
+                  -0.011680415831506252,
+                  -0.011680415831506252,
+                  -0.011680415831506252,
+                  -0.011680415831506252,
+                  2.6485698223114014,
+                  2.9944143295288086,
+                  3.4712300300598145,
+                  3.4712300300598145,
+                  -0.10024060308933258,
+                  -1.4090570211410522,
+                  -0.10024060308933258,
+                  -0.7962999939918518,
+                  -0.7962999939918518,
+                  -0.12140773981809616,
+                  -0.5648046731948853,
+                  -0.10000298172235489,
+                  -0.4244785010814667,
+                  -0.4244785010814667,
+                  -0.38805311918258667,
+                  0.34019447985600343
+                ],
+                [
+                  -0.07324394583702087,
+                  -0.23855853080749512,
+                  -0.41665035486221313,
+                  -0.27444595098495483,
+                  -0.1700931191444397,
+                  -0.03562594950199127,
+                  -0.011831003241240978,
+                  -0.011831003241240978,
+                  -0.787539541721344,
+                  -0.011831003241240978,
+                  -0.5306108593940735,
+                  -0.10452524572610855,
+                  -0.13088074326515198,
+                  -0.13088074326515198,
+                  -0.04049110412597656,
+                  -0.021578073501586914,
+                  -0.06365576386451721,
+                  -0.23680366575717926,
+                  -0.3209613263607025,
+                  -0.14217621088027954,
+                  -0.1603897511959076,
+                  -0.0186774842441082,
+                  -0.0186774842441082,
+                  -0.0186774842441082,
+                  -0.0186774842441082,
+                  -1.3377692699432373,
+                  -0.7718921899795532,
+                  -0.01998729817569256,
+                  -0.01998729817569256,
+                  5.163698673248291,
+                  3.100944757461548,
+                  5.163698673248291,
+                  -1.3135157823562622,
+                  -1.3135157823562622,
+                  -0.32346388697624207,
+                  -0.9095705151557922,
+                  -0.14332018792629242,
+                  -0.7476248741149902,
+                  -0.7476248741149902,
+                  -0.3028372526168823,
+                  0.8594457736906401
+                ],
+                [
+                  -0.041875455528497696,
+                  -0.14306409657001495,
+                  -0.2708583474159241,
+                  -0.1389508843421936,
+                  -0.06189500167965889,
+                  -0.4625258147716522,
+                  -0.012181435711681843,
+                  -0.012181435711681843,
+                  -0.45572149753570557,
+                  -0.012181435711681843,
+                  -0.3022935092449188,
+                  -0.0556149035692215,
+                  -0.07958326488733292,
+                  -0.07958326488733292,
+                  -0.48591360449790955,
+                  -0.01590934954583645,
+                  -0.05197000131011009,
+                  -0.15624000132083893,
+                  -0.18261675536632538,
+                  -0.0689072236418724,
+                  -0.08858319371938705,
+                  -0.017908314242959023,
+                  -0.017908314242959023,
+                  -0.017908314242959023,
+                  -0.017908314242959023,
+                  3.2668163776397705,
+                  -1.334460735321045,
+                  -0.8948134183883667,
+                  -0.8948134183883667,
+                  -1.3465895652770996,
+                  2.3745553493499756,
+                  -1.3465895652770996,
+                  4.161309719085693,
+                  4.161309719085693,
+                  -0.1443367451429367,
+                  -0.5450912714004517,
+                  -0.11093084514141083,
+                  -0.40856635570526123,
+                  -0.40856635570526123,
+                  -0.21428747475147247,
+                  0.32045075122089706
+                ],
+                [
+                  -0.02210608310997486,
+                  -0.043423961848020554,
+                  -1.7767620086669922,
+                  -0.4836006164550781,
+                  -0.01753154955804348,
+                  -0.17908871173858643,
+                  -0.013052526861429214,
+                  -0.013052526861429214,
+                  -0.10876922309398651,
+                  -0.013052526861429214,
+                  3.5714094638824463,
+                  -1.2192299365997314,
+                  -1.6483330726623535,
+                  -1.6483330726623535,
+                  -0.4463790953159332,
+                  -0.4250905513763428,
+                  -1.1710456609725952,
+                  -1.2413407564163208,
+                  -2.0999391078948975,
+                  -0.0034300489351153374,
+                  -0.014469793066382408,
+                  -0.0012629699194803834,
+                  -0.0012629699194803834,
+                  -0.0012629699194803834,
+                  -0.0012629699194803834,
+                  -0.30238279700279236,
+                  -0.26161879301071167,
+                  -0.16702455282211304,
+                  -0.16702455282211304,
+                  -0.2750970721244812,
+                  -0.5066891312599182,
+                  -0.2750970721244812,
+                  -0.13386952877044678,
+                  -0.13386952877044678,
+                  8.878923416137695,
+                  -0.5875396728515625,
+                  -0.49294525384902954,
+                  -0.08374802768230438,
+                  -0.08374802768230438,
+                  -2.6575918197631836,
+                  1.1024127392220442
+                ],
+                [
+                  -0.06981576234102249,
+                  -0.2726867198944092,
+                  -0.9126152396202087,
+                  -0.3101772367954254,
+                  -0.16632716357707977,
+                  -0.6407014727592468,
+                  -0.3474864065647125,
+                  -0.3474864065647125,
+                  0.8318048119544983,
+                  -0.3474864065647125,
+                  -0.8666466474533081,
+                  -0.1844010055065155,
+                  -0.23397165536880493,
+                  -0.23397165536880493,
+                  -0.4126722812652588,
+                  -0.030837880447506905,
+                  -0.09454091638326645,
+                  -0.2654644548892975,
+                  -0.7919105887413025,
+                  -0.1525726318359375,
+                  -0.17837734520435333,
+                  -0.44934049248695374,
+                  -0.44934049248695374,
+                  -0.44934049248695374,
+                  -0.44934049248695374,
+                  -1.0922257900238037,
+                  1.0769069194793701,
+                  -0.6193730235099792,
+                  -0.6193730235099792,
+                  -0.8933554291725159,
+                  0.3332778513431549,
+                  -0.8933554291725159,
+                  -0.44782382249832153,
+                  -0.44782382249832153,
+                  -0.47790542244911194,
+                  7.239068031311035,
+                  5.517814636230469,
+                  1.7099493741989136,
+                  1.7099493741989136,
+                  -0.3977438509464264,
+                  1.4011764280760814
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "en",
+        "when is %doctor% available"
+      ],
+      [
+        "en",
+        "availability of %doctor%"
+      ],
+      [
+        "en",
+        "what day can I visit %doctor%"
+      ],
+      [
+        "en",
+        "doctor working on %day%"
+      ],
+      [
+        "en",
+        "which doctors are available on %day%"
+      ],
+      [
+        "en",
+        "show doctors for %specialty%"
+      ],
+      [
+        "en",
+        "who is the %specialty%"
+      ],
+      [
+        "en",
+        "i want to see a %specialty%"
+      ],
+      [
+        "en",
+        "which branches do you have"
+      ],
+      [
+        "en",
+        "what branches do you have"
+      ],
+      [
+        "en",
+        "services in rwanda"
+      ],
+      [
+        "en",
+        "departments in bulbula branch"
+      ],
+      [
+        "en",
+        "list doctors"
+      ],
+      [
+        "en",
+        "emergency number"
+      ],
+      [
+        "en",
+        "how do I contact in emergency"
+      ],
+      [
+        "en",
+        "schedule for %doctor%"
+      ],
+      [
+        "en",
+        "show schedule for %doctor%"
+      ],
+      [
+        "en",
+        "doctor %doctor% schedule"
+      ],
+      [
+        "en",
+        "what is the schedule for %doctor%"
+      ],
+      [
+        "en",
+        "doctor %specialty% schedule"
+      ],
+      [
+        "en",
+        "schedule for %specialty%"
+      ],
+      [
+        "en",
+        "show schedule for %specialty%"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {
+      "en": {
+        "day": {
+          "name": "day",
+          "type": "enum",
+          "rules": [
+            {
+              "option": "monday",
+              "texts": [
+                "monday"
+              ]
+            },
+            {
+              "option": "tuesday",
+              "texts": [
+                "tuesday"
+              ]
+            },
+            {
+              "option": "wednesday",
+              "texts": [
+                "wednesday"
+              ]
+            },
+            {
+              "option": "thursday",
+              "texts": [
+                "thursday"
+              ]
+            },
+            {
+              "option": "friday",
+              "texts": [
+                "friday"
+              ]
+            },
+            {
+              "option": "saturday",
+              "texts": [
+                "saturday"
+              ]
+            }
+          ]
+        },
+        "doctor": {
+          "name": "doctor",
+          "type": "enum",
+          "rules": [
+            {
+              "option": "Dr Eshetu Gezahegn MD",
+              "texts": [
+                "Dr Eshetu Gezahegn MD"
+              ]
+            },
+            {
+              "option": "Dr. Abnet Tafesse Mengesha",
+              "texts": [
+                "Dr. Abnet Tafesse Mengesha"
+              ]
+            },
+            {
+              "option": "Dr. Adila Jelaludin Ahmed",
+              "texts": [
+                "Dr. Adila Jelaludin Ahmed"
+              ]
+            },
+            {
+              "option": "Dr. Ahmed Mohammed",
+              "texts": [
+                "Dr. Ahmed Mohammed"
+              ]
+            },
+            {
+              "option": "Dr. Amare Gulilat",
+              "texts": [
+                "Dr. Amare Gulilat"
+              ]
+            },
+            {
+              "option": "Dr. Betel Hailu Alemayehu",
+              "texts": [
+                "Dr. Betel Hailu Alemayehu"
+              ]
+            },
+            {
+              "option": "Dr. Burhan Feki Oumer",
+              "texts": [
+                "Dr. Burhan Feki Oumer"
+              ]
+            },
+            {
+              "option": "Dr. Cheru Beyene Tesso",
+              "texts": [
+                "Dr. Cheru Beyene Tesso"
+              ]
+            },
+            {
+              "option": "Dr. Dawit Mesfin Tirfe",
+              "texts": [
+                "Dr. Dawit Mesfin Tirfe"
+              ]
+            },
+            {
+              "option": "Dr. Elfign Fekadu Eteffa",
+              "texts": [
+                "Dr. Elfign Fekadu Eteffa"
+              ]
+            },
+            {
+              "option": "Dr. Eskinder Tesfaye Negussie",
+              "texts": [
+                "Dr. Eskinder Tesfaye Negussie"
+              ]
+            },
+            {
+              "option": "Dr. Fasil Nigusse Fiseha",
+              "texts": [
+                "Dr. Fasil Nigusse Fiseha"
+              ]
+            },
+            {
+              "option": "Dr. Getachew Desta",
+              "texts": [
+                "Dr. Getachew Desta"
+              ]
+            },
+            {
+              "option": "Dr. Habtamu Aderaw Zeru",
+              "texts": [
+                "Dr. Habtamu Aderaw Zeru"
+              ]
+            },
+            {
+              "option": "Dr. Hiwot Dereje",
+              "texts": [
+                "Dr. Hiwot Dereje"
+              ]
+            },
+            {
+              "option": "Dr. Jemal Haji Abdulahi",
+              "texts": [
+                "Dr. Jemal Haji Abdulahi"
+              ]
+            },
+            {
+              "option": "Dr. Mekdim Tadesse",
+              "texts": [
+                "Dr. Mekdim Tadesse"
+              ]
+            },
+            {
+              "option": "Dr. Melaku Asfawesen",
+              "texts": [
+                "Dr. Melaku Asfawesen"
+              ]
+            },
+            {
+              "option": "Dr. Melka Kenea Supha",
+              "texts": [
+                "Dr. Melka Kenea Supha"
+              ]
+            },
+            {
+              "option": "Dr. Mulalem Wondafrash Mengesha",
+              "texts": [
+                "Dr. Mulalem Wondafrash Mengesha"
+              ]
+            },
+            {
+              "option": "Dr. Mulusew Melke Kabtimmer",
+              "texts": [
+                "Dr. Mulusew Melke Kabtimmer"
+              ]
+            },
+            {
+              "option": "Dr. Nardos Temesgen",
+              "texts": [
+                "Dr. Nardos Temesgen"
+              ]
+            },
+            {
+              "option": "Dr. Nigussie Berihun Yigzaw",
+              "texts": [
+                "Dr. Nigussie Berihun Yigzaw"
+              ]
+            },
+            {
+              "option": "Dr. Oliyad Tarekegn Gurmu",
+              "texts": [
+                "Dr. Oliyad Tarekegn Gurmu"
+              ]
+            },
+            {
+              "option": "Dr. Seifu Kebede Kassa",
+              "texts": [
+                "Dr. Seifu Kebede Kassa"
+              ]
+            },
+            {
+              "option": "Dr. Solomon Afework Mengistu",
+              "texts": [
+                "Dr. Solomon Afework Mengistu"
+              ]
+            },
+            {
+              "option": "Dr. Tefera Muche",
+              "texts": [
+                "Dr. Tefera Muche"
+              ]
+            },
+            {
+              "option": "Dr. Tola Bayissa Tollosa",
+              "texts": [
+                "Dr. Tola Bayissa Tollosa"
+              ]
+            },
+            {
+              "option": "Dr. Tsion Zebdiwos Chema",
+              "texts": [
+                "Dr. Tsion Zebdiwos Chema"
+              ]
+            },
+            {
+              "option": "Dr. Yibeltal Assefa Tedla",
+              "texts": [
+                "Dr. Yibeltal Assefa Tedla"
+              ]
+            },
+            {
+              "option": "Dr. Yoseph Mamo ",
+              "texts": [
+                "Dr. Yoseph Mamo "
+              ]
+            }
+          ]
+        },
+        "specialty": {
+          "name": "specialty",
+          "type": "enum",
+          "rules": [
+            {
+              "option": "internal medicine",
+              "texts": [
+                "internal medicine"
+              ]
+            },
+            {
+              "option": "neurologist",
+              "texts": [
+                "neurologist"
+              ]
+            },
+            {
+              "option": "pediatrics",
+              "texts": [
+                "pediatrics"
+              ]
+            },
+            {
+              "option": "dermatovenerologist ",
+              "texts": [
+                "dermatovenerologist "
+              ]
+            },
+            {
+              "option": "endocrinology ",
+              "texts": [
+                "endocrinology "
+              ]
+            },
+            {
+              "option": "internal medicine ",
+              "texts": [
+                "internal medicine "
+              ]
+            },
+            {
+              "option": "obstetrics and gynecology",
+              "texts": [
+                "obstetrics and gynecology"
+              ]
+            },
+            {
+              "option": "orthopedic surgeon",
+              "texts": [
+                "orthopedic surgeon"
+              ]
+            },
+            {
+              "option": "gastroenterologist ",
+              "texts": [
+                "gastroenterologist "
+              ]
+            },
+            {
+              "option": "orthopedic surgeon ",
+              "texts": [
+                "orthopedic surgeon "
+              ]
+            },
+            {
+              "option": "hepatobiliary surgeon",
+              "texts": [
+                "hepatobiliary surgeon"
+              ]
+            },
+            {
+              "option": "urosurgeon ",
+              "texts": [
+                "urosurgeon "
+              ]
+            },
+            {
+              "option": "rheumatologist",
+              "texts": [
+                "rheumatologist"
+              ]
+            },
+            {
+              "option": "nephrologist ",
+              "texts": [
+                "nephrologist "
+              ]
+            },
+            {
+              "option": "general surgeon and sub-speciality in kidney transplant surgery",
+              "texts": [
+                "general surgeon and sub-speciality in kidney transplant surgery"
+              ]
+            },
+            {
+              "option": "colorectal surgeon",
+              "texts": [
+                "colorectal surgeon"
+              ]
+            },
+            {
+              "option": "neurosurgeon",
+              "texts": [
+                "neurosurgeon"
+              ]
+            },
+            {
+              "option": "gynacologist",
+              "texts": [
+                "gynacologist"
+              ]
+            },
+            {
+              "option": "obstetrics and gynecology ",
+              "texts": [
+                "obstetrics and gynecology "
+              ]
+            },
+            {
+              "option": "senior pediatrician",
+              "texts": [
+                "senior pediatrician"
+              ]
+            },
+            {
+              "option": "clinical hematology",
+              "texts": [
+                "clinical hematology"
+              ]
+            },
+            {
+              "option": "psychiatry ",
+              "texts": [
+                "psychiatry "
+              ]
+            },
+            {
+              "option": "internal medicine /pulmonology /critical care",
+              "texts": [
+                "internal medicine /pulmonology /critical care"
+              ]
+            },
+            {
+              "option": "oncologist",
+              "texts": [
+                "oncologist"
+              ]
+            },
+            {
+              "option": "cardiologist",
+              "texts": [
+                "cardiologist"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {}
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {
+    "doctor.availability": {
+      "doctor": {
+        "intent": "doctor.availability",
+        "entity": "doctor",
+        "mandatory": false,
+        "locales": {}
+      }
+    },
+    "doctor.by_day": {
+      "day": {
+        "intent": "doctor.by_day",
+        "entity": "day",
+        "mandatory": false,
+        "locales": {}
+      }
+    },
+    "doctor.by_specialty": {
+      "specialty": {
+        "intent": "doctor.by_specialty",
+        "entity": "specialty",
+        "mandatory": false,
+        "locales": {}
+      }
+    }
+  }
+}

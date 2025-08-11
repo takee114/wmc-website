@@ -1,14 +1,14 @@
 // news.jsx (main page)
 "use client";
 // import Footer from "@/components/Footer";git 
-import React, { useState, useEffect, useRef, Suspense } from "react";
+import SecondNavBar from "@/components/SecondNavBar";
 import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import AllArticles from "./components/AllArticles";
 import HealthTips from "./components/HealthTips";
-import MedicalNews from "./components/MedicalNews";
 import HospitalUpdates from "./components/HospitalUpdates";
+import MedicalNews from "./components/MedicalNews";
 import PatientStories from "./components/PatientStories";
-import SecondNavBar from "@/components/SecondNavBar";
 
 function MainComponent() {
   const [currentCategory, setCurrentCategory] = useState("all");

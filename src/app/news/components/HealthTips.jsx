@@ -227,4 +227,3 @@ function HealthTips({ searchTerm }) {
 }
 
 export default HealthTips;
-

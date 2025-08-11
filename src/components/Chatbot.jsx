@@ -1,4 +1,7 @@
-import React, { useState, useRef, useEffect } from "react";
+// Chatbot.jsx
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 
 const Chatbot = () => {
   const [showChatBot, setShowChatBot] = useState(false);
@@ -7,13 +10,15 @@ const Chatbot = () => {
   const [chatMessages, setChatMessages] = useState([
     {
       type: "bot",
-      message: "Hello! I'm your AI Health Assistant. How can I help you today?",
+      message:
+        "Hello! I'm Washington Healthcare AI Assistant.",
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
       }),
     },
   ]);
+  
   const chatEndRef = useRef(null);
 
   useEffect(() => {
@@ -23,115 +28,117 @@ const Chatbot = () => {
   }, [chatMessages]);
 
   const quickQuestions = [
-    "What are your emergency contact numbers?",
-    "How can I book an appointment?",
-    "What are your operating hours?",
-    "What services do you offer?",
-    "Where are your branch locations?",
+    "What are your contact numbers?",
+    "What branches do you have?",
   ];
-  const getBotResponse = (userMessage) => {
-    const message = userMessage.toLowerCase();
 
-    if (message.includes("emergency") || message.includes("urgent")) {
-      return "🚨 For emergencies, please call 6511 immediately or visit your nearest hospital. Our emergency services are available 24/7 at all branches.";
+  const handleQuickQuestion = (question) => {
+    let botMessage = "";
+    if (question === "What are your contact numbers?") {
+      botMessage = (
+        <div>
+          <div className="font-semibold mb-1">Emergency & Contact Numbers:</div>
+          <ul className="list-disc list-inside space-y-1 text-sm">
+            <li>
+              <span className="font-bold text-[#1C603B]">6511</span>
+            </li>
+            <li>
+              <span className="font-bold text-[#1C603B]">0939515151</span>
+            </li>
+            <li>
+              <span className="font-bold text-[#1C603B]">0939525252</span>
+            </li>
+          </ul>
+        </div>
+      );
+    } else if (question === "What branches do you have?") {
+      botMessage = (
+        <div>
+          <div className="font-semibold mb-1">Our Branches:</div>
+          <ul className="list-disc list-inside space-y-1 text-sm">
+            <li>
+              <span className="font-bold text-[#1C603B]">Rwanda Branch</span>
+              <span className="ml-1 text-gray-600">(in front of Rwanda Embassy)</span>
+            </li>
+            <li>
+              <span className="font-bold text-[#1C603B]">Bulbula Branch</span>
+              <span className="ml-1 text-gray-600">(Bole Bulbula, around Mariam Mazoriya)</span>
+            </li>
+          </ul>
+        </div>
+      );
+    } else {
+      setCurrentMessage(question);
+      handleSendMessage();
+      return;
     }
 
-    if (message.includes("appointment") || message.includes("book")) {
-      return "📅 You can book an appointment by clicking the 'Book Appointment' button on our website or calling any of our branches. Would you like me to help you find the right branch for your needs?";
-    }
+    const timestamp = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
 
-    if (
-      message.includes("hours") ||
-      message.includes("time") ||
-      message.includes("open")
-    ) {
-      return "🕒 Our regular hours are 8:00 AM - 6:00 PM daily. Emergency services are available 24/7. Each branch may have specific department hours - would you like information about a particular branch?";
-    }
-
-    if (message.includes("services") || message.includes("treatment")) {
-      return "🏥 We offer comprehensive medical services across our three branches:\n• Bole Rwanda: General Medicine, Surgery, Emergency Care\n• Bole Bulbula: Maternity Care, Pediatrics, Neonatal Care\n• Gurd Sholla: Cardiology, Orthopedics, Physiotherapy\n\nWhich service interests you?";
-    }
-
-    if (
-      message.includes("location") ||
-      message.includes("branch") ||
-      message.includes("address")
-    ) {
-      return "📍 We have three convenient locations:\n• Bole Rwanda: +251-911-111111\n• Bole Bulbula: +251-911-222222\n• Gurd Sholla: +251-911-333333\n\nWhich branch would you like to visit?";
-    }
-
-    if (message.includes("doctor") || message.includes("specialist")) {
-      return "👨‍⚕️ Our experienced medical team includes specialists in various fields. Each branch has dedicated doctors. Would you like information about doctors at a specific branch or specialty?";
-    }
-
-    if (
-      message.includes("cost") ||
-      message.includes("price") ||
-      message.includes("fee")
-    ) {
-      return "💰 For information about consultation fees and treatment costs, please contact the specific branch directly. Our staff can provide detailed pricing information based on your needs.";
-    }
-
-    return "Thank you for your question. For specific medical concerns, please consult with our healthcare professionals. You can book an appointment or contact our branches directly for personalized assistance.";
+    setChatMessages((prev) => [
+      ...prev,
+      { type: "user", message: question, timestamp },
+      { type: "bot", message: botMessage, timestamp },
+    ]);
   };
+
+
   const handleSendMessage = async () => {
     if (!currentMessage.trim()) return;
+    const userText = currentMessage.trim();
+    const timestamp = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
 
-    const userMessage = {
-      type: "user",
-      message: currentMessage,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-
-    setChatMessages((prev) => [...prev, userMessage]);
+    setChatMessages((prev) => [
+      ...prev,
+      { type: "user", message: userText, timestamp },
+    ]);
     setCurrentMessage("");
     setIsTyping(true);
 
-    setTimeout(() => {
-      const botResponse = {
-        type: "bot",
-        message: getBotResponse(currentMessage),
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
+    try {
+      const res = await fetch("/api/model/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: userText,
         }),
-      };
-      setChatMessages((prev) => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 1500);
+        credentials: "include", 
+      });
+      const data = await res.json();
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          type: "bot",
+          message: data.response,
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
+    } catch (err) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          type: "bot",
+          message: "⚠️ Sorry, something went wrong. Please try again later.",
+          timestamp: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
+        },
+      ]);
+    }
+    setIsTyping(false);
   };
 
-  const handleQuickQuestion = (question) => {
-    const userMessage = {
-      type: "user",
-      message: question,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
 
-    setChatMessages((prev) => [...prev, userMessage]);
-    setIsTyping(true);
-
-    setTimeout(() => {
-      const botResponse = {
-        type: "bot",
-        message: getBotResponse(question),
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
-      setChatMessages((prev) => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 1500);
-  };
-
-  // Move the chatbot UI into a function
   const renderChatBot = () => (
     <>
       <div
@@ -170,9 +177,7 @@ const Chatbot = () => {
               {chatMessages.map((msg, index) => (
                 <div
                   key={index}
-                  className={`flex ${
-                    msg.type === "user" ? "justify-end" : "justify-start"
-                  }`}
+                  className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
                     className={`max-w-[85%] px-4 py-2 rounded-2xl ${
@@ -181,7 +186,9 @@ const Chatbot = () => {
                         : "bg-white text-gray-800 shadow-sm border"
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-line">{msg.message}</p>
+                    <p className="text-sm whitespace-pre-line">
+                      {typeof msg.message === "string" ? msg.message : msg.message}
+                    </p>
                     <p
                       className={`text-xs mt-1 ${
                         msg.type === "user" ? "text-green-100" : "text-gray-500"
@@ -192,7 +199,6 @@ const Chatbot = () => {
                   </div>
                 </div>
               ))}
-              {/* Add this dummy div for scrolling */}
               <div ref={chatEndRef} />
               {isTyping && (
                 <div className="flex justify-start">
@@ -214,68 +220,55 @@ const Chatbot = () => {
             </div>
           </div>
 
-          <div className="p-3 border-t bg-white">
-            <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
-            <div className="flex flex-wrap gap-1">
-              {quickQuestions.slice(0, 3).map((question, index) => (
-                <button
-                  key={index}
-                  onClick={() => handleQuickQuestion(question)}
-                  className="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full transition-colors text-gray-700"
-                >
-                  {question.length > 20
-                    ? question.substring(0, 20) + "..."
-                    : question}
-                </button>
-              ))}
-            </div>
-          </div>
+   
+            <>
+              <div className="p-3 border-t bg-white">
+                <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
+                <div className="flex flex-wrap gap-1">
+                  {quickQuestions.map((question, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleQuickQuestion(question)}
+                      className="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full transition-colors text-gray-700"
+                    >
+                      {question.length > 60
+                        ? question.substring(0, 20) + "..."
+                        : question}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-          <div className="p-4 border-t bg-white">
-            <div className="flex space-x-2">
-              <input
-                type="text"
-                value={currentMessage}
-                onChange={(e) => setCurrentMessage(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleSendMessage()}
-                placeholder="Ask me anything..."
-                className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#1C603B]"
-              />
-              <button
-                onClick={handleSendMessage}
-                className="bg-[#1C603B] hover:bg-[#28965B] text-white px-4 py-2 rounded-full transition-colors"
-              >
-                <i className="fas fa-paper-plane"></i>
-              </button>
-            </div>
-            <p className="text-xs text-gray-500 mt-2 text-center">
-              ⚠️ For medical emergencies, call 6511
-            </p>
-          </div>
+              <div className="p-4 border-t bg-white">
+                <div className="flex space-x-2">
+                  <input
+                    type="text"
+                    value={currentMessage}
+                    onChange={(e) => setCurrentMessage(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                    placeholder="Ask me anything..."
+                    className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#1C603B]"
+                  />
+                  <button
+                    onClick={handleSendMessage}
+                    className="bg-[#1C603B] hover:bg-[#28965B] text-white px-4 py-2 rounded-full transition-colors"
+                  >
+                    <i className="fas fa-paper-plane"></i>
+                  </button>
+                </div>
+                <p className="text-xs text-gray-500 mt-2 text-center">
+                  ⚠️ For medical emergencies, call 6511
+                </p>
+              </div>
+            </>
+           {/* )} */}
         </div>
       </div>
-      <style jsx global>{`
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fadeInUp {
-          animation: fadeInUp 1s ease-out;
-        }
-      `}</style>
     </>
   );
 
   return (
     <>
-      {/* Chatbot icon button - always visible */}
       <div className="fixed bottom-6 right-6 z-40">
         <button
           onClick={() => setShowChatBot((prev) => !prev)}
@@ -284,7 +277,6 @@ const Chatbot = () => {
           <i className="fas fa-robot text-xl"></i>
         </button>
       </div>
-      {/* Chatbot UI */}
       {showChatBot && renderChatBot()}
     </>
   );
