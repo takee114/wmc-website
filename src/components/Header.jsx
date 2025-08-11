@@ -31,7 +31,7 @@ const Header = () => {
 
   return (
     <header
-      className={`w-full text-white py-4 px-4 z-30 fixed top-0 left-0 transition-all duration-300 ${
+      className={`w-full text-white shadow-md backdrop-blur-xl backdrop-saturate-150   z-30 fixed top-0 left-0 transition-all duration-300 ${
         scrolled ? "bg-[#0A3161] shadow-lg" : "bg-transparent"
       }`}
     >
@@ -40,11 +40,11 @@ const Header = () => {
           <img
             src={
               scrolled
-                ? "/assets/logo.webp"
-                : "https://res.cloudinary.com/do7zynrhs/image/upload/v1754635685/Final_Logo-04_bbxece.png"
+                ? "/assets/WhiteFinalLogo.webp "
+                : "/assets/FinalLogo.webp"
             }
             alt="Logo"
-            className="w-16 h-16 hover:scale-105 transition-transform duration-300"
+            className="w-[7rem] h-[6rem] hover:scale-105 transition-transform duration-300"
           />
           <div className="hidden md:block">
             <h1 className="text-xl font-bold">Washington Healthcare</h1>

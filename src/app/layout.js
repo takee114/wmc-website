@@ -1,5 +1,5 @@
 import "./globals.css";
-
+import Providers from "@/components/Providers";
 
 export const metadata = {
   title: "Washington Healthcare",
@@ -23,7 +23,11 @@ export default function RootLayout({ children }) {
         />
         <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
       </head>
-      <body >{children}</body>
+      <body>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }
