@@ -1,6 +1,10 @@
 // news.jsx (main page)
 "use client";
+<<<<<<< HEAD
 import Footer from "@/components/Footer";
+=======
+// import Footer from "@/components/Footer";git 
+>>>>>>> 51603850ee82147c9fe4105dbe65e658d9ce9803
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import AllArticles from "./components/AllArticles";
@@ -187,7 +191,6 @@ function MainComponent() {
       </section>
 
       {/* Footer */}
-      <Footer />
     </div>
   );
 }

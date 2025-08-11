@@ -6,7 +6,7 @@ const page = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header with Back Button */}
-      <SecondNavBar/>
+      <SecondNavBar />
 
       {/* Header Section */}
       <div className="bg-[#0A3161] py-12">
@@ -149,20 +149,21 @@ const page = () => {
       </div>
 
       {/* Contact Section */}
-      <div className="bg-white py-12 mt-8">
+      <div className="bg-[#0A3161] py-12 mt-8">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-2xl font-bold text-[#0A3161] mb-8 text-center">
+          <h2 className="text-2xl font-bold text-[#fff] mb-8 text-center">
             Contact Us
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="bg-[#0A3161]/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                <a href="https://maps.app.goo.gl/vDNeVhemn2irwoVu5">
-                  <i className="fas fa-map-marker-alt text-[#0A3161]" />
+                <a href="https://maps.app.goo.gl/TMnUSwjh6rimVUZ49">
+                  {/* <BulbulaMap/> */}
+                  <i className="fas fa-map-marker-alt text-[#8A181A]" />
                 </a>
               </div>
-              <h4 className="font-semibold text-[#0A3161] mb-2">Location</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-[#fff] mb-2">Location</h4>
+              <p className="text-sm text-[#fff]">
                 Bole, In front of Rwanda Embassy, Addis Ababa, Ethiopia
               </p>
             </div>
@@ -170,15 +171,15 @@ const page = () => {
               <div className="bg-[#1C603B]/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i className="fas fa-phone text-[#1C603B]"></i>
               </div>
-              <h4 className="font-semibold text-[#0A3161] mb-2">Phone</h4>
-              <p className="text-sm text-gray-600">+250 788 123 456</p>
+              <h4 className="font-semibold text-[#fff] mb-2">Phone</h4>
+              <p className="text-sm text-[#fff]">6511</p>
             </div>
             <div className="text-center">
               <div className="bg-[#8A181A]/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i className="fas fa-clock text-[#8A181A]"></i>
               </div>
-              <h4 className="font-semibold text-[#0A3161] mb-2">Hours</h4>
-              <p className="text-sm text-gray-600">
+              <h4 className="font-semibold text-[#fff] mb-2">Hours</h4>
+              <p className="text-sm text-[#fff]">
                 24/7 Emergency
                 <br />
                 8AM-6PM Regular
