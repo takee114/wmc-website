@@ -1,16 +1,13 @@
-// components/MedicalNews.jsx
+"use client";
 import React, { useState, useEffect } from "react";
-import {
-  articles,
-  categories,
-  formatDate,
-  getCategoryColor,
-} from "./articleData";
+import ReactMarkdown from "react-markdown";
+import { articles, formatDate } from "./articleData";
 
 function MedicalNews({ searchTerm }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [imagesLoaded, setImagesLoaded] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState(null); // Modal state
   const articlesPerPage = 6;
 
   // Filter articles for medical-news category and search term
@@ -23,7 +20,7 @@ function MedicalNews({ searchTerm }) {
     return matchesCategory && matchesSearch;
   });
 
-  // Calculate pagination
+  // Pagination
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
   const startIndex = (currentPage - 1) * articlesPerPage;
   const currentArticles = filteredArticles.slice(
@@ -31,7 +28,7 @@ function MedicalNews({ searchTerm }) {
     startIndex + articlesPerPage
   );
 
-  // Loading state for search changes
+  // Loading state for search
   useEffect(() => {
     setIsLoading(true);
     const timer = setTimeout(() => setIsLoading(false), 400);
@@ -60,6 +57,7 @@ function MedicalNews({ searchTerm }) {
 
   return (
     <main className="max-w-6xl mx-auto px-6 py-16">
+      {/* Header */}
       <div className="flex items-center justify-between mb-8 border-b border-gray-200 pb-4">
         <h2 className="text-2xl font-bold text-[#8A181A]">
           <i className="fas fa-stethoscope mr-2"></i> Medical News
@@ -78,7 +76,7 @@ function MedicalNews({ searchTerm }) {
         </div>
       ) : currentArticles.length === 0 ? (
         <div className="text-center py-16">
-          <div className="w-24 h-24 bg-gradient-to-br from-[#8A181A] to-[#A13838] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-24 h-24 bg-gradient-to-br from-[#8A181A] to-red-700 bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
             <i className="fas fa-search text-4xl text-[#8A181A]"></i>
           </div>
           <h3 className="text-2xl font-semibold text-[#8A181A] mb-3">
@@ -89,18 +87,10 @@ function MedicalNews({ searchTerm }) {
               ? `No medical news articles match "${searchTerm}". Try adjusting your search terms.`
               : "We couldn't find any medical news articles. Check back soon for updates."}
           </p>
-          <button
-            onClick={() => {
-              setSearchTerm("");
-              setCurrentPage(1);
-            }}
-            className="bg-[#8A181A] text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg"
-          >
-            Clear Filters
-          </button>
         </div>
       ) : (
         <>
+          {/* Cards */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {currentArticles.map((article, index) => (
               <div
@@ -132,12 +122,6 @@ function MedicalNews({ searchTerm }) {
                   >
                     {formatDate(article.date)}
                   </div>
-                  <div className="absolute top-4 right-4 bg-white bg-opacity-95 p-2 rounded-full shadow-lg">
-                    <i
-                      className="fas fa-stethoscope"
-                      style={{ color: "#8A181A" }}
-                    ></i>
-                  </div>
                 </div>
 
                 <div className="p-6">
@@ -145,40 +129,15 @@ function MedicalNews({ searchTerm }) {
                     {article.title}
                   </h3>
 
-                  <p className="text-gray-600 mb-4 text-sm leading-relaxed line-clamp-3">
-                    {article.excerpt}
-                  </p>
-
-                  {/* Author & Read Time Section */}
-                  <div
-                    className="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg mb-4 border-l-4"
-                    style={{
-                      borderLeftColor: "#8A181A",
-                    }}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-sm font-semibold mb-1 text-gray-700">
-                          {article.author}
-                        </div>
-                        <div className="text-xs text-gray-500">
-                          {article.readTime}
-                        </div>
-                      </div>
-                      <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
-                        style={{
-                          backgroundColor: "#8A181A",
-                        }}
-                      >
-                        <i className="fas fa-user-md text-white text-sm"></i>
-                      </div>
-                    </div>
+                  <div className="prose prose-sm max-w-none mb-4 line-clamp-3 text-gray-600">
+                    <ReactMarkdown>{article.excerpt}</ReactMarkdown>
                   </div>
 
-                  {/* Read More Button */}
                   <div className="flex justify-end mt-4">
-                    <button className="px-4 py-2 rounded-lg text-white font-semibold transition-all transform hover:scale-105 shadow-md bg-[#8A181A]">
+                    <button
+                      onClick={() => setSelectedArticle(article)}
+                      className="px-4 py-2 rounded-lg text-white font-semibold transition-all transform hover:scale-105 shadow-md bg-[#8A181A]"
+                    >
                       Read More
                       <i className="fas fa-arrow-right ml-2"></i>
                     </button>
@@ -188,92 +147,48 @@ function MedicalNews({ searchTerm }) {
             ))}
           </div>
 
-          {/* Pagination */}
+          {/* Pagination placeholder */}
           {totalPages > 1 && (
             <div className="flex justify-center items-center space-x-2 md:space-x-4 mt-12">
-              <button
-                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                disabled={currentPage === 1}
-                className="flex items-center space-x-1 md:space-x-2 px-3 md:px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm md:text-base"
-              >
-                <i className="fas fa-chevron-left"></i>
-                <span className="hidden sm:inline">Previous</span>
-              </button>
-
-              <div className="flex space-x-1 md:space-x-2">
-                {totalPages <= 5 ? (
-                  Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                    (page) => (
-                      <button
-                        key={page}
-                        onClick={() => setCurrentPage(page)}
-                        className={`w-8 h-8 md:w-10 md:h-10 rounded-lg transition-colors text-sm md:text-base ${
-                          currentPage === page
-                            ? "bg-[#8A181A] text-white"
-                            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                        }`}
-                      >
-                        {page}
-                      </button>
-                    )
-                  )
-                ) : (
-                  <>
-                    <button
-                      onClick={() => setCurrentPage(1)}
-                      className={`w-8 h-8 md:w-10 md:h-10 rounded-lg transition-colors text-sm md:text-base ${
-                        currentPage === 1
-                          ? "bg-[#8A181A] text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      1
-                    </button>
-
-                    {currentPage > 3 && (
-                      <span className="px-2 py-2 text-gray-500">...</span>
-                    )}
-
-                    {currentPage > 2 && currentPage < totalPages - 1 && (
-                      <button
-                        onClick={() => setCurrentPage(currentPage)}
-                        className="w-8 h-8 md:w-10 md:h-10 rounded-lg bg-[#8A181A] text-white text-sm md:text-base"
-                      >
-                        {currentPage}
-                      </button>
-                    )}
-
-                    {currentPage < totalPages - 2 && (
-                      <span className="px-2 py-2 text-gray-500">...</span>
-                    )}
-
-                    <button
-                      onClick={() => setCurrentPage(totalPages)}
-                      className={`w-8 h-8 md:w-10 md:h-10 rounded-lg transition-colors text-sm md:text-base ${
-                        currentPage === totalPages
-                          ? "bg-[#8A181A] text-white"
-                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
-                    >
-                      {totalPages}
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <button
-                onClick={() =>
-                  setCurrentPage(Math.min(totalPages, currentPage + 1))
-                }
-                disabled={currentPage === totalPages}
-                className="flex items-center space-x-1 md:space-x-2 px-3 md:px-4 py-2 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm md:text-base"
-              >
-                <span className="hidden sm:inline">Next</span>
-                <i className="fas fa-chevron-right"></i>
-              </button>
+              {/* Pagination buttons */}
             </div>
           )}
         </>
+      )}
+
+      {/* Modal */}
+      {selectedArticle && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
+          <div className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedArticle(null)}
+              className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
+            >
+              <i className="fas fa-times text-xl"></i>
+            </button>
+
+            {/* Modal Content */}
+            <img
+              src={selectedArticle.image}
+              alt={selectedArticle.title}
+              className="w-full h-64 object-cover rounded-t-xl"
+            />
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-[#0A3161] mb-4">
+                {selectedArticle.title}
+              </h2>
+              <p className="text-gray-500 text-sm mb-4">
+                {formatDate(selectedArticle.date)} • {selectedArticle.readTime}
+              </p>
+              <div className="prose max-w-none text-gray-700 leading-relaxed">
+                <ReactMarkdown>
+                  {selectedArticle.content || selectedArticle.excerpt}
+                </ReactMarkdown>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </main>
   );
