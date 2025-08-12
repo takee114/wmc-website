@@ -1,0 +1,12 @@
+{
+  "branches": {
+    "bole rwanda": ["General Medicine", "Surgery", "Emergency Care"],
+    "bole bulbula": ["Maternity Care", "Pediatrics", "Neonatal Care"],
+    "gurd sholla": ["Cardiology", "Orthopedics", "Physiotherapy"]
+  },
+  "contacts": {
+    "bole rwanda": "+251-911-111111",
+    "bole bulbula": "+251-911-222222",
+    "gurd sholla": "+251-911-333333"
+  }
+}
