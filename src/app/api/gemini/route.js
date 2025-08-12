@@ -2,7 +2,7 @@
 export async function POST(req) {
   const body = await req.json();
   const { message, history = [] } = body;
-
+const BACKEND_URL = process.env.BACKEND_URL;
   if (!message) {
     return new Response(JSON.stringify({ error: "Message is required" }), {
       status: 400,
@@ -11,7 +11,7 @@ export async function POST(req) {
   }
 
   try {
-    const response = await fetch("http://localhost:4000/gemini", {
+    const response = await fetch(`${BACKEND_URL}/gemini`,{
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, history }),
