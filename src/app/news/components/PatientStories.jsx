@@ -10,6 +10,17 @@ function PatientStories({ searchTerm }) {
   const [selectedArticle, setSelectedArticle] = useState(null);
   const articlesPerPage = 6;
 
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") {
+        setSelectedArticle(null);
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
+
   // Filter patient-stories articles and search term
   const filteredArticles = articles.filter((article) => {
     const matchesCategory = article.category === "patient-stories";
@@ -269,8 +280,14 @@ function PatientStories({ searchTerm }) {
 
           {/* Modal */}
           {selectedArticle && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4 py-6">
-              <div className="bg-white rounded-xl shadow-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+            <div
+              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4 py-6"
+              onClick={() => setSelectedArticle(null)} // close on overlay click
+            >
+              <div
+                className="bg-white rounded-xl shadow-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative"
+                onClick={(e) => e.stopPropagation()} // prevent close on modal content click
+              >
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedArticle(null)}
@@ -291,7 +308,8 @@ function PatientStories({ searchTerm }) {
                     {selectedArticle.title}
                   </h2>
                   <p className="text-gray-500 text-sm mb-4">
-                    {formatDate(selectedArticle.date)} • {selectedArticle.readTime}
+                    {formatDate(selectedArticle.date)} •{" "}
+                    {selectedArticle.readTime}
                   </p>
                   <div className="prose max-w-none text-gray-700 leading-relaxed">
                     <ReactMarkdown>

@@ -41,6 +41,21 @@ function HealthTips({ searchTerm }) {
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
+  // Escape key close for modal
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") {
+        setSelectedArticle(null);
+      }
+    };
+    if (selectedArticle) {
+      window.addEventListener("keydown", handleEsc);
+    }
+    return () => {
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [selectedArticle]);
+
   const handleImageLoad = (articleId) => {
     setImagesLoaded((prev) => ({ ...prev, [articleId]: true }));
   };
@@ -179,10 +194,10 @@ function HealthTips({ searchTerm }) {
             ))}
           </div>
 
-          {/* Pagination (you can fill pagination buttons here) */}
+          {/* Pagination placeholder */}
           {totalPages > 1 && (
             <div className="flex justify-center items-center space-x-2 md:space-x-4 mt-12">
-              {/* Pagination buttons */}
+              {/* Pagination buttons go here */}
             </div>
           )}
         </>
@@ -190,8 +205,14 @@ function HealthTips({ searchTerm }) {
 
       {/* Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+          onClick={() => setSelectedArticle(null)} // close on outside click
+        >
+          <div
+            className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()} // prevent close when clicking inside
+          >
             {/* Close Button */}
             <button
               onClick={() => setSelectedArticle(null)}

@@ -10,7 +10,18 @@ function MedicalNews({ searchTerm }) {
   const [selectedArticle, setSelectedArticle] = useState(null); // Modal state
   const articlesPerPage = 6;
 
-  // Filter articles for medical-news category and search term
+  // Close modal on Escape key press
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") {
+        setSelectedArticle(null);
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
+
+  // Filter articles
   const filteredArticles = articles.filter((article) => {
     const matchesCategory = article.category === "medical-news";
     const matchesSearch =
@@ -133,6 +144,33 @@ function MedicalNews({ searchTerm }) {
                     <ReactMarkdown>{article.excerpt}</ReactMarkdown>
                   </div>
 
+                  {/* Author & Read Time Section (added) */}
+                  <div
+                    className="bg-gradient-to-r from-red-50 to-red-100 p-4 rounded-lg mb-4 border-l-4"
+                    style={{
+                      borderLeftColor: "#8A181A",
+                    }}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-sm font-semibold mb-1 text-gray-700">
+                          {article.author}
+                        </div>
+                        <div className="text-xs text-gray-500">
+                          {article.readTime}
+                        </div>
+                      </div>
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
+                        style={{
+                          backgroundColor: "#8A181A",
+                        }}
+                      >
+                        <i className="fas fa-user-md text-white text-sm"></i>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="flex justify-end mt-4">
                     <button
                       onClick={() => setSelectedArticle(article)}
@@ -158,8 +196,14 @@ function MedicalNews({ searchTerm }) {
 
       {/* Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+          onClick={() => setSelectedArticle(null)} // Close on overlay click
+        >
+          <div
+            className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()} // Prevent closing on inside click
+          >
             {/* Close Button */}
             <button
               onClick={() => setSelectedArticle(null)}
