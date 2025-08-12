@@ -2,7 +2,7 @@
 export async function POST(req) {
   const body = await req.json();
   const { message } = body;
-
+const BACKEND_URL = process.env.BACKEND_URL;
   if (!message) {
     return new Response(JSON.stringify({ error: "Message is required" }), {
       status: 400,
@@ -11,7 +11,7 @@ export async function POST(req) {
   }
 
   try {
-    const response = await fetch("http://localhost:4000/search", {
+    const response = await fetch(`${BACKEND_URL}/search`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: message }),
@@ -33,7 +33,9 @@ export async function POST(req) {
   } catch (error) {
     console.error("Search API error:", error);
     return new Response(
-      JSON.stringify({ response: "⚠️ Something went wrong. Please try again later." }),
+      JSON.stringify({
+        response: "⚠️ Something went wrong. Please try again later.",
+      }),
       {
         status: 500,
         headers: { "Content-Type": "application/json" },

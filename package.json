@@ -9,22 +9,21 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
+   
+    "@tanstack/react-query": "^5.84.2",
     "axios": "^1.11.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
+    "dictionary-en": "^4.0.0",
     "dotenv": "^17.2.1",
-    "express": "^5.1.0",
-    "@tanstack/react-query": "^5.84.1",
+
     "lucide-react": "^0.539.0",
     "mongodb": "^6.3.0",
     "next": "^14.2.31",
-    "node-nlp": "^5.0.0-alpha.5",
-    "nodemon": "^3.1.10",
-    "openai": "^5.11.0",
     "react": "^18",
     "react-dom": "^18",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "uuid": "^11.1.0"
   },
   "devDependencies": {
     "@types/node": "24.2.0",
