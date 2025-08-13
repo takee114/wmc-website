@@ -105,7 +105,7 @@ function MainComponent() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-        <SecondNavBar/>
+      <SecondNavBar />
 
       {/* Search Bar */}
       <section className="bg-white py-8 sticky top-0 z-20 shadow-md border-b">
@@ -127,15 +127,16 @@ function MainComponent() {
           </div>
 
           {/* Category Filters */}
+          {/* Category Filters */}
           <div
-            className="flex flex-wrap gap-3 justify-center"
+            className="flex flex-wrap gap-2 justify-center sm:gap-3"
             ref={categoryTabsRef}
           >
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setCurrentCategory(category.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all transform hover:scale-105 border-2 ${
+                className={`flex items-center gap-1 sm:gap-2 px-3 py-2 sm:px-6 sm:py-3 rounded-full font-medium sm:font-semibold text-sm sm:text-base transition-all transform hover:scale-105 border-2 ${
                   currentCategory === category.id
                     ? "text-white shadow-lg scale-105"
                     : "text-gray-600 bg-gray-50 hover:bg-gray-100 border-gray-200"
@@ -151,7 +152,7 @@ function MainComponent() {
                       : undefined,
                 }}
               >
-                <i className={category.icon}></i>
+                <i className={`${category.icon} text-sm sm:text-base`}></i>
                 {category.name}
               </button>
             ))}
