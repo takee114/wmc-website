@@ -8,7 +8,7 @@ const Leadership = () => {
     {
       id: 1,
       name: "Dr. Markos Feleke",
-      title: "Chairman of Board of Directors",
+      title: "Chairman of the Board of Directors",
       subtitle: "Founder",
       image: "/assets/leadership/markos.webp",
       level: 0,

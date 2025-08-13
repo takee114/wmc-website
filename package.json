@@ -9,8 +9,6 @@
     "lint": "next lint"
   },
   "dependencies": {
-   
-    "@tanstack/react-query": "^5.84.2",
     "@tanstack/react-query": "^5.84.1",
     "axios": "^1.11.0",
     "cookie-parser": "^1.4.7",
@@ -19,11 +17,9 @@
     "lucide-react": "^0.539.0",
     "mongodb": "^6.3.0",
     "next": "^14.2.31",
-    "lucide-react": "^0.539.0",
-    "mongodb": "^6.3.0",
-    "next": "^14.2.31",
     "react": "^18",
     "react-dom": "^18",
+    "react-hot-toast": "^2.5.2",
     "react-markdown": "^10.1.0"
   },
   "devDependencies": {
