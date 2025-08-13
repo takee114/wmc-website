@@ -139,9 +139,10 @@ const Header = () => {
             <Link href="">
               <button
                 onClick={handleDownloadClick} // <-- added toast
-                className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-6 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg"
+                className="bg-gradient-to-r from-[#A181A] to-[#8A181A] hover:from-[#8A181A] hover:to-[#A181A] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
               >
-                Download App
+                 <i className="fas fa-download"></i>
+               <span>Download App</span>
               </button>
             </Link>
           </div>
