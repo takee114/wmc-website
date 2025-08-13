@@ -10,8 +10,20 @@ function MainComponent() {
   const [loading, setLoading] = useState(true);
   const [isSpecialtyCollapsed, setIsSpecialtyCollapsed] = useState(true);
   const [specialtiesHeight, setSpecialtiesHeight] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   const specialtiesRef = useRef(null);
+  const router = useRouter();
+
+  // Detect mobile on client
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+      checkMobile();
+      window.addEventListener("resize", checkMobile);
+      return () => window.removeEventListener("resize", checkMobile);
+    }
+  }, []);
 
   const normalizeSpecialties = (specialty) => {
     if (!specialty) return [];
@@ -97,7 +109,7 @@ function MainComponent() {
         ? prev.filter((s) => s !== specialty)
         : [...prev, specialty];
 
-      if (window.innerWidth < 1024) {
+      if (isMobile) {
         setIsSpecialtyCollapsed(true);
       }
 
@@ -125,8 +137,6 @@ function MainComponent() {
       return matchesSpecialty && matchesSearch;
     })
     .sort((a, b) => a.doctorName.localeCompare(b.doctorName));
-
-  const router = useRouter();
 
   // Measure specialties list height for animation
   useEffect(() => {
@@ -169,7 +179,6 @@ function MainComponent() {
           {/* Left Sidebar - Specialties Filter */}
           <div className="lg:w-1/4">
             <div className="bg-white rounded-xl shadow-lg p-6 sticky top-4 border-t-4 border-[#0A3161]">
-              {/* Always visible header */}
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-[#0A3161] flex items-center">
                   <i className="fas fa-filter mr-3 text-[#1C603B]"></i>
@@ -183,11 +192,10 @@ function MainComponent() {
                 </button>
               </div>
 
-              {/* Animated collapse for mobile */}
               <div
                 className="overflow-hidden transition-all duration-300 lg:overflow-visible lg:h-auto"
                 style={{
-                  height: isSpecialtyCollapsed && window.innerWidth < 1024 ? 0 : specialtiesHeight,
+                  height: isSpecialtyCollapsed && isMobile ? 0 : specialtiesHeight,
                 }}
               >
                 <div ref={specialtiesRef}>
@@ -217,7 +225,7 @@ function MainComponent() {
                     <button
                       onClick={() => {
                         setSelectedSpecialties([]);
-                        if (window.innerWidth < 1024) {
+                        if (isMobile) {
                           setIsSpecialtyCollapsed(true);
                         }
                       }}
