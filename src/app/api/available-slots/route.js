@@ -1,4 +1,4 @@
-import clientPromise from '@/lib/mongodb';
+
 
 export async function GET(request) {
   try {
@@ -64,32 +64,12 @@ export async function GET(request) {
       return Response.json([]);
     }
 
-    // Get existing appointments from MongoDB
-    let bookedTimes = [];
-    try {
-      const client = await clientPromise;
-      const db = client.db("healthcare");
-      const collection = db.collection("appointments");
-
-      const existingAppointments = await collection.find({
-        doctorId: doctorId,
-        appointmentDate: date,
-        status: { $ne: "cancelled" }
-      }).toArray();
-
-      bookedTimes = existingAppointments.map((apt) => apt.appointmentTime);
-    } catch (error) {
-      console.error("Error fetching appointments from MongoDB:", error);
-      bookedTimes = []; // If DB fails, treat as no booked slots
-    }
-
     // Generate time slots with 30 minute intervals
     const timeSlots = generateTimeSlots(startTime, endTime, 30);
 
-    // Filter out booked slots
-    const availableSlots = timeSlots
-      .filter((slot) => !bookedTimes.includes(slot))
-      .map((time) => ({ time }));
+    // For now, return all slots as available since we're not checking against MongoDB
+    // In a real implementation, you might want to call the external API to check existing appointments
+    const availableSlots = timeSlots.map((time) => ({ time }));
 
     return Response.json(availableSlots);
   } catch (error) {
