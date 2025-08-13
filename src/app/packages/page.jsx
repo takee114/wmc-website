@@ -1,5 +1,6 @@
 import SecondNavBar from "@/components/SecondNavBar";
 import packages from "./packageData";
+import Image from "next/image";
 
 export default function PackagesPage() {
   // Convert packages object to array with id
@@ -7,8 +8,6 @@ export default function PackagesPage() {
     ...pkg,
     id,
   }));
-
-  const icons = ["👴", "👵", "🧒", "👨", "👩", "👧"];
 
   return (
     <div className="min-h-screen bg-gradient-to-tr from-emerald-50 via-white to-blue-50">
@@ -28,29 +27,27 @@ export default function PackagesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {packageList.map((pkg, idx) => (
             <a key={pkg.id} href={`/packages/${pkg.id}`} className="group">
-              <div className="bg-white rounded-3xl shadow-xl border border-gray-100 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl relative flex flex-col min-h-[420px]">
-                {/* Decorative icon */}
-                <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-10">
-                  <div
-                    className="w-20 h-20 rounded-full flex items-center justify-center shadow-lg border-4 border-white bg-gray-100"
-                    style={{ overflow: "visible" }}
-                  >
-                    <span
-                      className="text-5xl text-emerald-600"
-                      style={{ lineHeight: 1 }}
-                    >
-                      {icons[idx % icons.length]}
-                    </span>
-                  </div>
+              <div className="bg-white rounded-3xl shadow-xl border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 overflow-hidden flex flex-col">
+                <div className="relative">
+                  <Image
+                    src={pkg.image}
+                    alt={pkg.name}
+                    width={600}
+                    height={400}
+                    priority={idx < 3}
+                    className="w-full h-48 object-cover"
+                  />
                 </div>
-                <div className="flex-1 flex flex-col justify-between p-8 pt-16">
+                <div className="flex-1 flex flex-col justify-between p-8">
                   <div>
-                    <h3 className="text-2xl font-extrabold text-gray-900 mb-4 text-center leading-snug">
+                    <h3 className="text-2xl font-extrabold text-gray-900 mb-3 text-center leading-snug">
                       {pkg.name}
                     </h3>
-                    <p className="text-gray-600 text-base mb-6 text-center">
-                      {pkg.description}
-                    </p>
+                    {pkg.description && (
+                      <p className="text-gray-600 text-base mb-6 text-center">
+                        {pkg.description}
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-col gap-4 mb-6">
                     <div className="flex justify-center gap-3 flex-wrap">
