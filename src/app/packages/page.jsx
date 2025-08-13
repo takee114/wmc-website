@@ -1,5 +1,6 @@
 import SecondNavBar from "@/components/SecondNavBar";
 import packages from "./packageData";
+import Link from "next/link";
 import Image from "next/image";
 
 export default function PackagesPage() {
@@ -26,7 +27,7 @@ export default function PackagesPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
           {packageList.map((pkg, idx) => (
-            <a key={pkg.id} href={`/packages/${pkg.id}`} className="group">
+            <Link key={pkg.id} href={`/packages/${pkg.id}`} className="group">
               <div className="bg-white rounded-3xl shadow-xl border border-gray-100 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 overflow-hidden flex flex-col">
                 <div className="relative">
                   <Image
@@ -75,7 +76,7 @@ export default function PackagesPage() {
                   </div>
                 </div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
 

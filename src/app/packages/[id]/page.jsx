@@ -94,13 +94,13 @@ export default function PackageDetailPage({ params }) {
                 </ul>
               </div>
               <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
-                <a
+                <Link
                   href="/packages"
                   className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors shadow text-center"
                 >
                   <span className="ml-2 text-2xl">👈</span>
                   Back to Packages
-                </a>
+                </Link>
                 <button className="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow text-center">
                   Book Now
                 </button>
@@ -173,7 +173,6 @@ export default function PackageDetailPage({ params }) {
           </div>
         </div>
       </div>
-
     </div>
   );
 }
