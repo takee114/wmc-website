@@ -6,9 +6,9 @@ const SecondNavBar = () => {
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center space-x-3">
           <img
-            src="/assets/logo.webp"
+            src="/assets/WhiteFinalLogo.webp"
             alt="Washington Healthcare Logo"
-            className="w-10 h-10 md:w-12 md:h-12"
+            className="w-[6rem] h-[5rem]"
           />
           <span className="text-lg md:text-xl font-bold tracking-tight">
             Washington Healthcare
