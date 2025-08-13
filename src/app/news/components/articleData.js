@@ -132,9 +132,9 @@ The Mpox rash goes through many stages. Flat spots turn into blisters. Then the 
   // Hospital Updates Articles
   {
     id: 2,
-    title: "Transforming Surgical Care: Washington Healthcare MCH & Surgical Center Steps into the Future",
-    excerpt:
-      `
+    title:
+      "Transforming Surgical Care: Washington Healthcare MCH & Surgical Center Steps into the Future",
+    excerpt: `
 
 
 As long-standing leaders and trusted partners in healthcare, we are committed to transforming how care is delivered in Ethiopia and beyond. Our newly upgraded Bulbula branch, MCH & Surgical Center stands as proof of that promise.
@@ -162,8 +162,7 @@ Ready for Exceptional Surgical Care? Book your consultation today or visit us at
   {
     id: 4,
     title: "Patient Testimonial: A Journey of Care and Trust",
-    excerpt:
-   `
+    excerpt: `
 Here’s a heartfelt story from one of our long-time dialysis patient’s attendant.
 For years, she has accompanied her loved one to our dialysis center for regular treatments. She shares that the professional care provided by our team has made a meaningful difference in their journey, highlighting the consistent quality service and the sense of safety and respect they experience each time they walk through our doors.
 At Washington Healthcare, our greatest reward is the trust and satisfaction of our patients. Their voices inspire us to keep advancing and delivering the highest standard of quality in healthcare.

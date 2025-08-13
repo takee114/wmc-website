@@ -11,6 +11,20 @@ function HospitalUpdates({ searchTerm }) {
   const [selectedArticle, setSelectedArticle] = useState(null); // Modal state
   const articlesPerPage = 6;
 
+  // Close modal function
+  const closeModal = () => setSelectedArticle(null);
+
+  // Escape key listener for modal close
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    if (selectedArticle) {
+      document.addEventListener("keydown", handleEscape);
+    }
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [selectedArticle]);
+
   // Filter hospital updates
   const filteredArticles = articles.filter((article) => {
     const matchesCategory = article.category === "hospital-updates";
@@ -64,7 +78,8 @@ function HospitalUpdates({ searchTerm }) {
           <i className="fas fa-hospital mr-2"></i> Hospital Updates
         </h2>
         <div className="text-gray-600">
-          <span className="font-medium">{filteredArticles.length}</span> articles found
+          <span className="font-medium">{filteredArticles.length}</span>{" "}
+          articles found
         </div>
       </div>
 
@@ -81,7 +96,9 @@ function HospitalUpdates({ searchTerm }) {
           <div className="w-24 h-24 bg-gradient-to-br from-[#1362A1] to-[#0A3161] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
             <i className="fas fa-search text-4xl text-[#1362A1]"></i>
           </div>
-          <h3 className="text-2xl font-semibold text-[#1362A1] mb-3">No Hospital Updates Found</h3>
+          <h3 className="text-2xl font-semibold text-[#1362A1] mb-3">
+            No Hospital Updates Found
+          </h3>
           <p className="text-gray-500 max-w-md mx-auto">
             {searchTerm
               ? `No hospital update articles match "${searchTerm}". Try adjusting your search terms.`
@@ -107,7 +124,9 @@ function HospitalUpdates({ searchTerm }) {
                     src={article.image}
                     alt={article.title}
                     className={`w-full h-48 object-cover transition-transform duration-300 hover:scale-110 ${
-                      imagesLoaded[article.id] ? "opacity-100" : "opacity-0 absolute"
+                      imagesLoaded[article.id]
+                        ? "opacity-100"
+                        : "opacity-0 absolute"
                     }`}
                     onLoad={() => handleImageLoad(article.id)}
                   />
@@ -139,7 +158,9 @@ function HospitalUpdates({ searchTerm }) {
                         <div className="text-sm font-semibold mb-1 text-gray-700">
                           {article.author}
                         </div>
-                        <div className="text-xs text-gray-500">{article.readTime}</div>
+                        <div className="text-xs text-gray-500">
+                          {article.readTime}
+                        </div>
                       </div>
                       <div
                         className="w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
@@ -187,11 +208,17 @@ function HospitalUpdates({ searchTerm }) {
 
       {/* Modal */}
       {selectedArticle && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-          <div className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+          onClick={closeModal} // Close on background click
+        >
+          <div
+            className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]"
+            onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
+          >
             {/* Close */}
             <button
-              onClick={() => setSelectedArticle(null)}
+              onClick={closeModal}
               className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
             >
               <i className="fas fa-times text-xl"></i>

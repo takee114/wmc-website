@@ -1,7 +1,12 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
-import { articles, categories, formatDate, getCategoryColor } from "./articleData";
+import {
+  articles,
+  categories,
+  formatDate,
+  getCategoryColor,
+} from "./articleData";
 
 function AllArticles({ searchTerm, setSearchTerm }) {
   const [currentPage, setCurrentPage] = useState(1);
@@ -9,6 +14,17 @@ function AllArticles({ searchTerm, setSearchTerm }) {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState(null); // Modal state
   const articlesPerPage = 6;
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape") {
+        setSelectedArticle(null);
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
 
   // Filter articles by search term (all categories included)
   const filteredArticles = articles.filter((article) => {
@@ -23,7 +39,10 @@ function AllArticles({ searchTerm, setSearchTerm }) {
   // Pagination calculations
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
   const startIndex = (currentPage - 1) * articlesPerPage;
-  const currentArticles = filteredArticles.slice(startIndex, startIndex + articlesPerPage);
+  const currentArticles = filteredArticles.slice(
+    startIndex,
+    startIndex + articlesPerPage
+  );
 
   // Loading state on search term change
   useEffect(() => {
@@ -43,7 +62,8 @@ function AllArticles({ searchTerm, setSearchTerm }) {
           <i className="fas fa-newspaper mr-2"></i> All Articles
         </h2>
         <div className="text-gray-600">
-          <span className="font-medium">{filteredArticles.length}</span> articles found
+          <span className="font-medium">{filteredArticles.length}</span>{" "}
+          articles found
         </div>
       </div>
 
@@ -73,7 +93,9 @@ function AllArticles({ searchTerm, setSearchTerm }) {
           <div className="w-24 h-24 bg-gradient-to-br from-[#0A3161] to-[#B98C2E] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
             <i className="fas fa-search text-4xl text-[#0A3161]"></i>
           </div>
-          <h3 className="text-2xl font-semibold text-[#0A3161] mb-3">No Articles Found</h3>
+          <h3 className="text-2xl font-semibold text-[#0A3161] mb-3">
+            No Articles Found
+          </h3>
           <p className="text-gray-500 mb-6 max-w-md mx-auto">
             {searchTerm
               ? `No articles match "${searchTerm}". Try adjusting your search terms.`
@@ -108,7 +130,9 @@ function AllArticles({ searchTerm, setSearchTerm }) {
                       src={article.image}
                       alt={article.title}
                       className={`w-full h-48 object-cover transition-transform duration-300 hover:scale-110 ${
-                        imagesLoaded[article.id] ? "opacity-100" : "opacity-0 absolute"
+                        imagesLoaded[article.id]
+                          ? "opacity-100"
+                          : "opacity-0 absolute"
                       }`}
                       onLoad={() => handleImageLoad(article.id)}
                       loading="lazy"
@@ -140,7 +164,9 @@ function AllArticles({ searchTerm, setSearchTerm }) {
                           <div className="text-sm font-semibold mb-1 text-gray-700">
                             {article.author}
                           </div>
-                          <div className="text-xs text-gray-500">{article.readTime}</div>
+                          <div className="text-xs text-gray-500">
+                            {article.readTime}
+                          </div>
                         </div>
                         <div
                           className="w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
@@ -171,8 +197,14 @@ function AllArticles({ searchTerm, setSearchTerm }) {
 
           {/* Modal */}
           {selectedArticle && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4">
-              <div className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
+            <div
+              className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-4"
+              onClick={() => setSelectedArticle(null)} // Close on overlay click
+            >
+              <div
+                className="bg-white rounded-xl shadow-lg max-w-2xl w-full relative overflow-y-auto max-h-[90vh]"
+                onClick={(e) => e.stopPropagation()} // Prevent modal close on content click
+              >
                 {/* Close Button */}
                 <button
                   onClick={() => setSelectedArticle(null)}
@@ -193,7 +225,8 @@ function AllArticles({ searchTerm, setSearchTerm }) {
                     {selectedArticle.title}
                   </h2>
                   <p className="text-gray-500 text-sm mb-4">
-                    {formatDate(selectedArticle.date)} • {selectedArticle.readTime}
+                    {formatDate(selectedArticle.date)} •{" "}
+                    {selectedArticle.readTime}
                   </p>
                   <div className="prose max-w-none text-gray-700 leading-relaxed">
                     <ReactMarkdown>
