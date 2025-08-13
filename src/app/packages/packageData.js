@@ -1,4 +1,3 @@
-
   // Package data for different packages
   const  packageData = {
     "comprehensive-male-over40": {
@@ -6,6 +5,8 @@
       ageGroup: "Male Over 40",
       tests: 15,
       price: "45,000",
+      description: "Comprehensive health screening for men over 40.",
+      image: "/assets/packages/mOver40.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -43,6 +44,8 @@
       ageGroup: "Female Over 40",
       tests: 18,
       price: "50,000",
+      description: "Comprehensive health screening for women over 40.",
+      image: "/assets/packages/wOver40.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -86,6 +89,8 @@
       ageGroup: "Male 12-24 Years",
       tests: 10,
       price: "30,000",
+      description: "Health screening tailored for adolescent boys.",
+      image: "/assets/packages/aMale.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -121,6 +126,8 @@
       ageGroup: "Male Under 40",
       tests: 15,
       price: "30,000",
+      description: "Comprehensive health screening for men under 40.",
+      image: "/assets/packages/mUnder40.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -153,12 +160,14 @@
       preparation: "12-hour fasting required",
       results: "Available within 7 days",
     },
-   
+    
      "comprehensive-female-under40": {
       name: "Comprehensive Advance Program - Female (Under 40)",
       ageGroup: "Female Under 40",
       tests: 18,
       price: "35,000",
+      description: "Comprehensive health screening for women under 40.",
+      image: "/assets/packages/wUnder40.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -202,6 +211,8 @@
       ageGroup: "Female 12-24 Years",
       tests: 10,
       price: "35,000",
+      description: "Health screening tailored for adolescent girls.",
+      image: "/assets/packages/aFemale.jpg",
       terms: [
         "All prices are subject to change without prior notice.",
         "The Package Pricing is extended to patients who settle the bill directly to the Hospital only. No discount of any kind may be applied to packages prices.",
@@ -236,60 +247,3 @@
   };
 
   export default packageData;
-  //  const packages = [
-  //   {
-  //     id: "comprehensive-male-over40",
-  //     name: "Comprehensive Advance Program - Health Check-up Male (Over40)",
-  //     price: "45000",
-  //     duration: "3-4 hours",
-  //     description: "Complete health screening package for adult males",
-  //     ageGroup: "Male Over 40",
-  //     tests: 15,
-  //   },
-  //   {
-  //     id: "comprehensive-female-over40",
-  //     name: "Comprehensive Advance Program-Female (Under40)",
-  //     price: "30000",
-  //     description: "Specialized health screening for women over 40",
-  //     ageGroup: "Female Under 40",
-  //     duration: "4-5 hours",
-  //     tests: 18,
-  //   },
-  //   {
-  //     id: "adolescent-male-program",
-  //     name: "Adolescent Age Program Health Check-up - Male (12-18 Years)",
-  //     price: "55000",
-  //     description: "Health screening designed for teenagers and adolescents",
-  //     ageGroup: "Male 12-18 Years",
-  //     duration: "2-3 hours",
-  //     tests: 10,
-  //   },
-  //   {
-  //     id: "comprehensive-male-under40",
-  //     name: "Comprehensive Advance Program - Male Health Check-up",
-  //     price: "55000",
-  //     duration: "3-4 hours",
-  //     description: "Complete health screening package for adult males",
-  //     ageGroup: "Male Under 40",
-  //     tests: 15,
-  //   },
-
-  //   {
-  //     id: "comprehensive-female-under40",
-  //     name: "Comprehensive Advance Program-Female (Over40)",
-  //     price: "37,900",
-  //     description: "Specialized health screening for women over 40",
-  //     ageGroup: "Female Over 40",
-  //     duration: "4-5 hours",
-  //     tests: 18,
-  //   },
-  //   {
-  //     id: "adolescent-female-program",
-  //     name: "Adolescent Age Program Health Check-up Female (12-18 Years)",
-  //     price: "38,900",
-  //     description: "Health screening designed for teenagers and adolescents",
-  //     ageGroup: "Female 12-18 Years",
-  //     duration: "2-3 hours",
-  //     tests: 10,
-  //   },
-  // ];

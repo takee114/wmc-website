@@ -1,5 +1,7 @@
-import SecondNavBar from "@/components/SecondNavBar";
 import packageData from "../packageData";
+import SecondNavBar from "@/components/SecondNavBar";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function PackageDetailPage({ params }) {
   const { id } = params;
@@ -36,14 +38,17 @@ export default function PackageDetailPage({ params }) {
           {/* Left Column - Package Details */}
           <div className="lg:col-span-2 flex flex-col h-full">
             <div className="bg-white rounded-3xl shadow-2xl p-6 relative overflow-visible animate-fadeIn h-full flex flex-col">
-              {/* Floating Icon */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2">
-                <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center shadow-lg border-4 border-white">
-                  <span className="text-5xl text-emerald-600">🩺</span>
-                </div>
+              <div className="relative -mx-6 -mt-6 mb-6 h-48 md:h-64 rounded-t-3xl overflow-hidden">
+                <Image
+                  src={currentPackage.image}
+                  alt={currentPackage.name}
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 1024px) 800px, 100vw"
+                  priority
+                />
               </div>
-              {/* Package Name */}
-              <h2 className="text-4xl font-extrabold text-emerald-700 mb-3 text-center mt-16 tracking-tight">
+              <h2 className="text-4xl font-extrabold text-emerald-700 mb-3 text-center tracking-tight">
                 {currentPackage.name}
               </h2>
               <div className="flex justify-center mb-8">
