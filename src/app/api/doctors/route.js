@@ -1,4 +1,4 @@
-import clientPromise from '@/lib/mongodb';
+
 
 export async function GET(request) {
   try {
@@ -109,38 +109,38 @@ export async function GET(request) {
   }
 }
 
-export async function POST(request) {
-  try {
-    const body = await request.json();
-    const {
-      name,
-      specialty,
-      photo,
-      experience,
-      qualifications,
-      phone,
-      email,
-      location,
-    } = body;
+// export async function POST(request) {
+//   try {
+//     const body = await request.json();
+//     const {
+//       name,
+//       specialty,
+//       photo,
+//       experience,
+//       qualifications,
+//       phone,
+//       email,
+//       location,
+//     } = body;
 
-    // Validate required fields
-    if (!name || !specialty) {
-      return Response.json(
-        {
-          error: "Name and specialty are required",
-        },
-        { status: 400 },
-      );
-    }
+//     // Validate required fields
+//     if (!name || !specialty) {
+//       return Response.json(
+//         {
+//           error: "Name and specialty are required",
+//         },
+//         { status: 400 },
+//       );
+//     }
 
-    // For now, just return success without saving to database
-    // You can implement MongoDB storage here if needed
-    return Response.json({
-      success: true,
-      message: "Doctor created successfully (not saved to database)",
-    });
-  } catch (error) {
-    console.error("Error creating doctor:", error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
-  }
-}
+//     // For now, just return success without saving to database
+//     // You can implement MongoDB storage here if needed
+//     return Response.json({
+//       success: true,
+//       message: "Doctor created successfully (not saved to database)",
+//     });
+//   } catch (error) {
+//     console.error("Error creating doctor:", error);
+//     return Response.json({ error: "Internal server error" }, { status: 500 });
+//   }
+// }
