@@ -173,6 +173,7 @@ export default function PackageDetailPage({ params }) {
           </div>
         </div>
       </div>
+
     </div>
   );
 }

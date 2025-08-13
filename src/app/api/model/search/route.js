@@ -33,7 +33,9 @@ const BACKEND_URL = process.env.BACKEND_URL;
   } catch (error) {
     console.error("Search API error:", error);
     return new Response(
-      JSON.stringify({ response: "⚠️ Something went wrong. Please try again later." }),
+      JSON.stringify({
+        response: "⚠️ Something went wrong. Please try again later.",
+      }),
       {
         status: 500,
         headers: { "Content-Type": "application/json" },

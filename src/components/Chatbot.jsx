@@ -3,6 +3,44 @@
 
 import { useEffect, useRef, useState } from "react";
 
+
+const intentsList = [
+  "When is Dr. available",
+  "Availability of Dr.",
+  "What day can I visit Dr.",
+  "Doctor working on %day%",
+  "Which doctors are available on %day%",
+  "Show doctors for %specialty%",
+  "Who is the %specialty%",
+  "I want to see a %specialty%",
+  "Which branches do you have",
+  "What branches do you have",
+  "Services in Rwanda",
+  "Departments in Bulbula branch",
+  "List doctors",
+  "Emergency number",
+  "How do I contact in emergency",
+  "Schedule for %doctor%",
+  "Show schedule for %doctor%",
+  "Doctor schedule",
+  "What is the schedule for %doctor%",
+  "Doctor %specialty% schedule",
+  "Schedule for %specialty%",
+  "Show schedule for %specialty%",
+];
+
+function correctSpelling(input) {
+  // Just return input as-is for now (no spell correction)
+  return input;
+}
+
+function getSuggestions(input) {
+  if (!input) return [];
+  return intentsList
+    .filter((q) => q.toLowerCase().includes(input.toLowerCase()))
+    .slice(0, 5);
+}
+
 const Chatbot = () => {
   const [showChatBot, setShowChatBot] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
@@ -10,15 +48,15 @@ const Chatbot = () => {
   const [chatMessages, setChatMessages] = useState([
     {
       type: "bot",
-      message:
-        "Hello! I'm Washington Healthcare AI Assistant.",
+      message: "Hello! I'm Washington Healthcare AI Assistant.",
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
       }),
     },
   ]);
-  
+  const [suggestions, setSuggestions] = useState([]);
+
   const chatEndRef = useRef(null);
 
   useEffect(() => {
@@ -73,10 +111,7 @@ const Chatbot = () => {
       return;
     }
 
-    const timestamp = new Date().toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const timestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 
     setChatMessages((prev) => [
       ...prev,
@@ -85,10 +120,9 @@ const Chatbot = () => {
     ]);
   };
 
-
   const handleSendMessage = async () => {
     if (!currentMessage.trim()) return;
-    const userText = currentMessage.trim();
+    const correctedMessage = correctSpelling(currentMessage.trim());
     const timestamp = new Date().toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
@@ -96,19 +130,18 @@ const Chatbot = () => {
 
     setChatMessages((prev) => [
       ...prev,
-      { type: "user", message: userText, timestamp },
+      { type: "user", message: correctedMessage, timestamp },
     ]);
     setCurrentMessage("");
+    setSuggestions([]);
     setIsTyping(true);
 
     try {
       const res = await fetch("/api/model/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: userText,
-        }),
-        credentials: "include", 
+        body: JSON.stringify({ message: correctedMessage }),
+        credentials: "include",
       });
       const data = await res.json();
       setChatMessages((prev) => [
@@ -138,6 +171,16 @@ const Chatbot = () => {
     setIsTyping(false);
   };
 
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    setCurrentMessage(value);
+    setSuggestions(getSuggestions(value));
+  };
+
+  const handleSuggestionClick = (suggestion) => {
+    setCurrentMessage(suggestion);
+    setSuggestions([]);
+  };
 
   const renderChatBot = () => (
     <>
@@ -220,48 +263,59 @@ const Chatbot = () => {
             </div>
           </div>
 
-   
-            <>
-              <div className="p-3 border-t bg-white">
-                <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
-                <div className="flex flex-wrap gap-1">
-                  {quickQuestions.map((question, index) => (
-                    <button
-                      key={index}
-                      onClick={() => handleQuickQuestion(question)}
-                      className="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full transition-colors text-gray-700"
-                    >
-                      {question.length > 60
-                        ? question.substring(0, 20) + "..."
-                        : question}
-                    </button>
-                  ))}
-                </div>
+          <>
+            <div className="p-3 border-t bg-white">
+              <p className="text-xs text-gray-600 mb-2">Quick questions:</p>
+              <div className="flex flex-wrap gap-1">
+                {quickQuestions.map((question, index) => (
+                  <button
+                    key={index}
+                    onClick={() => handleQuickQuestion(question)}
+                    className="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded-full transition-colors text-gray-700"
+                  >
+                    {question.length > 60 ? question.substring(0, 20) + "..." : question}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-4 border-t bg-white relative">
+              <div className="flex space-x-2">
+                <input
+                  type="text"
+                  value={currentMessage}
+                  onChange={handleInputChange}
+                  onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                  placeholder="Ask me anything..."
+                  className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#1C603B]"
+                />
+                <button
+                  onClick={handleSendMessage}
+                  className="bg-[#1C603B] hover:bg-[#28965B] text-white px-4 py-2 rounded-full transition-colors"
+                >
+                  <i className="fas fa-paper-plane"></i>
+                </button>
               </div>
 
-              <div className="p-4 border-t bg-white">
-                <div className="flex space-x-2">
-                  <input
-                    type="text"
-                    value={currentMessage}
-                    onChange={(e) => setCurrentMessage(e.target.value)}
-                    onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                    placeholder="Ask me anything..."
-                    className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#1C603B]"
-                  />
-                  <button
-                    onClick={handleSendMessage}
-                    className="bg-[#1C603B] hover:bg-[#28965B] text-white px-4 py-2 rounded-full transition-colors"
-                  >
-                    <i className="fas fa-paper-plane"></i>
-                  </button>
+              {suggestions.length > 0 && (
+                <div className="absolute left-4 right-4 bg-white border rounded-lg shadow-md mt-1 z-50">
+                  {suggestions.map((s, idx) => (
+                    <div
+                      key={idx}
+                      className="px-3 py-2 hover:bg-gray-100 cursor-pointer text-sm"
+                      onClick={() => handleSuggestionClick(s)}
+                    >
+                      {s}
+                    </div>
+                  ))}
                 </div>
-                <p className="text-xs text-gray-500 mt-2 text-center">
-                  ⚠️ For medical emergencies, call 6511
-                </p>
-              </div>
-            </>
-           {/* )} */}
+              )}
+
+              <p className="text-xs text-gray-500 mt-2 text-center">
+                ⚠️ For medical emergencies, call 6511
+              </p>
+            </div>
+          </>
         </div>
       </div>
     </>
