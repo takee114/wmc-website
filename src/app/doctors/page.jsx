@@ -9,6 +9,8 @@ function MainComponent() {
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isSpecialtyCollapsed, setIsSpecialtyCollapsed] = useState(true);
+  const [specialtiesHeight, setSpecialtiesHeight] = useState(0);
+
   const specialtiesRef = useRef(null);
 
   const normalizeSpecialties = (specialty) => {
@@ -126,14 +128,12 @@ function MainComponent() {
 
   const router = useRouter();
 
-  // Dynamically calculate height for smooth collapse
-  const [specialtiesHeight, setSpecialtiesHeight] = useState(0);
-
+  // Measure specialties list height for animation
   useEffect(() => {
     if (specialtiesRef.current) {
       setSpecialtiesHeight(specialtiesRef.current.scrollHeight);
     }
-  }, [specialtiesRef, specialties, selectedSpecialties]);
+  }, [specialties, selectedSpecialties]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -169,6 +169,7 @@ function MainComponent() {
           {/* Left Sidebar - Specialties Filter */}
           <div className="lg:w-1/4">
             <div className="bg-white rounded-xl shadow-lg p-6 sticky top-4 border-t-4 border-[#0A3161]">
+              {/* Always visible header */}
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-[#0A3161] flex items-center">
                   <i className="fas fa-filter mr-3 text-[#1C603B]"></i>
@@ -182,44 +183,51 @@ function MainComponent() {
                 </button>
               </div>
 
-              {/* Smooth collapse */}
+              {/* Animated collapse for mobile */}
               <div
-                className="overflow-hidden transition-all duration-300 lg:block"
+                className="overflow-hidden transition-all duration-300 lg:overflow-visible lg:h-auto"
                 style={{
-                  height: isSpecialtyCollapsed ? 0 : specialtiesHeight,
+                  height: isSpecialtyCollapsed && window.innerWidth < 1024 ? 0 : specialtiesHeight,
                 }}
               >
-                <div ref={specialtiesRef} className="space-y-2 max-h-96 overflow-y-auto pr-2" style={{ scrollbarWidth: "thin" }}>
-                  {specialties.map((specialty) => (
-                    <label
-                      key={specialty}
-                      className="flex items-center cursor-pointer hover:bg-[#0A3161]/5 p-3 rounded-lg transition-colors group"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedSpecialties.includes(specialty)}
-                        onChange={() => handleSpecialtyChange(specialty)}
-                        className="w-5 h-5 text-[#0A3161] border-2 border-gray-300 rounded focus:ring-[#0A3161] focus:ring-2"
-                      />
-                      <span className="ml-3 text-gray-700 group-hover:text-[#0A3161] font-medium">
-                        {specialty}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-
-                {selectedSpecialties.length > 0 && (
-                  <button
-                    onClick={() => {
-                      setSelectedSpecialties([]);
-                      if (window.innerWidth < 1024) setIsSpecialtyCollapsed(true);
-                    }}
-                    className="mt-6 w-full bg-[#8A181A] hover:bg-[#8A181A]/90 text-white py-3 px-4 rounded-lg transition-all duration-200 font-semibold"
+                <div ref={specialtiesRef}>
+                  <div
+                    className="space-y-2 max-h-96 overflow-y-auto pr-2"
+                    style={{ scrollbarWidth: "thin" }}
                   >
-                    <i className="fas fa-times mr-2"></i>
-                    Clear All Filters
-                  </button>
-                )}
+                    {specialties.map((specialty) => (
+                      <label
+                        key={specialty}
+                        className="flex items-center cursor-pointer hover:bg-[#0A3161]/5 p-3 rounded-lg transition-colors group"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedSpecialties.includes(specialty)}
+                          onChange={() => handleSpecialtyChange(specialty)}
+                          className="w-5 h-5 text-[#0A3161] border-2 border-gray-300 rounded focus:ring-[#0A3161] focus:ring-2"
+                        />
+                        <span className="ml-3 text-gray-700 group-hover:text-[#0A3161] font-medium">
+                          {specialty}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+
+                  {selectedSpecialties.length > 0 && (
+                    <button
+                      onClick={() => {
+                        setSelectedSpecialties([]);
+                        if (window.innerWidth < 1024) {
+                          setIsSpecialtyCollapsed(true);
+                        }
+                      }}
+                      className="mt-6 w-full bg-[#8A181A] hover:bg-[#8A181A]/90 text-white py-3 px-4 rounded-lg transition-all duration-200 font-semibold"
+                    >
+                      <i className="fas fa-times mr-2"></i>
+                      Clear All Filters
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
