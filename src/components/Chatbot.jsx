@@ -28,6 +28,59 @@ const intentsList = [
   "Schedule for %specialty%",
   "Show schedule for %specialty%",
 ];
+const branches = {
+  "Rwanda Branch": [
+    "Internal Medicine",
+    "Obstetrics and Gynecology",
+    "Pediatrics",
+    "Pulmonology",
+    "Gastroenterology",
+    "Nephrology",
+    "Endocrinology",
+    "Neurology",
+    "Oncology",
+    "Cardiology",
+    "Rheumatology",
+    "ENT",
+    "Hematology",
+    "Psychiatry",
+    "Dermatology",
+    "Dialysis",
+    "Endoscopy",
+    "Spirometry",
+    "Adult ICU",
+    "Out Patient Department",
+    "Emergency Services",
+    "Imaging Services",
+    "Laboratory Services",
+    "NICU",
+    "Advanced Life Support Ambulance Services",
+    "Travel Medicine",
+  ],
+  "Bulbula Branch": [
+    "General Surgery",
+    "Orthopedic Surgery",
+    "Laparoscopic Surgery",
+    "Endocrine Surgery",
+    "Plastic Surgery",
+    "Vascular Surgery",
+    "ENT Surgery",
+    "Neurosurgery",
+    "Hip and Knee Replacement Surgery",
+    "Uro-surgery",
+    "Hepatobiliary surgery",
+    "Colorectal Surgery",
+    "Pediatrics Surgery",
+    "Internal Medicine",
+    "Obstetrics and Gynecology",
+    "Pediatrics",
+    "Out Patient Department",
+    "Emergency Services",
+    "Adult ICU",
+    "Laboratory Services",
+    "Advanced Life Support Ambulance Services",
+  ],
+};
 
 function correctSpelling(input) {
   // Just return input as-is for now (no spell correction)
@@ -68,6 +121,7 @@ const Chatbot = () => {
   const quickQuestions = [
     "What are your contact numbers?",
     "What branches do you have?",
+    "What services are available in each branch?",
   ];
 
   const handleQuickQuestion = (question) => {
@@ -105,7 +159,22 @@ const Chatbot = () => {
           </ul>
         </div>
       );
-    } else {
+    }else if (question === "What services are available in each branch?") {
+    botMessage = (
+      <div>
+        {Object.entries(branches).map(([branch, services]) => (
+          <div key={branch} className="mb-2">
+            <div className="font-semibold text-[#1C603B]">{branch}:</div>
+            <ul className="list-disc list-inside text-sm ml-4">
+              {services.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    );
+  } else {
       setCurrentMessage(question);
       handleSendMessage();
       return;
