@@ -1,42 +1,36 @@
 "use client";
-import React, { useEffect, useState } from "react";
 import SecondNaveBar from "@/components/SecondNavBar";
 import { useRouter } from "next/navigation";
+import { useEffect, useState, useRef } from "react";
 
 function MainComponent() {
   const [selectedSpecialties, setSelectedSpecialties] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("name");
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isSpecialtyCollapsed, setIsSpecialtyCollapsed] = useState(true);
+  const specialtiesRef = useRef(null);
 
-  // Normalize specialties
   const normalizeSpecialties = (specialty) => {
     if (!specialty) return [];
-
     const specialtyMap = {
       "internal medicine": "Internal Medicine",
       pulmonology: "Pulmonology",
       "critical care": "Critical Care",
-
       "orthopedic surgeon": "Orthopedic Surgeon",
       orthopedic: "Orthopedic Surgeon",
       orthopaedic: "Orthopedic Surgeon",
-
       cardiology: "Cardiology",
       dermatology: "Dermatology",
       neurology: "Neurology",
       pediatrics: "Pediatrics",
       psychiatry: "Psychiatry",
-
       "general surgery": "General Surgery",
       surgery: "General Surgery",
-
       gynecology: "Gynecology",
       obstetrics: "Obstetrics & Gynecology",
       "obstetrics and gynecology": "Obstetrics & Gynecology",
       "obstetrics & gynecology": "Obstetrics & Gynecology",
-
       ophthalmology: "Ophthalmology",
       ent: "ENT",
       otolaryngology: "ENT",
@@ -49,9 +43,7 @@ function MainComponent() {
     };
 
     const raw = String(specialty).replace(/\s+/g, " ").trim();
-    // Split on "/" or ","; keep "&" intact so "Obstetrics & Gynecology" stays one piece
     const parts = raw.split(/\s*\/\s*|\s*,\s*/);
-
     const titleCase = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
     const mapped = parts
@@ -59,25 +51,17 @@ function MainComponent() {
       .filter(Boolean)
       .map((p) => specialtyMap[p] ?? titleCase(p));
 
-    // Ensure rollups if the raw string contains a known umbrella (helps for odd formats)
     const rawLower = raw.toLowerCase();
-    if (
-      rawLower.includes("internal medicine") &&
-      !mapped.includes("Internal Medicine")
-    ) {
+    if (rawLower.includes("internal medicine") && !mapped.includes("Internal Medicine")) {
       mapped.push("Internal Medicine");
     }
-    if (
-      (rawLower.includes("orthopedic") || rawLower.includes("orthopaedic")) &&
-      !mapped.includes("Orthopedic Surgeon")
-    ) {
+    if ((rawLower.includes("orthopedic") || rawLower.includes("orthopaedic")) && !mapped.includes("Orthopedic Surgeon")) {
       mapped.push("Orthopedic Surgeon");
     }
 
     return Array.from(new Set(mapped));
   };
 
-  // Fetch doctors from API
   useEffect(() => {
     async function fetchDoctors() {
       setLoading(true);
@@ -86,15 +70,10 @@ function MainComponent() {
           "https://appointment.whethiopia.com/filter/getAppointmentOpdUnitList.php"
         );
         const data = await res.json();
-
-        // Normalize specialties for all doctors
         const normalizedDoctors = data.map((doctor) => ({
           ...doctor,
-          normalizedSpecialties: normalizeSpecialties(
-            doctor.specialityTitle?.trim()
-          ),
+          normalizedSpecialties: normalizeSpecialties(doctor.specialityTitle?.trim()),
         }));
-
         setDoctors(normalizedDoctors);
       } catch (error) {
         setDoctors([]);
@@ -104,7 +83,6 @@ function MainComponent() {
     fetchDoctors();
   }, []);
 
-  // Build the filters from all normalized specialties (flattened)
   const specialties = Array.from(
     new Set(
       doctors.flatMap((doc) => doc.normalizedSpecialties || []).filter(Boolean)
@@ -112,14 +90,19 @@ function MainComponent() {
   ).sort();
 
   const handleSpecialtyChange = (specialty) => {
-    setSelectedSpecialties((prev) =>
-      prev.includes(specialty)
+    setSelectedSpecialties((prev) => {
+      const updated = prev.includes(specialty)
         ? prev.filter((s) => s !== specialty)
-        : [...prev, specialty]
-    );
+        : [...prev, specialty];
+
+      if (window.innerWidth < 1024) {
+        setIsSpecialtyCollapsed(true);
+      }
+
+      return updated;
+    });
   };
 
-  // Update filtering: doctor matches if ANY of their normalized specialties are selected
   const filteredDoctors = doctors
     .filter((doctor) => {
       const matchesSpecialty =
@@ -142,6 +125,15 @@ function MainComponent() {
     .sort((a, b) => a.doctorName.localeCompare(b.doctorName));
 
   const router = useRouter();
+
+  // Dynamically calculate height for smooth collapse
+  const [specialtiesHeight, setSpecialtiesHeight] = useState(0);
+
+  useEffect(() => {
+    if (specialtiesRef.current) {
+      setSpecialtiesHeight(specialtiesRef.current.scrollHeight);
+    }
+  }, [specialtiesRef, specialties, selectedSpecialties]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -171,54 +163,72 @@ function MainComponent() {
           </div>
         </div>
       </div>
+
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left Sidebar - Specialties Filter */}
           <div className="lg:w-1/4">
             <div className="bg-white rounded-xl shadow-lg p-6 sticky top-4 border-t-4 border-[#0A3161]">
-              <h2 className="text-2xl font-bold text-[#0A3161] mb-6 flex items-center">
-                <i className="fas fa-filter mr-3 text-[#1C603B]"></i>
-                Filter by Specialty
-              </h2>
-              <div
-                className="space-y-2 max-h-96 overflow-y-auto pr-2"
-                style={{ scrollbarWidth: "thin" }}
-              >
-                {specialties.map((specialty) => (
-                  <label
-                    key={specialty}
-                    className="flex items-center cursor-pointer hover:bg-[#0A3161]/5 p-3 rounded-lg transition-colors group"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedSpecialties.includes(specialty)}
-                      onChange={() => handleSpecialtyChange(specialty)}
-                      className="w-5 h-5 text-[#0A3161] border-2 border-gray-300 rounded focus:ring-[#0A3161] focus:ring-2"
-                    />
-                    <span className="ml-3 text-gray-700 group-hover:text-[#0A3161] font-medium">
-                      {specialty}
-                    </span>
-                  </label>
-                ))}
-              </div>
-              {selectedSpecialties.length > 0 && (
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-[#0A3161] flex items-center">
+                  <i className="fas fa-filter mr-3 text-[#1C603B]"></i>
+                  Filter by Specialty
+                </h2>
                 <button
-                  onClick={() => setSelectedSpecialties([])}
-                  className="mt-6 w-full bg-[#8A181A] hover:bg-[#8A181A]/90 text-white py-3 px-4 rounded-lg transition-all duration-200 font-semibold"
+                  className="lg:hidden text-[#0A3161] text-xl font-bold"
+                  onClick={() => setIsSpecialtyCollapsed(!isSpecialtyCollapsed)}
                 >
-                  <i className="fas fa-times mr-2"></i>
-                  Clear All Filters
+                  <i className={`fas ${isSpecialtyCollapsed ? "fa-chevron-down" : "fa-chevron-up"}`}></i>
                 </button>
-              )}
+              </div>
+
+              {/* Smooth collapse */}
+              <div
+                className="overflow-hidden transition-all duration-300 lg:block"
+                style={{
+                  height: isSpecialtyCollapsed ? 0 : specialtiesHeight,
+                }}
+              >
+                <div ref={specialtiesRef} className="space-y-2 max-h-96 overflow-y-auto pr-2" style={{ scrollbarWidth: "thin" }}>
+                  {specialties.map((specialty) => (
+                    <label
+                      key={specialty}
+                      className="flex items-center cursor-pointer hover:bg-[#0A3161]/5 p-3 rounded-lg transition-colors group"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selectedSpecialties.includes(specialty)}
+                        onChange={() => handleSpecialtyChange(specialty)}
+                        className="w-5 h-5 text-[#0A3161] border-2 border-gray-300 rounded focus:ring-[#0A3161] focus:ring-2"
+                      />
+                      <span className="ml-3 text-gray-700 group-hover:text-[#0A3161] font-medium">
+                        {specialty}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+
+                {selectedSpecialties.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setSelectedSpecialties([]);
+                      if (window.innerWidth < 1024) setIsSpecialtyCollapsed(true);
+                    }}
+                    className="mt-6 w-full bg-[#8A181A] hover:bg-[#8A181A]/90 text-white py-3 px-4 rounded-lg transition-all duration-200 font-semibold"
+                  >
+                    <i className="fas fa-times mr-2"></i>
+                    Clear All Filters
+                  </button>
+                )}
+              </div>
             </div>
           </div>
+
           {/* Right Content - Doctors Grid */}
           <div className="lg:w-3/4">
             {loading ? (
-              <div className="text-center py-16">
-                <span className="text-2xl text-[#0A3161] font-bold">
-                  Loading doctors...
-                </span>
+              <div className="flex justify-center items-center py-32">
+                <div className="w-16 h-16 border-4 border-[#0A3161] border-t-transparent rounded-full animate-spin"></div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -263,24 +273,11 @@ function MainComponent() {
                       <div className="mb-4 p-3 bg-[#1C603B]/10 rounded-lg border border-[#B98e2E]">
                         <div className="flex flex-wrap gap-2 items-center">
                           <i className="fas fa-calendar-check text-[#B98e2E] text-lg"></i>
-                          {[
-                            "monday",
-                            "tuesday",
-                            "wednesday",
-                            "thursday",
-                            "friday",
-                            "saturday",
-                            "sunday",
-                          ]
-                            .filter(
-                              (day) =>
-                                doctor[day] === "1" || doctor[day] === "2"
-                            )
+                          {["monday","tuesday","wednesday","thursday","friday","saturday","sunday"]
+                            .filter((day) => doctor[day] === "1" || doctor[day] === "2")
                             .map((day) => {
-                              const start =
-                                doctor[`availableStartTime${capitalize(day)}`];
-                              const end =
-                                doctor[`availableEndTime${capitalize(day)}`];
+                              const start = doctor[`availableStartTime${capitalize(day)}`];
+                              const end = doctor[`availableEndTime${capitalize(day)}`];
                               return (
                                 <span
                                   key={day}
@@ -317,8 +314,7 @@ function MainComponent() {
                   No doctors found
                 </h3>
                 <p className="text-gray-600 text-lg mb-6">
-                  Try adjusting your search terms or specialty filters to see
-                  more results.
+                  Try adjusting your search terms or specialty filters to see more results.
                 </p>
                 <button
                   onClick={() => {
@@ -338,7 +334,6 @@ function MainComponent() {
   );
 }
 
-// Helper to capitalize day names
 function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
