@@ -2,7 +2,7 @@
 import SecondNaveBar from "@/components/SecondNavBar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export default function AppointmentPage({ params }) {
   const { doctorId } = params;
@@ -111,10 +111,10 @@ export default function AppointmentPage({ params }) {
   };
 
   // Generate calendar days for current month
+  const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
+  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
+
   const generateCalendarDays = () => {
-    const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
     const startDate = new Date(firstDay);
@@ -123,12 +123,56 @@ export default function AppointmentPage({ params }) {
     const days = [];
     const current = new Date(startDate);
 
+    // Generate 6 weeks of days (42 days total)
     for (let i = 0; i < 42; i++) {
       days.push(new Date(current));
       current.setDate(current.getDate() + 1);
     }
 
     return days;
+  };
+
+  const nextMonth = () => {
+    if (currentMonth === 11) {
+      setCurrentMonth(0);
+      setCurrentYear(currentYear + 1);
+    } else {
+      setCurrentMonth(currentMonth + 1);
+    }
+  };
+
+  const prevMonth = () => {
+    if (currentMonth === 0) {
+      setCurrentMonth(11);
+      setCurrentYear(currentYear - 1);
+    } else {
+      setCurrentMonth(currentMonth - 1);
+    }
+  };
+
+  const isDateAvailable = (date) => {
+    const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+    return doctor?.schedule?.[dayOfWeek]?.available || false;
+  };
+
+  const timeSlotsRef = useRef(null);
+  const patientInfoRef = useRef(null);
+
+  const handleDateSelect = (date) => {
+    if (isPastDate(date) || !isDateAvailable(date)) return;
+    
+    const dateStr = formatDateLocal(date);
+    setSelectedDate(dateStr);
+    
+    // Auto-scroll to time slots section after a short delay
+    setTimeout(() => {
+      if (timeSlotsRef.current) {
+        timeSlotsRef.current.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 100);
   };
 
   const formatDateForInput = (date) => formatDateLocal(date);
@@ -144,11 +188,39 @@ export default function AppointmentPage({ params }) {
     return date < today;
   };
 
+  const handleTimeSelect = (time) => {
+    setErrorMessage("");
+    setSelectedTime(time);
+    
+    // Auto-scroll to patient info after a short delay
+    setTimeout(() => {
+      if (patientInfoRef.current) {
+        patientInfoRef.current.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }, 100);
+  };
+
   if (doctorLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-        <div className="text-[#0A3161] text-xl font-semibold">
-          Loading doctor information...
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4">
+        <div className="text-center">
+          <div className="relative w-20 h-20 mx-auto mb-6">
+            {/* Pulse animation circle */}
+            <div className="absolute inset-0 rounded-full bg-[#0A3161]/10 animate-ping"></div>
+            {/* Rotating circle */}
+            <div className="relative w-full h-full flex items-center justify-center">
+              <div className="w-16 h-16 border-4 border-[#0A3161] border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          </div>
+          <h2 className="text-2xl font-bold text-[#0A3161] mb-2">Loading Doctor's Information</h2>
+          <p className="text-gray-600">Please wait while we prepare your appointment booking</p>
+          {/* Optional: Add a progress bar */}
+          <div className="w-48 h-1.5 bg-gray-200 rounded-full overflow-hidden mx-auto mt-6">
+            <div className="h-full bg-[#0A3161] rounded-full animate-pulse" style={{ width: '80%' }}></div>
+          </div>
         </div>
       </div>
     );
@@ -325,25 +397,26 @@ export default function AppointmentPage({ params }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       <SecondNaveBar />
-      <div className="bg-white shadow-lg border-b-4 border-[#0A3161] px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center gap-4">
+      <div className="bg-white shadow-lg border-b-4 border-[#0A3161] px-4 sm:px-6 py-3  top-0 z-10">
+        <div className="max-w-7xl mx-auto flex items-center gap-2">
           <button
             onClick={() => window.history.back()}
-            className="text-[#0A3161] hover:text-[#0A3161]/80 transition-colors"
+            className="text-[#0A3161] hover:text-[#0A3161]/80 transition-colors p-1"
+            aria-label="Go back"
           >
-            <ArrowLeft size={24} />
+            <ArrowLeft size={20} />
           </button>
-          <h1 className="text-2xl font-bold text-[#0A3161]">
+          <h1 className="text-lg sm:text-xl font-bold text-[#0A3161] truncate">
             Book Appointment
           </h1>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Doctor Profile Section */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-[#1C603B]">
+      <div className="max-w-7xl mx-auto p-3 sm:p-4 md:p-6">
+        <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
+          {/* Doctor Profile Section - Make it sticky on mobile */}
+          <div className="lg:w-1/3">
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-[#1C603B] sticky top-20 lg:top-6">
               <div className="text-center">
                 <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-[#0A3161]/20">
                   <img
@@ -381,249 +454,191 @@ export default function AppointmentPage({ params }) {
             </div>
           </div>
 
-          {/* Weekly Schedule */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-[#0A3161]">
-              <h3 className="text-xl font-bold text-[#0A3161] mb-6 flex items-center">
-                <i className="fas fa-calendar-week mr-3 text-[#1C603B]"></i>
-                Weekly Schedule
-              </h3>
-
-              <div className="space-y-3">
-                {weeklySchedule.map((schedule, index) => (
-                  <div
-                    key={index}
-                    className="flex justify-between items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors"
+          {/* Main Content */}
+          <div className="flex-1">
+            {/* Calendar Section */}
+            <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 mb-6 border-t-4 border-[#0A3161]">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] flex items-center">
+                  <i className="far fa-calendar-alt mr-2 text-[#1C603B]"></i>
+                  Select Date
+                </h3>
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={prevMonth}
+                    className="p-1 sm:p-2 rounded-full hover:bg-gray-100 transition-colors"
+                    aria-label="Previous month"
                   >
-                    <div>
-                      <div className="font-semibold text-[#0A3161]">
-                        {schedule.day}
-                      </div>
-                      <div
-                        className={`text-sm flex items-center gap-2 ${
-                          schedule.available
-                            ? "text-[#1C603B]"
-                            : "text-[#8A181A]"
-                        }`}
-                      >
-                        <Clock size={14} />
-                        {schedule.time}
-                      </div>
-                    </div>
+                    <i className="fas fa-chevron-left text-[#0A3161] text-sm sm:text-base"></i>
+                  </button>
+                  <span className="text-sm sm:text-base font-medium text-[#0A3161] min-w-[120px] sm:min-w-[140px] text-center">
+                    {monthNames[currentMonth]} {currentYear}
+                  </span>
+                  <button
+                    onClick={nextMonth}
+                    className="p-1 sm:p-2 rounded-full hover:bg-gray-100 transition-colors"
+                    aria-label="Next month"
+                  >
+                    <i className="fas fa-chevron-right text-[#0A3161] text-sm sm:text-base"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="grid grid-cols-7 gap-1 mb-2">
+                {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                  (day) => (
                     <div
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        schedule.available
-                          ? "bg-[#1C603B]/10 text-[#1C603B] border border-[#1C603B]/20"
-                          : "bg-[#8A181A]/10 text-[#8A181A] border border-[#8A181A]/20"
+                      key={day}
+                      className="text-center text-xs py-2 font-medium text-gray-600"
+                    >
+                      {day}
+                    </div>
+                  )
+                )}
+              </div>
+              <div className="grid grid-cols-7 gap-1">
+                {calendarDays.map((date, index) => {
+                  const isCurrentMonth = date.getMonth() === currentMonth;
+                  const isSelected = formatDateForInput(date) === selectedDate;
+                  const isAvailable = isDateAvailable(date);
+                  const isDisabled = isPastDate(date) || !isAvailable;
+                  
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => handleDateSelect(date)}
+                      disabled={isDisabled}
+                      className={`
+                        p-2 rounded-full text-center
+                        ${isCurrentMonth ? 'text-gray-900' : 'text-gray-400'}
+                        ${isSelected ? 'bg-[#0A3161] text-white' : ''}
+                        ${!isDisabled ? 'hover:bg-gray-100 cursor-pointer' : 'opacity-50 cursor-not-allowed'}
+                        ${!isCurrentMonth ? 'opacity-50' : ''}
+                        transition-colors
+                      `}
+                      aria-label={`Select ${date.toLocaleDateString()}`}
+                      aria-disabled={isDisabled}
+                    >
+                      {date.getDate()}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Time Slots Section */}
+            <div ref={timeSlotsRef} id="time-slots-section" className="bg-white rounded-xl shadow-lg p-4 sm:p-6 mb-6 border-t-4 border-[#1C603B]">
+              <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-4 flex items-center">
+                <i className="far fa-clock mr-2 text-[#1C603B]"></i>
+                Available Time Slots
+              </h3>
+              {selectedDate && availableSlots && availableSlots.length > 0 && (
+                <div className="grid grid-cols-2 gap-2">
+                  {availableSlots.map((slot, index) => (
+                    <button
+                      key={index}
+                      onClick={() => handleTimeSelect(slot.time)}
+                      className={`p-3 rounded-lg text-sm font-medium transition-all duration-200 border ${
+                        selectedTime === slot.time
+                          ? "bg-[#0A3161] text-white border-[#0A3161]"
+                          : "bg-white text-[#0A3161] border-gray-300 hover:bg-[#0A3161]/5 hover:border-[#0A3161]"
                       }`}
                     >
-                      {schedule.available ? "Available" : "Closed"}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Time Slots for Selected Date */}
-              {selectedDate && availableSlots && availableSlots.length > 0 && (
-                <div className="mt-6 border-t border-gray-200 pt-6">
-                  <h4 className="font-semibold text-[#0A3161] mb-3 flex items-center">
-                    <i className="fas fa-clock mr-2 text-[#B98e2E]"></i>
-                    Available Times for{" "}
-                    {parseLocalDate(selectedDate).toLocaleDateString()}
-                  </h4>
-                  <div className="grid grid-cols-2 gap-2">
-                    {availableSlots.map((slot, index) => (
-                      <button
-                        key={index}
-                        onClick={() => {
-                          setErrorMessage("");
-                          setSelectedTime(slot.time);
-                        }}
-                        className={`p-3 rounded-lg text-sm font-medium transition-all duration-200 border ${
-                          selectedTime === slot.time
-                            ? "bg-[#0A3161] text-white border-[#0A3161]"
-                            : "bg-white text-[#0A3161] border-gray-300 hover:bg-[#0A3161]/5 hover:border-[#0A3161]"
-                        }`}
-                      >
-                        {slot.time}
-                      </button>
-                    ))}
-                  </div>
+                      {slot.time}
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
-          </div>
 
-          {/* Calendar and Booking Form */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg p-6 border-t-4 border-[#B98e2E]">
-              <h3 className="text-xl font-bold text-[#0A3161] mb-4 flex items-center">
-                <i className="fas fa-calendar-alt mr-3 text-[#B98e2E]"></i>
-                Select Date
+            {/* Patient Info Form */}
+            <div ref={patientInfoRef} className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-[#B98e2E] mt-6">
+              <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-4 flex items-center">
+                <i className="far fa-user-circle mr-2 text-[#B98e2E]"></i>
+                Patient Information
               </h3>
-
-              {/* Month/Year Header */}
-              <div className="text-center mb-4 p-4 bg-[#0A3161]/5 rounded-lg border border-[#B98e2E]/20">
-                <div className="text-3xl font-bold text-[#0A3161] mb-2">
-                  {selectedDate
-                    ? parseLocalDate(selectedDate)
-                        .getDate()
-                        .toString()
-                        .padStart(2, "0")
-                    : now.getDate().toString().padStart(2, "0")}
-                </div>
-                <div className="bg-[#B98e2E] text-white px-4 py-2 rounded-md font-medium">
-                  {selectedDate
-                    ? `${
-                        monthNames[parseLocalDate(selectedDate).getMonth()]
-                      } ${parseLocalDate(selectedDate).getFullYear()}`
-                    : `${monthNames[now.getMonth()]} ${now.getFullYear()}`}
-                </div>
-              </div>
-
-              {/* Calendar */}
-              <div className="mb-6">
-                <div className="grid grid-cols-7 gap-1 mb-2">
-                  {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
-                    (day) => (
-                      <div
-                        key={day}
-                        className="text-center text-xs py-2 font-medium text-gray-600"
-                      >
-                        {day}
-                      </div>
-                    )
-                  )}
-                </div>
-                <div className="grid grid-cols-7 gap-1">
-                  {calendarDays.map((date, index) => {
-                    const dateStr = formatDateForInput(date);
-                    const isCurrentMonth = date.getMonth() === now.getMonth();
-                    const isSelected = selectedDate === dateStr;
-                    const isPast = isPastDate(date);
-                    const isTodayDate = isToday(date);
-
-                    return (
-                      <button
-                        key={index}
-                        onClick={() => {
-                          if (!isPast) {
-                            setSelectedDate(dateStr);
-                          }
-                        }}
-                        disabled={isPast}
-                        className={`h-10 text-sm rounded-lg transition-all duration-200 font-medium ${
-                          isSelected
-                            ? "bg-[#0A3161] text-white"
-                            : isTodayDate
-                            ? "bg-[#B98e2E]/20 text-[#B98e2E] border border-[#B98e2E]"
-                            : isPast
-                            ? "text-gray-300 cursor-not-allowed"
-                            : !isCurrentMonth
-                            ? "text-gray-400"
-                            : "text-gray-700 hover:bg-[#0A3161]/10 hover:text-[#0A3161]"
-                        }`}
-                      >
-                        {date.getDate()}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Booking Form */}
-              {selectedTime && (
-                <div className="space-y-4 border-t border-gray-200 pt-6">
-                  <h4 className="font-semibold text-[#0A3161] flex items-center">
-                    <i className="fas fa-user mr-2 text-[#1C603B]"></i>
-                    Patient Information
-                  </h4>
-
-                  {errorMessage && (
-                    <div className="mb-2 p-3 rounded-lg border border-[#8A181A]/20 bg-[#8A181A]/10 text-[#8A181A]">
-                      <i className="fas fa-exclamation-triangle mr-2"></i>
-                      {errorMessage}
-                    </div>
-                  )}
-
-                  <div className="space-y-3">
-                    <input
-                      type="text"
-                      placeholder="Patient Name *"
-                      value={patientName}
-                      onChange={(e) => setPatientName(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                    />
-
-                    <input
-                      type="tel"
-                      placeholder="Phone Number *"
-                      value={patientPhone}
-                      onChange={(e) => setPatientPhone(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                    />
-
-                    <input
-                      type="email"
-                      placeholder="Email (Optional)"
-                      value={patientEmail}
-                      onChange={(e) => setPatientEmail(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                    />
-                    <select
-                      value={patientGender}
-                      onChange={(e) => setPatientGender(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                    >
-                      <option value="M">Male</option>
-                      <option value="F">Female</option>
-                    </select>
-                    <input
-                      type="date"
-                      placeholder="Date of Birth (Optional)"
-                      value={patientDob}
-                      onChange={(e) => setPatientDob(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                    />
-                  </div>
-
-                  <div className="bg-[#1C603B]/10 p-4 rounded-lg border border-[#B98e2E]">
-                    <div className="text-sm font-semibold text-[#0A3161] mb-2">
-                      Appointment Summary
-                    </div>
-                    <div className="text-xs space-y-1 text-gray-600">
-                      <div>
-                        <strong>Doctor:</strong> {doctor.name}
-                      </div>
-                      <div>
-                        <strong>Date:</strong>{" "}
-                        {parseLocalDate(selectedDate).toLocaleDateString()}
-                      </div>
-                      <div>
-                        <strong>Time:</strong> {selectedTime}
-                      </div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={handleBookAppointment}
-                    disabled={bookAppointmentMutation.isLoading}
-                    className="w-full bg-[#0A3161] text-white py-4 rounded-lg font-semibold text-lg hover:bg-[#0A3161]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {bookAppointmentMutation.isLoading ? (
-                      <div className="flex items-center justify-center">
-                        <i className="fas fa-spinner fa-spin mr-2"></i>
-                        Booking...
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-center">
-                        <i className="fas fa-calendar-check mr-2"></i>
-                        Book Appointment
-                      </div>
-                    )}
-                  </button>
+              {errorMessage && (
+                <div className="mb-2 p-3 rounded-lg border border-[#8A181A]/20 bg-[#8A181A]/10 text-[#8A181A]">
+                  <i className="fas fa-exclamation-triangle mr-2"></i>
+                  {errorMessage}
                 </div>
               )}
+
+              <div className="space-y-3">
+                <input
+                  type="text"
+                  placeholder="Patient Name *"
+                  value={patientName}
+                  onChange={(e) => setPatientName(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                />
+
+                <input
+                  type="tel"
+                  placeholder="Phone Number *"
+                  value={patientPhone}
+                  onChange={(e) => setPatientPhone(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                />
+
+                <input
+                  type="email"
+                  placeholder="Email (Optional)"
+                  value={patientEmail}
+                  onChange={(e) => setPatientEmail(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                />
+                <select
+                  value={patientGender}
+                  onChange={(e) => setPatientGender(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                >
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                </select>
+                <input
+                  type="date"
+                  placeholder="Date of Birth (Optional)"
+                  value={patientDob}
+                  onChange={(e) => setPatientDob(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                />
+              </div>
+
+              <div className="bg-[#1C603B]/10 p-4 rounded-lg border border-[#B98e2E]">
+                <div className="text-sm font-semibold text-[#0A3161] mb-2">
+                  Appointment Summary
+                </div>
+                <div className="text-xs space-y-1 text-gray-600">
+                  <div>
+                    <strong>Doctor:</strong> {doctor.name}
+                  </div>
+                  <div>
+                    <strong>Date:</strong>{" "}
+                    {parseLocalDate(selectedDate).toLocaleDateString()}
+                  </div>
+                  <div>
+                    <strong>Time:</strong> {selectedTime}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                onClick={handleBookAppointment}
+                disabled={bookAppointmentMutation.isLoading}
+                className="w-full bg-[#0A3161] text-white py-4 rounded-lg font-semibold text-lg hover:bg-[#0A3161]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {bookAppointmentMutation.isLoading ? (
+                  <div className="flex items-center justify-center">
+                    <i className="fas fa-spinner fa-spin mr-2"></i>
+                    Booking...
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-center">
+                    <i className="fas fa-calendar-check mr-2"></i>
+                    Book Appointment
+                  </div>
+                )}
+              </button>
             </div>
           </div>
         </div>
