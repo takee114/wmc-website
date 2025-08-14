@@ -316,13 +316,14 @@ const AboutUs = () => {
                   borderTop: `3px solid ${colors.gold}`,
                 }}
               >
+                  <div className="text-gray-500 text-sm">Serving Ethiopia</div>
                 <div
                   className="font-bold text-xl"
                   style={{ color: colors.gold }}
                 >
-                  Since 2015
+                    Since 2015
                 </div>
-                <div className="text-gray-500 text-sm">Serving Ethiopia</div>
+              
               </div>
 
               {/* Slide counter display */}
