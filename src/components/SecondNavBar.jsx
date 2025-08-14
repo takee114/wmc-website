@@ -14,13 +14,14 @@ const SecondNavBar = () => {
             Washington Healthcare
           </span>
         </Link>
-        <Link
+       <Link
           href="/"
-          className="px-4 py-2 rounded-full bg-tertiary hover:bg-[#8A181A] transition-colors text-white font-medium text-sm md:text-base"
+          className="px-4 py-2 rounded-full bg-tertiary hover:bg-[#8A181A] transition-colors text-white font-medium text-sm md:text-base flex items-center justify-center"
         >
-          <i className="fas fa-home mr-2"></i>
-          Home
-        </Link>
+  <i className="fas fa-home mr-2"></i>
+  Home
+</Link>
+
       </div>
     </header>
   );
