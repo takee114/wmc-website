@@ -1,18 +1,15 @@
-// Chatbot.jsx
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 
-
 const intentsList = [
-  "When is Dr. available",
-  "Availability of Dr.",
+  "When is Dr available",
+  "Availability of Dr ",
   "What day can I visit Dr.",
-  "Doctor working on %day%",
-  "Which doctors are available on %day%",
-  "Show doctors for %specialty%",
-  "Who is the %specialty%",
-  "I want to see a %specialty%",
+  "Doctor working on",
+  "Which doctors are available on",
+  "Show doctors for",
+  "Who is the",
+  "I want to see a",
   "Which branches do you have",
   "What branches do you have",
   "Services in Rwanda",
@@ -20,13 +17,70 @@ const intentsList = [
   "List doctors",
   "Emergency number",
   "How do I contact in emergency",
-  "Schedule for %doctor%",
-  "Show schedule for %doctor%",
+  "Schedule for Dr",
+  "Show schedule for Dr",
   "Doctor schedule",
-  "What is the schedule for %doctor%",
-  "Doctor %specialty% schedule",
-  "Schedule for %specialty%",
-  "Show schedule for %specialty%",
+  "What is the schedule for doctor",
+  "Schedule for specialty of",
+  "Show schedule for specialty of",
+];
+const specialties = [
+  "Internal Medicine",
+  "Obstetrics and Gynecology",
+  "Pediatrics",
+  "Pulmonology",
+  "Gastroenterology",
+  "Nephrology",
+  "Endocrinology",
+  "Neurology",
+  "neurologist",
+  "Oncology",
+  "Cardiology",
+  "Rheumatology",
+  "ENT",
+  "Hematology",
+  "Psychiatry",
+  "Dermatology",
+  "dermatovenerologist",
+  "Dialysis",
+  "General Surgery",
+  "Orthopedic Surgery",
+  "Plastic Surgery",
+  "Vascular Surgery",
+  "Neurosurgery",
+];
+const doctors = [
+  "Dr Eshetu Gezahegn MD",
+  "Dr. Abnet Tafesse Mengesha",
+  "Dr. Adila Jelaludin Ahmed",
+  "Dr. Ahmed Mohammed",
+  "Dr. Amare Gulilat",
+  "Dr. Betel Hailu Alemayehu",
+  "Dr. Burhan Feki Oumer",
+  "Dr. Cheru Beyene Tesso",
+  "Dr. Dawit Mesfin Tirfe",
+  "Dr. Elfign Fekadu Eteffa",
+  "Dr. Eskinder Tesfaye Negussie",
+  "Dr. Fasil Nigusse Fiseha",
+  "Dr. Getachew Desta",
+  "Dr. Habtamu Aderaw Zeru",
+  "Dr. Hiwot Dereje",
+  "Dr. Jemal Haji Abdulahi",
+  "Dr. Mekdim Tadesse",
+  "Dr. Melaku Asfawesen",
+  "Dr. Melka Kenea Supha",
+  "Dr. Mulalem Wondafrash Mengesha",
+  "Dr. Mulusew Melke Kabtimmer",
+  "Dr. Nardos Temesgen",
+  "Dr. Nigussie Berihun Yigzaw",
+  "Dr. Oliyad Tarekegn Gurmu",
+  "Dr. Seifu Kebede Kassa",
+  "Dr. Solomon Afework Mengistu",
+  "Dr. Tefera Muche",
+  "Dr. Tola Bayissa Tollosa",
+  "Dr. Tsion Zebdiwos Chema",
+  "Dr. Yibeltal Assefa Tedla",
+  "Dr. Yoseph Mamo"
 ];
 const branches = {
   "Rwanda Branch": [
@@ -81,18 +135,59 @@ const branches = {
     "Advanced Life Support Ambulance Services",
   ],
 };
+function extractIntent(message) {
+  const msgLower = message.toLowerCase();
+  return intentsList.find(intent =>
+    msgLower.includes(intent.toLowerCase().replace(/\s+$/, ""))
+  ) || null;
+}
 
+function extractSpecialty(message) {
+  const msgLower = message.toLowerCase();
+  return specialties.find(spec =>
+    msgLower.includes(spec.toLowerCase())
+  ) || null;
+}
+
+function extractDoctorName(message) {
+  const msgLower = message.toLowerCase();
+  return doctors.find(doc =>
+    msgLower.includes(doc.toLowerCase())
+  ) || null;
+}
 function correctSpelling(input) {
-  // Just return input as-is for now (no spell correction)
+
   return input;
 }
-
 function getSuggestions(input) {
-  if (!input) return [];
-  return intentsList
-    .filter((q) => q.toLowerCase().includes(input.toLowerCase()))
-    .slice(0, 5);
+  if (!input.trim()) return [];
+
+  const query = input.toLowerCase();
+  const searchPool = [
+    ...intentsList,
+    ...Object.keys(branches),
+    ...Object.values(branches).flat(),
+    ...specialties,
+    ...doctors
+  ];
+
+  const scoreMatch = (item) => {
+    const text = item.toLowerCase();
+    if (text.startsWith(query)) return 3;
+    const allWordsMatch = query.split(/\s+/).every(word => text.includes(word));
+    if (allWordsMatch) return 2;
+    if (text.includes(query)) return 1;
+    return 0;
+  };
+
+  return searchPool
+    .map(item => ({ item, score: scoreMatch(item) }))
+    .filter(obj => obj.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map(obj => obj.item);
 }
+
 
 const Chatbot = () => {
   const [showChatBot, setShowChatBot] = useState(false);
