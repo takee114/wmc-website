@@ -2,13 +2,19 @@ import Link from "next/link";
 
 const SecondNavBar = () => {
   return (
-    <header className="bg-[#0A3161] text-white py-5 px-4 shadow z-10 sticky top-0">
+    <header
+      className="text-white px-4 shadow z-10 sticky top-0"
+      style={{
+        background:
+          "linear-gradient(to bottom, #1d5599ff 0%, #1d5599ff 15%, #FFFFFF 98%, #1d5599ff 100%)",
+      }}
+    >
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link href="/" className="flex items-center space-x-3">
           <img
-            src="/assets/WhiteFinalLogo.webp"
+            src="/assets/FinalLogo.webp"
             alt="Washington Healthcare Logo"
-            className="w-[6rem] h-[5rem]"
+            className="w-[7rem] h-[6rem]"
           />
           <span className="text-lg md:text-xl font-bold tracking-tight">
             Washington Healthcare
