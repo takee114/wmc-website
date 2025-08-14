@@ -1,12 +1,13 @@
 "use client";
 import SecondNavBar from "@/components/SecondNavBar";
 import React from "react";
+
 function MainComponent() {
   const [selectedCategory, setSelectedCategory] = React.useState("all");
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
 
-  const activities = [
+   const activities = [
     {
       id: 1,
       title: "Blood Donation Drive - Main Event",
@@ -141,7 +142,6 @@ function MainComponent() {
       color: "#B98C2E",
     },
   ];
-
   const filteredAndSortedActivities = React.useMemo(() => {
     let filtered =
       selectedCategory === "all"
@@ -192,31 +192,26 @@ function MainComponent() {
     }
   };
 
-  const totalImpact = React.useMemo(() => {
-    return filteredAndSortedActivities.reduce(
-      (sum, activity) => sum + activity.impact.number,
-      0
-    );
-  }, [filteredAndSortedActivities]);
-
   return (
     <div className="min-h-screen bg-gray-50">
       {/* NavBar */}
-  <SecondNavBar />  
+      <SecondNavBar />
+
       {/* Filters and Search */}
-      <section className="bg-white py-8 sticky top-0 z-20 shadow-md border-b">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="bg-white py-4 sticky top-0 z-20 shadow-md border-b">
+        <div className="max-w-6xl mx-auto px-4">
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex gap-3 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition-all transform hover:scale-105 border-2 ${
-                  selectedCategory === category.id
-                    ? "text-white shadow-lg scale-105"
-                    : "text-gray-600 bg-gray-50 hover:bg-gray-100 border-gray-200"
-                }`}
+                className={`flex items-center gap-2 px-4 py-2 rounded-full font-semibold transition-all transform hover:scale-105 border-2 whitespace-nowrap text-sm sm:text-base
+                  ${
+                    selectedCategory === category.id
+                      ? "text-white shadow-lg scale-105"
+                      : "text-gray-600 bg-gray-50 hover:bg-gray-100 border-gray-200"
+                  }`}
                 style={{
                   backgroundColor:
                     selectedCategory === category.id
@@ -230,7 +225,7 @@ function MainComponent() {
               >
                 <i className={category.icon}></i>
                 {category.name}
-                <span className="bg-white bg-opacity-20 px-2 py-1 rounded-full text-xs font-bold">
+                <span className="bg-white bg-opacity-20 px-2 py-0.5 rounded-full text-xs font-bold">
                   {category.id === "all"
                     ? activities.length
                     : activities.filter((a) => a.category === category.id)
@@ -243,30 +238,31 @@ function MainComponent() {
       </section>
 
       {/* Activities Grid */}
-      <main className="max-w-6xl mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <main className="max-w-6xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredAndSortedActivities.map((activity, index) => (
             <div
               key={activity.id}
               className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
               style={{ animationDelay: `${index * 100}ms` }}
             >
+              {/* Image */}
               <div className="relative overflow-hidden">
                 <img
                   src={activity.image}
-                  alt={`${activity.title} - CSR initiative showing positive community impact`}
-                  className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
+                  alt={activity.title}
+                  className="w-full h-40 sm:h-48 object-cover transition-transform duration-300 hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div
-                  className="absolute top-4 left-4 px-3 py-1 rounded-full text-white text-sm font-semibold backdrop-blur-sm border border-white border-opacity-30"
+                  className="absolute top-3 left-3 px-3 py-1 rounded-full text-white text-xs sm:text-sm font-semibold backdrop-blur-sm border border-white border-opacity-30"
                   style={{
                     backgroundColor: getCategoryColor(activity.category),
                   }}
                 >
                   {activity.date}
                 </div>
-                <div className="absolute top-4 right-4 bg-white bg-opacity-95 p-2 rounded-full shadow-lg">
+                <div className="absolute top-3 right-3 bg-white bg-opacity-95 p-1.5 sm:p-2 rounded-full shadow-lg">
                   <i
                     className={
                       categories.find((c) => c.id === activity.category)
@@ -277,18 +273,18 @@ function MainComponent() {
                 </div>
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-[#0A3161] mb-3 line-clamp-2">
+              {/* Content */}
+              <div className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-2 line-clamp-2">
                   {activity.title}
                 </h3>
-
-                <p className="text-gray-600 mb-4 text-sm leading-relaxed line-clamp-3">
+                <p className="text-gray-600 mb-3 text-sm leading-relaxed line-clamp-3">
                   {activity.description}
                 </p>
 
                 {/* Impact Section */}
                 <div
-                  className="bg-gradient-to-r from-gray-50 to-gray-100 p-4 rounded-lg mb-4 border-l-4"
+                  className="bg-gradient-to-r from-gray-50 to-gray-100 p-3 rounded-lg mb-3 border-l-4"
                   style={{
                     borderLeftColor: getCategoryColor(activity.category),
                   }}
@@ -296,28 +292,28 @@ function MainComponent() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div
-                        className="text-2xl font-bold mb-1"
+                        className="text-xl sm:text-2xl font-bold mb-1"
                         style={{ color: getCategoryColor(activity.category) }}
                       >
                         {activity.impact.metric}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-xs sm:text-sm text-gray-600">
                         {activity.impact.detail}
                       </div>
                     </div>
                     <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg"
                       style={{
                         backgroundColor: getCategoryColor(activity.category),
                       }}
                     >
-                      <i className="fas fa-chart-line text-white"></i>
+                      <i className="fas fa-chart-line text-white text-sm sm:text-base"></i>
                     </div>
                   </div>
                 </div>
 
                 {/* Project Details */}
-                <div className="space-y-2 mb-4 text-sm">
+                <div className="space-y-1.5 sm:space-y-2 mb-3 text-xs sm:text-sm">
                   <div className="flex items-center gap-2 text-gray-600">
                     <i className="fas fa-map-marker-alt w-4 text-[#1362A1]"></i>
                     <span>{activity.location}</span>
@@ -333,28 +329,28 @@ function MainComponent() {
                 </div>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-3">
                   {activity.tags.slice(0, 3).map((tag, index) => (
                     <span
                       key={index}
-                      className="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full hover:bg-gray-200 transition-colors border border-gray-200"
+                      className="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs rounded-full hover:bg-gray-200 transition-colors border border-gray-200"
                     >
                       {tag}
                     </span>
                   ))}
                   {activity.tags.length > 3 && (
-                    <span className="px-3 py-1 bg-[#B98C2E] bg-opacity-10 text-[#B98C2E] text-xs rounded-full border border-[#B98C2E] border-opacity-30">
+                    <span className="px-2.5 py-1 bg-[#B98C2E] bg-opacity-10 text-[#B98C2E] text-xs rounded-full border border-[#B98C2E] border-opacity-30">
                       +{activity.tags.length - 3} more
                     </span>
                   )}
                 </div>
 
                 {/* Partners */}
-                <div className="border-t pt-3 border-gray-100">
+                <div className="border-t pt-2 border-gray-100">
                   <div className="text-xs text-[#1362A1] mb-1 font-semibold">
                     Partners:
                   </div>
-                  <div className="text-sm text-gray-600">
+                  <div className="text-xs sm:text-sm text-gray-600">
                     {activity.partners.join(", ")}
                   </div>
                 </div>
@@ -362,32 +358,6 @@ function MainComponent() {
             </div>
           ))}
         </div>
-
-        {/* Empty State */}
-        {filteredAndSortedActivities.length === 0 && (
-          <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gradient-to-br from-[#1362A1] to-[#B98C2E] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <i className="fas fa-search text-4xl text-[#1362A1]"></i>
-            </div>
-            <h3 className="text-2xl font-semibold text-[#0A3161] mb-3">
-              No activities found
-            </h3>
-            <p className="text-gray-500 mb-6 max-w-md mx-auto">
-              {searchTerm
-                ? `No activities match "${searchTerm}". Try adjusting your search terms or filters.`
-                : "Try selecting a different category to see more activities."}
-            </p>
-            <button
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedCategory("all");
-              }}
-              className="bg-[#1362A1] text-white px-6 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all transform hover:scale-105 shadow-lg"
-            >
-              Clear Filters
-            </button>
-          </div>
-        )}
       </main>
     </div>
   );
