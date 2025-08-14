@@ -203,6 +203,12 @@ export default function AppointmentPage({ params }) {
                 <p>
                   <strong>Phone:</strong> {patientPhone}
                 </p>
+                <p>
+                  <strong>Gender:</strong> {patientGender}
+                </p>
+                <p>
+                  <strong>Date of Birth:</strong> {patientDob}
+                </p>
                 {patientEmail && (
                   <p>
                     <strong>Email:</strong> {patientEmail}
