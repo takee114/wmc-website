@@ -1,11 +1,7 @@
 "use client";
 import SecondNaveBar from "@/components/SecondNavBar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ArrowLeft,
-  CheckCircle,
-  Clock
-} from "lucide-react";
+import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function AppointmentPage({ params }) {
@@ -15,6 +11,8 @@ export default function AppointmentPage({ params }) {
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
   const [patientEmail, setPatientEmail] = useState("");
+  const [patientGender, setPatientGender] = useState("M");
+  const [patientDob, setPatientDob] = useState("");
   const [bookingStep, setBookingStep] = useState("form"); // form, confirmation
   const [errorMessage, setErrorMessage] = useState("");
   const queryClient = useQueryClient();
@@ -107,6 +105,8 @@ export default function AppointmentPage({ params }) {
       patientEmail: patientEmail,
       appointmentDate: selectedDate,
       appointmentTime: selectedTime,
+      gender: patientGender,
+      dob: patientDob || "1990-01-01",
     });
   };
 
@@ -202,6 +202,12 @@ export default function AppointmentPage({ params }) {
                 </p>
                 <p>
                   <strong>Phone:</strong> {patientPhone}
+                </p>
+                <p>
+                  <strong>Gender:</strong> {patientGender}
+                </p>
+                <p>
+                  <strong>Date of Birth:</strong> {patientDob}
                 </p>
                 {patientEmail && (
                   <p>
@@ -562,6 +568,21 @@ export default function AppointmentPage({ params }) {
                       placeholder="Email (Optional)"
                       value={patientEmail}
                       onChange={(e) => setPatientEmail(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                    />
+                    <select
+                      value={patientGender}
+                      onChange={(e) => setPatientGender(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                    >
+                      <option value="M">Male</option>
+                      <option value="F">Female</option>
+                    </select>
+                    <input
+                      type="date"
+                      placeholder="Date of Birth (Optional)"
+                      value={patientDob}
+                      onChange={(e) => setPatientDob(e.target.value)}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
                     />
                   </div>
