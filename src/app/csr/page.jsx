@@ -323,8 +323,8 @@ function MainComponent() {
                     <span>{activity.duration}</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-600">
-                    <i className="fas fa-dollar-sign w-4 text-[#1C603B]"></i>
-                    <span>{activity.budget}</span>
+                    {/* <i className="fas fa-dollar-sign w-4 text-[#1C603B]"></i> */}
+                    {/* <span>{activity.budget}</span> */}
                   </div>
                 </div>
 
