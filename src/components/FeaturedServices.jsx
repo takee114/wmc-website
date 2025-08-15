@@ -124,7 +124,7 @@ const FeaturedServices = () => {
       ],
       icon: "fas fa-microscope",
       color: colors.blue,
-      image: "/assets/services/lab.webp",
+      image: "/assets/services/labratory.webp",
       imageAlt: "Laboratory equipment and microscope",
     },
     {
