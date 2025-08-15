@@ -139,7 +139,7 @@ const FeaturedServices = () => {
       ],
       icon: "fas fa-procedures",
       color: colors.green,
-      image: "/assets/services/surgery.webp",
+      image: "/assets/services/package.webp",
       imageAlt: "Surgical equipment",
     },
     {
