@@ -24,7 +24,7 @@ const Footer = () => {
   return (
     <footer className="bg-[#0A3161] text-white py-12 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           <div>
             <h5 className="font-bold mb-4">Locations</h5>
             <div className="flex flex-col space-y-2">
