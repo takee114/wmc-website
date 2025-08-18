@@ -12,8 +12,8 @@ function MainComponent() {
       id: 1,
       title: "Blood Donation Drive - Main Event",
       category: "healthcare",
-      date: "March 2024",
-      dateSort: "2024-03",
+      date: "March 2025",
+      dateSort: "2025-03",
       image: "/assets/csr/bloodDonation_1.webp",
       description:
         "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
@@ -72,8 +72,8 @@ function MainComponent() {
       id: 4,
       title: "Women Run for Health",
       category: "community",
-      date: "April 2024",
-      dateSort: "2024-04",
+      date: "April 2025",
+      dateSort: "2025-04",
       image: "/assets/csr/womenRun_1.webp",
       description:
         "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
