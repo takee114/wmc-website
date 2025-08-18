@@ -119,7 +119,7 @@ function MainComponent() {
       description:
         "Washington Healthcare is proud to have been recognized by Eka Kotebe General Hospital for our contribution to a 10-day medical outreach campaign held from August 6-15, 2025, which reached and benefited more than 4,000 individuals. This recognition celebrates our ongoing commitment to the national motto “Volunteering for a Healthy Community” and highlights the impact of collective efforts in strengthening community health.During the campaign, Washington Healthcare provided 20 free MRI scans, 50 free CT scans, triaged over 1,000 individuals, and dispatched 4 standby emergency ambulance services, bringing critical healthcare services closer to the communities. This honor reaffirms the value of initiatives that extend quality healthcare to those with limited access and resources. At Washington Healthcare, we believe community health is not only vital for individual well-being but also a driving force for the nation’s growth.",
       impact: {
-        metric: "More than 4,000 individuals benefited ",
+        metric: "More than 4,000+ individuals benefited ",
         detail: "Volunteering for a Healthy Community",
         number: 500,
       },
