@@ -52,8 +52,8 @@ function MainComponent() {
       id: 3,
       title: "First Aid Awareness Campaign",
       category: "education",
-      date: "January 2024",
-      dateSort: "2024-01",
+      date: "January 2025",
+      dateSort: "2025-01",
       image: "/assets/csr/firstAidCampaign.webp",
       description:
         "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
