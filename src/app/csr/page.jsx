@@ -7,7 +7,7 @@ function MainComponent() {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
 
-   const activities = [
+  const activities = [
     {
       id: 1,
       title: "Blood Donation Drive - Main Event",
@@ -32,8 +32,8 @@ function MainComponent() {
       id: 2,
       title: "Blood Donation Drive - Outreach",
       category: "healthcare",
-      date: "February 2024",
-      dateSort: "2024-02",
+      date: "February 2025",
+      dateSort: "2025-02",
       image: "/assets/csr/bloodDonation_2.webp",
       description:
         "A follow-up outreach blood donation campaign targeting remote communities, ensuring a steady supply of blood for emergencies and surgeries.",
@@ -92,8 +92,8 @@ function MainComponent() {
       id: 5,
       title: "Women Run - Mental Health Edition",
       category: "community",
-      date: "May 2024",
-      dateSort: "2024-05",
+      date: "May 2025",
+      dateSort: "2025-05",
       image: "/assets/csr/womenRun_2.webp",
       description:
         "A special marathon event focused on mental health awareness for women, featuring workshops, counseling, and support resources.",
@@ -107,6 +107,32 @@ function MainComponent() {
       duration: "1 day",
       budget: "$30,000",
       partners: ["Mental Health Association", "Local Businesses"],
+    },
+    {
+      id: 6,
+      title:
+        "Washington Healthcare Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
+      category: "community",
+      date: "Aug 2025",
+      dateSort: "2025-08",
+      image: "/assets/csr/Eka.webp",
+      description:
+        "Washington Healthcare is proud to have been recognized by Eka Kotebe General Hospital for our contribution to a 10-day medical outreach campaign held from August 6-15, 2025, which reached and benefited more than 4,000 individuals. This recognition celebrates our ongoing commitment to the national motto “Volunteering for a Healthy Community” and highlights the impact of collective efforts in strengthening community health.During the campaign, Washington Healthcare provided 20 free MRI scans, 50 free CT scans, triaged over 1,000 individuals, and dispatched 4 standby emergency ambulance services, bringing critical healthcare services closer to the communities. This honor reaffirms the value of initiatives that extend quality healthcare to those with limited access and resources. At Washington Healthcare, we believe community health is not only vital for individual well-being but also a driving force for the nation’s growth.",
+      impact: {
+        metric: "More than 4,000 individuals benefited ",
+        detail: "Volunteering for a Healthy Community",
+        number: 500,
+      },
+      tags: [
+        "20 free MRI scans",
+        "50 free CT scans",
+        "Triaged over 1,000 individuals",
+        "dispatched 4 standby emergency ambulance services",
+      ],
+      location: "Eka Kotebe General Hospital",
+      duration: "10 day",
+      budget: "$30,000",
+      partners: ["Eka Kotebe General Hospital"],
     },
   ];
 
