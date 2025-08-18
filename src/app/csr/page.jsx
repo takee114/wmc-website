@@ -7,108 +7,88 @@ function MainComponent() {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
 
-   const activities = [
-    {
-      id: 1,
-      title: "Blood Donation Drive - Main Event",
-      category: "healthcare",
-      date: "March 2024",
-      dateSort: "2024-03",
-      image: "/assets/csr/bloodDonation_1.webp",
-      description:
-        "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
-      impact: {
-        metric: "300+ Units",
-        detail: "Blood collected for patients in need",
-        number: 300,
-      },
-      tags: ["Blood Donation", "Healthcare", "Community"],
-      location: "City Hospital",
-      duration: "1 day",
-      budget: "$10,000",
-      partners: ["Red Cross", "Local Hospitals"],
+const activities = [
+  {
+    id: 1,
+    title: "Blood Donation",
+    category: "healthcare",
+    date: "March 2024",
+    dateSort: "2024-03",
+    image: "/assets/csr/bloodDonation_1.webp",
+    description:
+      "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
+    impact: {
+      metric: "300+ Units",
+      detail: "Blood collected for patients in need",
+      number: 300,
     },
-    {
-      id: 2,
-      title: "Blood Donation Drive - Outreach",
-      category: "healthcare",
-      date: "February 2024",
-      dateSort: "2024-02",
-      image: "/assets/csr/bloodDonation_2.webp",
-      description:
-        "A follow-up outreach blood donation campaign targeting remote communities, ensuring a steady supply of blood for emergencies and surgeries.",
-      impact: {
-        metric: "150+ Units",
-        detail: "Blood collected from rural donors",
-        number: 150,
-      },
-      tags: ["Blood Donation", "Outreach", "Healthcare"],
-      location: "Rural Clinics",
-      duration: "1 day",
-      budget: "$5,000",
-      partners: ["Red Cross", "Community Leaders"],
+    tags: ["Blood Donation", "Healthcare", "Community"],
+    location: "City Hospital",
+    duration: "1 day",
+    partners: ["Red Cross", "Local Hospitals"],
+  },
+
+  {
+    id: 3,
+    title: "First Aid Awareness Campaign",
+    category: "education",
+    date: "January 2024",
+    dateSort: "2024-01",
+    image: "/assets/csr/firstAidCampaign.webp",
+    description:
+      "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
+    impact: {
+      metric: "500+ Trained",
+      detail: "Participants gained life-saving skills",
+      number: 500,
     },
-    {
-      id: 3,
-      title: "First Aid Awareness Campaign",
-      category: "education",
-      date: "January 2024",
-      dateSort: "2024-01",
-      image: "/assets/csr/firstAidCampaign.webp",
-      description:
-        "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
-      impact: {
-        metric: "500+ Trained",
-        detail: "Participants gained life-saving skills",
-        number: 500,
-      },
-      tags: ["First Aid", "Education", "Safety"],
-      location: "Schools & Community Centers",
-      duration: "2 weeks",
-      budget: "$8,000",
-      partners: ["Health Ministry", "Local Schools"],
+    tags: ["First Aid", "Education", "Safety"],
+    location: "Schools & Community Centers",
+    duration: "2 weeks",
+    partners: ["Health Ministry", "Local Schools"],
+  },
+
+  {
+    id: 4,
+    title: "Women Run for Health",
+    category: "community",
+    date: "March 2025",
+    dateSort: "2025-03",
+    image: "/assets/csr/womenRun_1.webp",
+    description:
+      "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
+    impact: {
+      metric: "1,000+ Participants",
+      detail: "Funds raised for women's health programs",
+      number: 1000,
     },
-    {
-      id: 4,
-      title: "Women Run for Health",
-      category: "community",
-      date: "April 2024",
-      dateSort: "2024-04",
-      image: "/assets/csr/womenRun_1.webp",
-      description:
-        "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
-      impact: {
-        metric: "1,000+ Participants",
-        detail: "Funds raised for women's health programs",
-        number: 1000,
-      },
-      tags: ["Women Empowerment", "Health", "Fitness"],
-      location: "City Center",
-      duration: "1 day",
-      budget: "$50,000",
-      partners: ["Local Government", "Women’s Rights Organizations"],
+    tags: ["Women Empowerment", "Health", "Fitness"],
+    location: "City Center",
+    duration: "1 day",
+    partners: ["Local Government", "Women’s Rights Organizations"],
+  },
+
+  {
+    id: 5,
+    title: "10-Day Medical Outreach at Eka Kotebe General Hospital",
+    category: "healthcare",
+    date: "August 2025",
+    dateSort: "2025-08",
+    image: "/assets/csr/ekaKotebeOutreach.webp",
+    description:
+      "Washington Healthcare led a 10-day outreach (Aug 6–15, 2025) benefiting over 4,000 people with free MRI, CT scans, triage, and ambulance services. The campaign embraced the national motto 'Volunteering for a Healthy Community.'",
+    impact: {
+      metric: "4,000+ Beneficiaries",
+      detail: "Free MRI, CT scans, triage & ambulance support provided",
+      number: 4000,
     },
-    {
-      id: 5,
-      title: "Women Run - Mental Health Edition",
-      category: "community",
-      date: "May 2024",
-      dateSort: "2024-05",
-      image: "/assets/csr/womenRun_2.webp",
-      description:
-        "A special marathon event focused on mental health awareness for women, featuring workshops, counseling, and support resources.",
-      impact: {
-        metric: "500+ Attendees",
-        detail: "Mental health resources distributed",
-        number: 500,
-      },
-      tags: ["Mental Health", "Women Empowerment", "Community Support"],
-      location: "Community Park",
-      duration: "1 day",
-      budget: "$30,000",
-      partners: ["Mental Health Association", "Local Businesses"],
-    },
-  ];
+    tags: ["Medical Outreach", "Healthcare Access", "Community"],
+    location: "Eka Kotebe General Hospital",
+    duration: "10 days",
+    partners: ["Eka Kotebe General Hospital"],
+  },
+];
+
 
   const categories = [
     {
@@ -322,10 +302,7 @@ function MainComponent() {
                     <i className="fas fa-clock w-4 text-[#B98C2E]"></i>
                     <span>{activity.duration}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-600">
-                    {/* <i className="fas fa-dollar-sign w-4 text-[#1C603B]"></i> */}
-                    {/* <span>{activity.budget}</span> */}
-                  </div>
+                 
                 </div>
 
                 {/* Tags */}
