@@ -146,18 +146,15 @@ toast("Available Soon!", {
               <i className="fas fa-people-group  text-tertiary"></i>
               <span>CSR</span>
             </Link>
-           <button
-  onClick={handleDownloadClick}
-  className="bg-gradient-to-r from-[#1C603B] to-[#28965B] 
-             hover:from-[#28965B] hover:to-[#1C603B] 
-             px-4 py-2 rounded-full transition-all duration-300 
-             hover:scale-105 shadow-lg flex items-center space-x-2"
->
-  <i className="fas fa-download text-tertiary"></i>
-  <span>Download App</span>
-</button>
-
-
+          
+              <button
+                onClick={handleDownloadClick}
+                className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+              >
+                <i className="fas fa-download  text-tertiary"></i>
+                <span>Download App</span>
+              </button>
+          
           </div>
         </div>
 
@@ -196,13 +193,13 @@ toast("Available Soon!", {
   </Link>
 
   {/* Download */}
-  <button
-    onClick={handleDownloadClick}
-    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-  >
-    <i className="fas fa-download text-[#B98C2E]"></i>
-    <span>Download App</span>
-  </button>
+    <button
+            onClick={handleDownloadClick}
+            className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-white hover:bg-gray-100 text-[#0A3161] border border-[#0A3161]"
+          >
+            <i className="fas fa-download text-[#0A3161]"></i>
+            <span>Download App</span>
+          </button>
 </div>
 
       </div>
