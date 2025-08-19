@@ -12,8 +12,8 @@ const activities = [
     id: 1,
     title: "Blood Donation",
     category: "healthcare",
-    date: "March 2024",
-    dateSort: "2024-03",
+    date: "March 2025",
+    dateSort: "2025-03",
     image: "/assets/csr/bloodDonation_1.webp",
     description:
       "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
@@ -32,8 +32,8 @@ const activities = [
     id: 3,
     title: "First Aid Awareness Campaign",
     category: "education",
-    date: "January 2024",
-    dateSort: "2024-01",
+    date: "January 2025",
+    dateSort: "2025-01",
     image: "/assets/csr/firstAidCampaign.webp",
     description:
       "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
@@ -86,6 +86,26 @@ const activities = [
     location: "Eka Kotebe General Hospital",
     duration: "10 days",
     partners: ["Eka Kotebe General Hospital"],
+  },
+
+  {
+    id: 6,
+    title: "Donation to Displaced Families from Tigray Region",
+    category: "community",
+    date: "July 2025",
+    dateSort: "2025-07",
+    image: "/assets/csr/tigrayDonation.webp",
+    description:
+      "Washington Healthcare donated grain worth 1 million ETB to displaced families from the Tigray region. This gesture of care and solidarity provided essential supplies and hope during times of hardship.",
+    impact: {
+      metric: "1 Million ETB",
+      detail: "Grain donated to support displaced families",
+      number: 1000000,
+    },
+    tags: ["Humanitarian Aid", "Community Support", "Solidarity"],
+    location: "Tigray Region",
+    duration: "1 day",
+    partners: ["Local Authorities"],
   },
 ];
 
