@@ -8,9 +8,9 @@ const SecondNavBar = () => {
         <Link href="/" className="flex items-center space-x-3">
           {" "}
           <img
-            src="/assets/WhiteFinalLogo.webp"
+            src="/assets/white_logo.webp"
             alt="Washington Healthcare Logo"
-            className="w-[7rem] h-[6rem]"
+            className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300 rounded-lg"
           />{" "}
           <span className="text-lg md:text-xl font-bold tracking-tight">
             {" "}
