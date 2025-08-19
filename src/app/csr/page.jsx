@@ -7,7 +7,7 @@ function MainComponent() {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
 
-<<<<<<< HEAD
+
   const activities = [
     {
       id: 1,
@@ -136,110 +136,7 @@ function MainComponent() {
       partners: ["Eka Kotebe General Hospital"],
     },
   ];
-=======
-const activities = [
-  {
-    id: 1,
-    title: "Blood Donation",
-    category: "healthcare",
-    date: "March 2025",
-    dateSort: "2025-03",
-    image: "/assets/csr/bloodDonation_1.webp",
-    description:
-      "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
-    impact: {
-      metric: "300+ Units",
-      detail: "Blood collected for patients in need",
-      number: 300,
-    },
-    tags: ["Blood Donation", "Healthcare", "Community"],
-    location: "City Hospital",
-    duration: "1 day",
-    partners: ["Red Cross", "Local Hospitals"],
-  },
 
-  {
-    id: 3,
-    title: "First Aid Awareness Campaign",
-    category: "education",
-    date: "January 2025",
-    dateSort: "2025-01",
-    image: "/assets/csr/firstAidCampaign.webp",
-    description:
-      "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
-    impact: {
-      metric: "500+ Trained",
-      detail: "Participants gained life-saving skills",
-      number: 500,
-    },
-    tags: ["First Aid", "Education", "Safety"],
-    location: "Schools & Community Centers",
-    duration: "2 weeks",
-    partners: ["Health Ministry", "Local Schools"],
-  },
-
-  {
-    id: 4,
-    title: "Women Run for Health",
-    category: "community",
-    date: "March 2025",
-    dateSort: "2025-03",
-    image: "/assets/csr/womenRun_1.webp",
-    description:
-      "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
-    impact: {
-      metric: "1,000+ Participants",
-      detail: "Funds raised for women's health programs",
-      number: 1000,
-    },
-    tags: ["Women Empowerment", "Health", "Fitness"],
-    location: "City Center",
-    duration: "1 day",
-    partners: ["Local Government", "Women’s Rights Organizations"],
-  },
-
-  {
-    id: 5,
-    title: "10-Day Medical Outreach at Eka Kotebe General Hospital",
-    category: "healthcare",
-    date: "August 2025",
-    dateSort: "2025-08",
-    image: "/assets/csr/ekaKotebeOutreach.webp",
-    description:
-      "Washington Healthcare led a 10-day outreach (Aug 6–15, 2025) benefiting over 4,000 people with free MRI, CT scans, triage, and ambulance services. The campaign embraced the national motto 'Volunteering for a Healthy Community.'",
-    impact: {
-      metric: "4,000+ Beneficiaries",
-      detail: "Free MRI, CT scans, triage & ambulance support provided",
-      number: 4000,
-    },
-    tags: ["Medical Outreach", "Healthcare Access", "Community"],
-    location: "Eka Kotebe General Hospital",
-    duration: "10 days",
-    partners: ["Eka Kotebe General Hospital"],
-  },
-
-  {
-    id: 6,
-    title: "Donation to Displaced Families from Tigray Region",
-    category: "community",
-    date: "July 2025",
-    dateSort: "2025-07",
-    image: "/assets/csr/tigrayDonation.webp",
-    description:
-      "Washington Healthcare donated grain worth 1 million ETB to displaced families from the Tigray region. This gesture of care and solidarity provided essential supplies and hope during times of hardship.",
-    impact: {
-      metric: "1 Million ETB",
-      detail: "Grain donated to support displaced families",
-      number: 1000000,
-    },
-    tags: ["Humanitarian Aid", "Community Support", "Solidarity"],
-    location: "Tigray Region",
-    duration: "1 day",
-    partners: ["Local Authorities"],
-  },
-];
-
->>>>>>> ef2039296f18971d25e2d876889230578994c7c8
 
   const categories = [
     {
