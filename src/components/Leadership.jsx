@@ -47,18 +47,18 @@ const Leadership = () => {
     },
     {
       id: 6,
-      name: "Biruk Nikodimos",
-      title: "Director, ICT & Digital Health",
-      subtitle: "",
-      image: "/assets/leadership/biruk.webp",
-      level: 2,
-    },
-    {
-      id: 7,
       name: "Alodia Zeru",
       title: "Director, Buisness Development & Partnerships",
       subtitle: "",
       image: "/assets/leadership/alodia.webp",
+      level: 2,
+    },
+    {
+      id: 7,
+      name: "Biruk Nikodimos",
+      title: "Director, ICT & Digital Health",
+      subtitle: "",
+      image: "/assets/leadership/biruk.webp",
       level: 2,
     },
   ];
