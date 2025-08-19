@@ -35,7 +35,7 @@ const Leadership = () => {
       title: "Chief Clinical Officer",
       subtitle: "",
       image: "/assets/leadership/zelalem.webp",
-      level: 2,
+      level: 1,
     },
     {
       id: 5,
@@ -45,23 +45,22 @@ const Leadership = () => {
       image: "/assets/leadership/wedu.webp",
       level: 2,
     },
-    /*{
-       id: 6,
+    {
+      id: 6,
       name: "Biruk Nikodimos",
       title: "Director, ICT & Digital Health",
-       subtitle: "",
-       image: "/assets/leadership/biruk.webp",
-       level: 2,
-     },*/
-
-    /*{
+      subtitle: "",
+      image: "/assets/leadership/biruk.webp",
+      level: 2,
+    },
+    {
       id: 7,
       name: "Alodia Zeru",
       title: "Director, Buisness Development & Partnerships",
       subtitle: "",
       image: "/assets/leadership/alodia.webp",
       level: 2,
-    },*/
+    },
   ];
 
   useEffect(() => {
@@ -81,47 +80,39 @@ const Leadership = () => {
     return () => observer.disconnect();
   }, []);
 
-  const LeaderCard = ({
-    leader,
-    index,
-    isExecutive = false,
-    isDepartmentHead = false,
-  }) => {
+  const LeaderCard = ({ leader, index }) => {
     // Size based on level
     const getImageSize = () => {
       if (leader.level === 0) {
         // Board leader - largest
-        return "w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 lg:w-36 lg:h-36";
-      } else if (isExecutive) {
-        // Executive level - medium
-        return "w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 lg:w-28 lg:h-28";
+        return "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 lg:w-40 lg:h-40";
       } else {
-        // Department heads - increased mobile size
-        return "w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 lg:w-28 lg:h-28";
+        // Both executives and department heads - same size
+        return "w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 lg:w-26 lg:h-26";
       }
     };
 
     const getTextSize = () => {
       if (leader.level === 0) {
-        // Board leader - reduced font sizes
+        // Board leader - largest text
         return {
-          name: "text-base sm:text-lg md:text-xl lg:text-2xl",
+          name: "text-lg sm:text-xl md:text-2xl lg:text-2xl font-extrabold",
           title:
-            "text-xs sm:text-sm md:text-base max-w-[140px] sm:max-w-[160px] md:max-w-[180px]",
+            "text-sm sm:text-base md:text-lg max-w-[160px] sm:max-w-[180px] md:max-w-[200px]",
         };
-      } else if (isExecutive) {
+      } else if (leader.level === 1) {
         // Executive level - medium text
         return {
-          name: "text-base sm:text-lg md:text-lg lg:text-xl",
+          name: "text-base sm:text-lg md:text-xl font-bold",
           title:
-            "text-sm sm:text-base md:text-base max-w-[140px] sm:max-w-[160px] md:max-w-[160px]",
+            "text-xs sm:text-sm md:text-base max-w-[120px] sm:max-w-[140px] md:max-w-[160px]",
         };
       } else {
-        // Department heads - adjusted text sizes for better mobile visibility
+        // Department heads - smallest text
         return {
-          name: "text-sm sm:text-base md:text-lg lg:text-xl",
+          name: "text-sm sm:text-base md:text-lg font-semibold",
           title:
-            "text-xs sm:text-sm md:text-base max-w-[90px] sm:max-w-[140px] md:max-w-[160px]",
+            "text-xs sm:text-xs md:text-sm max-w-[90px] sm:max-w-[120px] md:max-w-[140px]",
         };
       }
     };
@@ -130,9 +121,7 @@ const Leadership = () => {
 
     return (
       <div
-        className={`group flex flex-col items-center text-center ${
-          isDepartmentHead ? "h-full justify-start" : ""
-        }`}
+        className="group flex flex-col items-center text-center"
         style={{
           opacity: isVisible ? 1 : 0,
           transform: isVisible ? "translateY(0)" : "translateY(40px)",
@@ -147,7 +136,7 @@ const Leadership = () => {
             <img
               src={leader.image}
               alt={leader.name}
-              className=" h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               onError={(e) => {
                 e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                   leader.name
@@ -159,7 +148,7 @@ const Leadership = () => {
 
         {/* Name */}
         <h3
-          className={`font-bold mb-1 text-[#0A3161] transition-colors duration-300 px-1 ${textSizes.name}`}
+          className={`mb-1 text-[#0A3161] transition-colors duration-300 px-1 ${textSizes.name}`}
         >
           {leader.name}
         </h3>
@@ -182,11 +171,11 @@ const Leadership = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-8 sm:py-12 md:py-16 bg-white min-h-screen flex flex-col justify-center"
+      className="py-6 sm:py-8 md:py-12 bg-white min-h-screen flex flex-col justify-center"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-8 sm:mb-12 md:mb-16">
+        <div className="text-center mb-8 sm:mb-10 md:mb-12">
           <div
             style={{
               opacity: isVisible ? 1 : 0,
@@ -205,105 +194,34 @@ const Leadership = () => {
           </div>
         </div>
 
-        {/* Organizational Hierarchy */}
-        <div className="flex flex-col items-center">
-          {/* Level 1 - Board Leader - Reduced bottom margin */}
-          <div className="flex justify-center w-full mb-4 sm:mb-6 md:mb-8">
-            {boardLeader.map((leader, index) => (
-              <LeaderCard key={leader.id} leader={leader} index={index} />
-            ))}
-          </div>
-
-          {/* Mobile/Small Tablet Layout - Separate levels with hierarchy */}
-          <div className="md:hidden w-full space-y-6">
-            {/* Level 2 - Executive Leaders on Mobile */}
-            <div className="w-full">
-              <div className="grid grid-cols-2 gap-6 justify-items-center max-w-sm mx-auto">
-                {executiveLeaders.map((leader, index) => (
-                  <LeaderCard
-                    key={leader.id}
-                    leader={leader}
-                    index={index + 1}
-                    isExecutive={true}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Level 3 - Department Heads on Mobile */}
-            <div className="w-full">
-              {departmentHeads.length === 2 ? (
-                // If exactly 2 department heads, align them under the executives
-                <div className="grid grid-cols-2 gap-6 justify-items-center max-w-sm mx-auto">
-                  {departmentHeads.map((leader, index) => (
-                    <LeaderCard
-                      key={leader.id}
-                      leader={leader}
-                      index={index + 3}
-                      isExecutive={false}
-                      isDepartmentHead={true}
-                    />
-                  ))}
-                </div>
-              ) : (
-                // If more than 2, use flex layout
-                <div className="flex justify-center items-start gap-4 sm:gap-6 px-2 max-w-full mx-auto">
-                  {departmentHeads.map((leader, index) => (
-                    <div
-                      key={leader.id}
-                      className="flex-1 max-w-[120px] min-w-0"
-                    >
-                      <LeaderCard
-                        leader={leader}
-                        index={index + 3}
-                        isExecutive={false}
-                        isDepartmentHead={true}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
+        {/* Organizational Hierarchy - Same structure for all device sizes */}
+        <div className="flex flex-col items-center space-y-8 sm:space-y-10 md:space-y-12">
+          {/* Level 1 - Board Leader */}
+          <div className="w-full">
+            <div className="flex justify-center w-full">
+              {boardLeader.map((leader, index) => (
+                <LeaderCard key={leader.id} leader={leader} index={index} />
+              ))}
             </div>
           </div>
 
-          {/* Desktop Layout - Hierarchical */}
-          <div className="hidden md:flex md:flex-col md:items-center md:space-y-6">
-            {/* Level 2 - Executive Leaders - Reduced Gap */}
-            <div className="w-full">
-              <div className="grid grid-cols-2 gap-6 lg:gap-8 justify-items-center max-w-xl mx-auto">
-                {executiveLeaders.map((leader, index) => (
-                  <LeaderCard
-                    key={leader.id}
-                    leader={leader}
-                    index={index + 1}
-                  />
-                ))}
-              </div>
+          {/* Level 2 - Executive Leaders - Increased padding */}
+          <div className="w-full">
+            <div className="grid grid-cols-3 gap-7 sm:gap-9 md:gap-10 justify-items-center max-w-[380px] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] mx-auto">
+              {executiveLeaders.map((leader, index) => (
+                <LeaderCard key={leader.id} leader={leader} index={index + 1} />
+              ))}
             </div>
+          </div>
 
-            {/* Level 3 - Department Heads */}
-            <div className="w-full">
-              {departmentHeads.length === 2 ? (
-                // If exactly 2 department heads, align them under the executives
-                <div className="grid grid-cols-2 gap-6 lg:gap-8 justify-items-center max-w-xl mx-auto">
-                  {departmentHeads.map((leader, index) => (
-                    <LeaderCard
-                      key={leader.id}
-                      leader={leader}
-                      index={index + 3}
-                    />
-                  ))}
+          {/* Level 3 - Department Heads - Less wide but still spread out */}
+          <div className="w-full mt-4 sm:mt-6 md:mt-8">
+            <div className="flex justify-center items-start gap-x-8 sm:gap-x-12 md:gap-x-16 lg:gap-x-20 xl:gap-x-24 max-w-full mx-auto">
+              {departmentHeads.map((leader, index) => (
+                <div key={leader.id} className="flex-shrink-0">
+                  <LeaderCard leader={leader} index={index + 4} />
                 </div>
-              ) : (
-                // If more than 2, use flex layout for centering
-                <div className="flex justify-center items-start gap-8 lg:gap-12 xl:gap-16 max-w-5xl mx-auto">
-                  {departmentHeads.map((leader, index) => (
-                    <div key={leader.id} className="flex-shrink-0">
-                      <LeaderCard leader={leader} index={index + 3} />
-                    </div>
-                  ))}
-                </div>
-              )}
+              ))}
             </div>
           </div>
         </div>
