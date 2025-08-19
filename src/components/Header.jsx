@@ -65,7 +65,7 @@ const Header = () => {
   return (
     <header
       className={`w-full text-white shadow-md backdrop-blur-xl backdrop-saturate-150 z-30 fixed top-0 left-0 transition-all duration-300 ${
-        scrolled ? "bg-[#0A3161] shadow-lg" : "bg-white/80"
+        scrolled ? "bg-[#0A3161] shadow-lg" : "bg-white"
       }`}
     >
       <Toaster position="top-right" />
