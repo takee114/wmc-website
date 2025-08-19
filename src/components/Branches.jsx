@@ -48,7 +48,7 @@ const Branches = () => {
                   <i className="fas fa-hospital text-white text-lg"></i>
                 </div>
                 <h4 className="text-2xl font-bold text-[#0A3161]">
-                  Bole Rwanda
+                  Rwanda Branch
                 </h4>
               </div>
               <div className="mb-6">
@@ -90,7 +90,7 @@ const Branches = () => {
                   <i className="fas fa-hospital text-white text-lg"></i>
                 </div>
                 <h4 className="text-2xl font-bold text-[#0A3161]">
-                  Bole Bulbula
+                  Bulbula Branch
                 </h4>
               </div>
               <div className="mb-6">
