@@ -7,6 +7,136 @@ function MainComponent() {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
 
+<<<<<<< HEAD
+  const activities = [
+    {
+      id: 1,
+      title: "Blood Donation Drive - Main Event",
+      category: "healthcare",
+      date: "March 2025",
+      dateSort: "2025-03",
+      image: "/assets/csr/bloodDonation_1.webp",
+      description:
+        "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
+      impact: {
+        metric: "300+ Units",
+        detail: "Blood collected for patients in need",
+        number: 300,
+      },
+      tags: ["Blood Donation", "Healthcare", "Community"],
+      location: "City Hospital",
+      duration: "1 day",
+      budget: "$10,000",
+      partners: ["Red Cross", "Local Hospitals"],
+    },
+    {
+      id: 2,
+      title: "Blood Donation Drive - Outreach",
+      category: "healthcare",
+      date: "February 2025",
+      dateSort: "2025-02",
+      image: "/assets/csr/bloodDonation_2.webp",
+      description:
+        "A follow-up outreach blood donation campaign targeting remote communities, ensuring a steady supply of blood for emergencies and surgeries.",
+      impact: {
+        metric: "150+ Units",
+        detail: "Blood collected from rural donors",
+        number: 150,
+      },
+      tags: ["Blood Donation", "Outreach", "Healthcare"],
+      location: "Rural Clinics",
+      duration: "1 day",
+      budget: "$5,000",
+      partners: ["Red Cross", "Community Leaders"],
+    },
+    {
+      id: 3,
+      title: "First Aid Awareness Campaign",
+      category: "education",
+      date: "January 2025",
+      dateSort: "2025-01",
+      image: "/assets/csr/firstAidCampaign.webp",
+      description:
+        "A city-wide campaign teaching essential first aid skills to students and community members. Workshops included CPR, wound care, and emergency response techniques.",
+      impact: {
+        metric: "500+ Trained",
+        detail: "Participants gained life-saving skills",
+        number: 500,
+      },
+      tags: ["First Aid", "Education", "Safety"],
+      location: "Schools & Community Centers",
+      duration: "2 weeks",
+      budget: "$8,000",
+      partners: ["Health Ministry", "Local Schools"],
+    },
+    {
+      id: 4,
+      title: "Women Run for Health",
+      category: "community",
+      date: "April 2025",
+      dateSort: "2025-04",
+      image: "/assets/csr/womenRun_1.webp",
+      description:
+        "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
+      impact: {
+        metric: "1,000+ Participants",
+        detail: "Funds raised for women's health programs",
+        number: 1000,
+      },
+      tags: ["Women Empowerment", "Health", "Fitness"],
+      location: "City Center",
+      duration: "1 day",
+      budget: "$50,000",
+      partners: ["Local Government", "Women’s Rights Organizations"],
+    },
+    {
+      id: 5,
+      title: "Women Run - Mental Health Edition",
+      category: "community",
+      date: "May 2025",
+      dateSort: "2025-05",
+      image: "/assets/csr/womenRun_2.webp",
+      description:
+        "A special marathon event focused on mental health awareness for women, featuring workshops, counseling, and support resources.",
+      impact: {
+        metric: "500+ Attendees",
+        detail: "Mental health resources distributed",
+        number: 500,
+      },
+      tags: ["Mental Health", "Women Empowerment", "Community Support"],
+      location: "Community Park",
+      duration: "1 day",
+      budget: "$30,000",
+      partners: ["Mental Health Association", "Local Businesses"],
+    },
+    {
+      id: 6,
+      title:
+        "Washington Healthcare Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
+      category: "community",
+      date: "Aug 2025",
+      dateSort: "2025-08",
+      image: "/assets/csr/Eka.webp",
+      description:
+        "Washington Healthcare is proud to have been recognized by Eka Kotebe General Hospital for our contribution to a 10-day medical outreach campaign held from August 6-15, 2025, which reached and benefited more than 4,000 individuals. This recognition celebrates our ongoing commitment to the national motto “Volunteering for a Healthy Community” and highlights the impact of collective efforts in strengthening community health.During the campaign, Washington Healthcare provided 20 free MRI scans, 50 free CT scans, triaged over 1,000 individuals, and dispatched 4 standby emergency ambulance services, bringing critical healthcare services closer to the communities. This honor reaffirms the value of initiatives that extend quality healthcare to those with limited access and resources. At Washington Healthcare, we believe community health is not only vital for individual well-being but also a driving force for the nation’s growth.",
+      impact: {
+        metric: "More than 4,000+ individuals benefited ",
+        detail: "Volunteering for a Healthy Community",
+        number: 500,
+      },
+      tags: [
+        "20 free MRI scans",
+        "50 free CT scans",
+        "Triaged over 1,000 individuals",
+        "dispatched 4 standby emergency ambulance services",
+      ],
+      location: "Eka Kotebe General Hospital",
+      duration: "10 day",
+      budget: "$30,000",
+      partners: ["Eka Kotebe General Hospital"],
+    },
+  ];
+=======
 const activities = [
   {
     id: 1,
@@ -109,6 +239,7 @@ const activities = [
   },
 ];
 
+>>>>>>> ef2039296f18971d25e2d876889230578994c7c8
 
   const categories = [
     {

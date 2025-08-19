@@ -208,12 +208,12 @@ const Footer = () => {
                   ariaLabel: "Facebook",
                 },
                 {
-                  href: "#",
-                  icon: "fab fa-instagram",
-                  ariaLabel: "Instagram",
+                  href: "https://www.tiktok.com/@washington_healthcare",
+                  icon: "fab fa-tiktok",
+                  ariaLabel: "Tiktok",
                 },
                 {
-                  href: "https://www.linkedin.com/company/Washington Healthcareethiopia/",
+                  href: "https://www.linkedin.com/company/wmcethiopia/posts/?feedView=all",
                   icon: "fab fa-linkedin",
                   ariaLabel: "LinkedIn",
                 },
