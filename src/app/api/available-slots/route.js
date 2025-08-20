@@ -48,7 +48,7 @@ export async function GET(request) {
     const dayName = dayNames[dayOfWeek];
 
     // Check if doctor is available on this day
-    if (doctorData[dayName] !== "1") {
+    if (doctorData[dayName] === "0") {
       return Response.json([]); // No availability for this day
     }
 

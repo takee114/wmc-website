@@ -151,8 +151,10 @@ export default function AppointmentPage({ params }) {
   };
 
   const isDateAvailable = (date) => {
-    const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-    return doctor?.schedule?.[dayOfWeek]?.available || false;
+    const dayOfWeek = date
+      .toLocaleDateString("en-US", { weekday: "long" })
+      .toLowerCase();
+    return true;
   };
 
   const timeSlotsRef = useRef(null);
@@ -160,16 +162,16 @@ export default function AppointmentPage({ params }) {
 
   const handleDateSelect = (date) => {
     if (isPastDate(date) || !isDateAvailable(date)) return;
-    
+
     const dateStr = formatDateLocal(date);
     setSelectedDate(dateStr);
-    
+
     // Auto-scroll to time slots section after a short delay
     setTimeout(() => {
       if (timeSlotsRef.current) {
-        timeSlotsRef.current.scrollIntoView({ 
-          behavior: 'smooth',
-          block: 'start'
+        timeSlotsRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
         });
       }
     }, 100);
@@ -191,13 +193,13 @@ export default function AppointmentPage({ params }) {
   const handleTimeSelect = (time) => {
     setErrorMessage("");
     setSelectedTime(time);
-    
+
     // Auto-scroll to patient info after a short delay
     setTimeout(() => {
       if (patientInfoRef.current) {
-        patientInfoRef.current.scrollIntoView({ 
-          behavior: 'smooth',
-          block: 'start'
+        patientInfoRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
         });
       }
     }, 100);
@@ -215,11 +217,18 @@ export default function AppointmentPage({ params }) {
               <div className="w-16 h-16 border-4 border-[#0A3161] border-t-transparent rounded-full animate-spin"></div>
             </div>
           </div>
-          <h2 className="text-2xl font-bold text-[#0A3161] mb-2">Loading Doctor's Information</h2>
-          <p className="text-gray-600">Please wait while we prepare your appointment booking</p>
+          <h2 className="text-2xl font-bold text-[#0A3161] mb-2">
+            Loading Doctor's Information
+          </h2>
+          <p className="text-gray-600">
+            Please wait while we prepare your appointment booking
+          </p>
           {/* Optional: Add a progress bar */}
           <div className="w-48 h-1.5 bg-gray-200 rounded-full overflow-hidden mx-auto mt-6">
-            <div className="h-full bg-[#0A3161] rounded-full animate-pulse" style={{ width: '80%' }}></div>
+            <div
+              className="h-full bg-[#0A3161] rounded-full animate-pulse"
+              style={{ width: "80%" }}
+            ></div>
           </div>
         </div>
       </div>
@@ -501,7 +510,7 @@ export default function AppointmentPage({ params }) {
                   const isSelected = formatDateForInput(date) === selectedDate;
                   const isAvailable = isDateAvailable(date);
                   const isDisabled = isPastDate(date) || !isAvailable;
-                  
+
                   return (
                     <button
                       key={index}
@@ -509,10 +518,14 @@ export default function AppointmentPage({ params }) {
                       disabled={isDisabled}
                       className={`
                         p-2 rounded-full text-center
-                        ${isCurrentMonth ? 'text-gray-900' : 'text-gray-400'}
-                        ${isSelected ? 'bg-[#0A3161] text-white' : ''}
-                        ${!isDisabled ? 'hover:bg-gray-100 cursor-pointer' : 'opacity-50 cursor-not-allowed'}
-                        ${!isCurrentMonth ? 'opacity-50' : ''}
+                        ${isCurrentMonth ? "text-gray-900" : "text-gray-400"}
+                        ${isSelected ? "bg-[#0A3161] text-white" : ""}
+                        ${
+                          !isDisabled
+                            ? "hover:bg-gray-100 cursor-pointer"
+                            : "opacity-50 cursor-not-allowed"
+                        }
+                        ${!isCurrentMonth ? "opacity-50" : ""}
                         transition-colors
                       `}
                       aria-label={`Select ${date.toLocaleDateString()}`}
@@ -526,7 +539,11 @@ export default function AppointmentPage({ params }) {
             </div>
 
             {/* Time Slots Section */}
-            <div ref={timeSlotsRef} id="time-slots-section" className="bg-white rounded-xl shadow-lg p-4 sm:p-6 mb-6 border-t-4 border-[#1C603B]">
+            <div
+              ref={timeSlotsRef}
+              id="time-slots-section"
+              className="bg-white rounded-xl shadow-lg p-4 sm:p-6 mb-6 border-t-4 border-[#1C603B]"
+            >
               <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-4 flex items-center">
                 <i className="far fa-clock mr-2 text-[#1C603B]"></i>
                 Available Time Slots
@@ -551,7 +568,10 @@ export default function AppointmentPage({ params }) {
             </div>
 
             {/* Patient Info Form */}
-            <div ref={patientInfoRef} className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-[#B98e2E] mt-6">
+            <div
+              ref={patientInfoRef}
+              className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border-t-4 border-[#B98e2E] mt-6"
+            >
               <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-4 flex items-center">
                 <i className="far fa-user-circle mr-2 text-[#B98e2E]"></i>
                 Patient Information
@@ -565,6 +585,7 @@ export default function AppointmentPage({ params }) {
 
               <div className="space-y-3">
                 <input
+                  required
                   type="text"
                   placeholder="Patient Name *"
                   value={patientName}
@@ -573,7 +594,8 @@ export default function AppointmentPage({ params }) {
                 />
 
                 <input
-                  type="tel"
+                  required
+                  type="number"
                   placeholder="Phone Number *"
                   value={patientPhone}
                   onChange={(e) => setPatientPhone(e.target.value)}
@@ -588,6 +610,7 @@ export default function AppointmentPage({ params }) {
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
                 />
                 <select
+                  required
                   value={patientGender}
                   onChange={(e) => setPatientGender(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
@@ -596,6 +619,7 @@ export default function AppointmentPage({ params }) {
                   <option value="F">Female</option>
                 </select>
                 <input
+                  required
                   type="date"
                   placeholder="Date of Birth (Optional)"
                   value={patientDob}
