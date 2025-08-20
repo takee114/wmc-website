@@ -195,7 +195,7 @@ toast("Available Soon!", {
   {/* Download */}
     <button
             onClick={handleDownloadClick}
-            className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-white hover:bg-gray-100 text-[#0A3161] border border-[#0A3161]"
+            className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
           >
             <i className="fas fa-download text-[#0A3161]"></i>
             <span>Download App</span>
