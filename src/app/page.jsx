@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import HeroDetails from "@/components/HeroDetails";
 import Leadership from "@/components/Leadership";
+import Testimonials from "@/components/Testimonials";
 import { useState } from "react";
 
 function MainComponent() {
@@ -22,12 +23,12 @@ function MainComponent() {
       <div id="branches">
         <Branches />
       </div>
+      <Testimonials />
       <Leadership />
       <Footer />
       <Chatbot />
     </div>
   );
-
 
   return (
     <>
