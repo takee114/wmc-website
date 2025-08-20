@@ -88,7 +88,7 @@ const Leadership = () => {
         return "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 lg:w-40 lg:h-40";
       } else {
         // Both executives and department heads - same size
-        return "w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 lg:w-26 lg:h-26";
+        return "w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-30 lg:h-30";
       }
     };
 
@@ -96,23 +96,16 @@ const Leadership = () => {
       if (leader.level === 0) {
         // Board leader - largest text
         return {
-          name: "text-lg sm:text-xl md:text-2xl lg:text-2xl font-extrabold",
+          name: "text-lg sm:text-xl md:text-2xl lg:text-2xl font-bold",
           title:
-            "text-sm sm:text-base md:text-lg max-w-[160px] sm:max-w-[180px] md:max-w-[200px]",
-        };
-      } else if (leader.level === 1) {
-        // Executive level - medium text
-        return {
-          name: "text-base sm:text-lg md:text-xl font-bold",
-          title:
-            "text-xs sm:text-sm md:text-base max-w-[120px] sm:max-w-[140px] md:max-w-[160px]",
+            "text-sm sm:text-base md:text-lg max-w-[180px] sm:max-w-[200px] md:max-w-[220px]",
         };
       } else {
-        // Department heads - smallest text
+        // Both executive level and department heads - same text size
         return {
           name: "text-sm sm:text-base md:text-lg font-semibold",
           title:
-            "text-xs sm:text-xs md:text-sm max-w-[90px] sm:max-w-[120px] md:max-w-[140px]",
+            "text-xs sm:text-sm md:text-sm max-w-[120px] sm:max-w-[140px] md:max-w-[160px]",
         };
       }
     };
@@ -194,33 +187,31 @@ const Leadership = () => {
           </div>
         </div>
 
-        {/* Organizational Hierarchy - Same structure for all device sizes */}
-        <div className="flex flex-col items-center space-y-8 sm:space-y-10 md:space-y-12">
-          {/* Level 1 - Board Leader */}
+        {/* Leadership Structure - Grid-based for consistency on all devices */}
+        <div className="flex flex-col items-center space-y-10 sm:space-y-12 md:space-y-16">
+          {/* Level 0 - Board Leader */}
           <div className="w-full">
-            <div className="flex justify-center w-full">
+            <div className="flex justify-center">
               {boardLeader.map((leader, index) => (
                 <LeaderCard key={leader.id} leader={leader} index={index} />
               ))}
             </div>
           </div>
 
-          {/* Level 2 - Executive Leaders - Increased padding */}
+          {/* Level 1 - Executive Leaders */}
           <div className="w-full">
-            <div className="grid grid-cols-3 gap-7 sm:gap-9 md:gap-10 justify-items-center max-w-[380px] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] mx-auto">
+            <div className="grid grid-cols-3 gap-10 sm:gap-16 md:gap-20 lg:gap-24 justify-items-center max-w-[400px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] mx-auto">
               {executiveLeaders.map((leader, index) => (
                 <LeaderCard key={leader.id} leader={leader} index={index + 1} />
               ))}
             </div>
           </div>
 
-          {/* Level 3 - Department Heads - Less wide but still spread out */}
-          <div className="w-full mt-4 sm:mt-6 md:mt-8">
-            <div className="flex justify-center items-start gap-x-8 sm:gap-x-12 md:gap-x-16 lg:gap-x-20 xl:gap-x-24 max-w-full mx-auto">
+          {/* Level 2 - Department Heads - Using identical structure as Level 1 */}
+          <div className="w-full">
+            <div className="grid grid-cols-3 gap-10 sm:gap-16 md:gap-20 lg:gap-24 justify-items-center max-w-[400px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] mx-auto">
               {departmentHeads.map((leader, index) => (
-                <div key={leader.id} className="flex-shrink-0">
-                  <LeaderCard leader={leader} index={index + 4} />
-                </div>
+                <LeaderCard key={leader.id} leader={leader} index={index + 4} />
               ))}
             </div>
           </div>
