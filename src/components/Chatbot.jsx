@@ -196,7 +196,7 @@ const Chatbot = () => {
   const [chatMessages, setChatMessages] = useState([
     {
       type: "bot",
-      message: "Hello! I'm Washington Healthcare AI Assistant.",
+      message: "Hello! I'm Washington Healthcare AI Assistant. I can help you with doctor availability, specialties, branch services, and emergency contacts. How can I assist you today?",
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
