@@ -14,9 +14,9 @@ export async function POST(request) {
     // Prepare the data for the external API
     const appointmentData = {
       fullName: patientName,
-      gender: gender || "M", // Default to Male if not provided
+      gender: gender || null, 
       phoneNumber: patientPhone,
-      dob: dob || "1990-01-01", // Default date if not provided
+      dob: dob || null,
       opdunitId: doctorId.toString(),
       appointmentDateTime: appointmentDateTime,
       branch: "",
@@ -56,21 +56,21 @@ export async function POST(request) {
   }
 }
 
-export async function GET(request) {
-  try {
-    const url = new URL(request.url);
-    const doctorIdParam = url.searchParams.get("doctorId");
-    const date = url.searchParams.get("date");
+// export async function GET(request) {
+//   try {
+//     const url = new URL(request.url);
+//     const doctorIdParam = url.searchParams.get("doctorId");
+//     const date = url.searchParams.get("date");
 
-    if (!doctorIdParam || !date) {
-      return Response.json({ error: "Doctor ID and date are required" }, { status: 400 });
-    }
+//     if (!doctorIdParam || !date) {
+//       return Response.json({ error: "Doctor ID and date are required" }, { status: 400 });
+//     }
 
-    // Since we're not using MongoDB anymore, we'll return an empty array
-    // The available slots will be determined by the doctor's schedule from the external API
-    return Response.json([]);
-  } catch (error) {
-    console.error("Error fetching appointments:", error);
-    return Response.json({ error: "Internal server error" }, { status: 500 });
-  }
-}
+//     // Since we're not using MongoDB anymore, we'll return an empty array
+//     // The available slots will be determined by the doctor's schedule from the external API
+//     return Response.json([]);
+//   } catch (error) {
+//     console.error("Error fetching appointments:", error);
+//     return Response.json({ error: "Internal server error" }, { status: 500 });
+//   }
+// }
