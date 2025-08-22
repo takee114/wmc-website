@@ -629,7 +629,7 @@ export default function AppointmentPage({ params }) {
               </div>
 
               <div className="bg-[#1C603B]/10 p-4 rounded-lg border border-[#B98e2E]">
-                <div className="text-sm font-semibold text-[#0A3161] mb-2">
+                <div className="text-sm font-semibold text-[#0A3161] mb-2">L
                   Appointment Summary
                 </div>
                 <div className="text-xs space-y-1 text-gray-600">

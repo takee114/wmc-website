@@ -59,7 +59,7 @@ const Testimonials = () => {
     {
       id: 5,
       name: "Abdella Tadesse",
-      avatar: "/assets/testimonials/5.png",
+      // avatar: "/assets/testimonials/5.png",
       quote:
         "We have received high class service from your professional employees. All the service such as reception, lab, nurse and doctors are very mannered and polite to serve position to the best",
       rating: 4,
@@ -77,7 +77,7 @@ const Testimonials = () => {
     {
       id: 7,
       name: "Rekik Debebe",
-      avatar: "/assets/testimonials/7.png",
+      // avatar: "/assets/testimonials/7.png",
       quote:
         "They have absolutely have amazing service. And I definitely recommend anyone to come and get treatment. You will feel safe and sound and you will be safe and sound.",
       rating: 4,
@@ -86,7 +86,7 @@ const Testimonials = () => {
     {
       id: 8,
       name: "Solomon Wolde-Mariam",
-      avatar: "/assets/testimonials/8.png",
+      // avatar: "/assets/testimonials/8.png",
       quote:
         "Very professional and go the extra mile to assist patients. I would like to mention a few as a my primary physician Dr. Melaku  is the best of the best as his side kick specialist Dr. Eskinder is also  super finally Haimanot , the Nurse she is young but motherly care giver/!!",
       rating: 4,
@@ -104,7 +104,7 @@ const Testimonials = () => {
     {
       id: 10,
       name: "Tibebu Bekele",
-      avatar: "/assets/testimonials/10.png",
+      // avatar: "/assets/testimonials/10.png",
       quote:
         "I was referred for an MRI. I was impressed by the friendly and professional customer service. Everyone that I interacted with was ready with a smile and a helping hand. Thank you!",
       rating: 4,
