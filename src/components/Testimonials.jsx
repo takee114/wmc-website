@@ -22,20 +22,20 @@ const Testimonials = () => {
   const testimonials = [
     {
       id: 1,
-      name: "Nebiyou Dawit",
+      name: "Nebiyou Endrias",
       avatar: "/assets/testimonials/1.png",
       quote:
-        "We came for city scan service and got amazing service from every single employee. What an outstanding customer service! Keep showing these commitment and energy. Really Thank you so much.",
-      rating: 4,
+        "The facility is clean, well-organized, and provides great patient care. Dr. Getenet, an internist, is highly knowledgeable and takes the time to listen and explain everything clearly. His professionalism and dedication to patient well-being are truly commendable. The staff is also welcoming and efficient, ensuring a smooth and comfortable visit. I highly recommend this hospital and Dr. Getenet for anyone in need of quality medical care.",
+      rating: 5,
       color: colors.navy,
     },
     {
       id: 2,
-      name: "Turufat Tukura",
+      name: "Michael Richards",
       avatar: "/assets/testimonials/2.png",
       quote:
-        "In the first place, I thank you for your service. Every medical care is very nice starting from reception. However, I would like to recommend if the laboratory results are delivered fastly. I observed delay of results and sometimes forgetting the sample and proceed with analysis after reminded.",
-      rating: 4,
+        "I was referred there for an MRI; I was seen the same day, and must say how impressed I was with the facilities and treatment. The technician was very proficient and whilst working quite quickly he was gentle and friendly. I received the results within a couple of days, and the write up was very professional. My thanks and appreciation to all involved, well done!",
+      rating: 5,
       color: colors.red,
     },
     {
@@ -44,15 +44,14 @@ const Testimonials = () => {
       avatar: "/assets/testimonials/3.png",
       quote:
         "I had several experiences with Washington medical center, honestly sometimes you can get all done by the help of qualified and kind people without any hustle.. 24/7 available up to your house. My appreciation for Dr. Wudo and Dr. Liya in specific for their usual kindness and professionalism",
-      rating: 4,
+      rating: 5,
       color: colors.green,
     },
     {
       id: 4,
-      name: "Polyphile Ntihinyurwa",
+      name: "Mekbeb Tessema",
       avatar: "/assets/testimonials/4.png",
-      quote:
-        "The services were very quick. I needed many checkups and were all made in short time. The waiting time is short relative to most hospitals in the area. Dr Mehret expressed exceptional empathy and compassion.",
+      quote: "Best Healthcare Service in Addis.",
       rating: 4,
       color: colors.blue,
     },
@@ -62,25 +61,25 @@ const Testimonials = () => {
       // avatar: "/assets/testimonials/5.png",
       quote:
         "We have received high class service from your professional employees. All the service such as reception, lab, nurse and doctors are very mannered and polite to serve position to the best",
-      rating: 4,
+      rating: 5,
       color: colors.gold,
     },
     {
       id: 6,
-      name: "Alazar Andualem",
+      name: "Yonas Kebede",
       avatar: "/assets/testimonials/6.png",
       quote:
-        "Every service we got in there is so nice everyone is nice and polite and good so keep up the good work as a medical institute it's perfect...as a comment I should tell u this  the price is a little too much may be it's because the service is good but if u can change that and thank you",
+        "Would like to say thank you to the nurse who saw me for making me feel so at ease, reassuring staff, good care from doctors and health care",
       rating: 4,
       color: colors.navy,
     },
     {
       id: 7,
-      name: "Rekik Debebe",
-      // avatar: "/assets/testimonials/7.png",
+      name: "Eyobel Asrat",
+      avatar: "/assets/testimonials/7.png",
       quote:
-        "They have absolutely have amazing service. And I definitely recommend anyone to come and get treatment. You will feel safe and sound and you will be safe and sound.",
-      rating: 4,
+        "Exceptional care and professionalism from the staff, clean facilities, and prompt attention to patient needs. Highly recommend this hospital for anyone seeking top-notch medical treatment.",
+      rating: 5,
       color: colors.red,
     },
     {
@@ -94,19 +93,19 @@ const Testimonials = () => {
     },
     {
       id: 9,
-      name: "Eyobel Asrat",
-      avatar: "/assets/testimonials/9.png",
+      name: "Tibebu Bekele",
+      // avatar: "/assets/testimonials/9.png",
       quote:
-        "Exceptional care and professionalism from the staff, clean facilities, and prompt attention to patient needs. Highly recommend this hospital for anyone seeking top-notch medical treatment.",
+        "I was referred for an MRI. I was impressed by the friendly and professional customer service. Everyone that I interacted with was ready with a smile and a helping hand. Thank you!",
       rating: 4,
       color: colors.blue,
     },
     {
       id: 10,
-      name: "Tibebu Bekele",
-      // avatar: "/assets/testimonials/10.png",
+      name: "Polyphile Ntihinyurwa",
+      avatar: "/assets/testimonials/10.png",
       quote:
-        "I was referred for an MRI. I was impressed by the friendly and professional customer service. Everyone that I interacted with was ready with a smile and a helping hand. Thank you!",
+        "The services were very quick. I needed many checkups and were all made in short time. The waiting time is short relative to most hospitals in the area. Dr Mehret expressed exceptional empathy and compassion.",
       rating: 4,
       color: colors.gold,
     },
