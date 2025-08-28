@@ -11,27 +11,7 @@ function MainComponent() {
   const activities = [
     {
       id: 1,
-      title: "Blood Donation Drive - Main Event",
-      category: "healthcare",
-      date: "March 2025",
-      dateSort: "2025-03",
-      image: "/assets/csr/bloodDonation_1.webp",
-      description:
-        "Our main blood donation drive brought together hundreds of volunteers to support local hospitals and save lives. The event focused on raising awareness about the importance of regular blood donation.",
-      impact: {
-        metric: "300+ Units",
-        detail: "Blood collected for patients in need",
-        number: 300,
-      },
-      tags: ["Blood Donation", "Healthcare", "Community"],
-      location: "City Hospital",
-      duration: "1 day",
-      budget: "$10,000",
-      partners: ["Red Cross", "Local Hospitals"],
-    },
-    {
-      id: 2,
-      title: "Blood Donation Drive - Outreach",
+      title: "Blood Donation",
       category: "healthcare",
       date: "February 2025",
       dateSort: "2025-02",
@@ -47,7 +27,7 @@ function MainComponent() {
       location: "Rural Clinics",
       duration: "1 day",
       budget: "$5,000",
-      partners: ["Red Cross", "Community Leaders"],
+      partners: ["Red Cross"],
     },
     {
       id: 3,
@@ -73,8 +53,8 @@ function MainComponent() {
       id: 4,
       title: "Women Run for Health",
       category: "community",
-      date: "April 2025",
-      dateSort: "2025-04",
+      date: "March 2025",
+      dateSort: "2025-03",
       image: "/assets/csr/womenRun_1.webp",
       description:
         "A marathon event promoting women's health, fitness, and empowerment. Over 1,000 women participated, raising funds for women's health initiatives.",
@@ -87,30 +67,10 @@ function MainComponent() {
       location: "City Center",
       duration: "1 day",
       budget: "$50,000",
-      partners: ["Local Government", "Women’s Rights Organizations"],
+      partners: [ "Women’s Rights Organizations"],
     },
     {
       id: 5,
-      title: "Women Run - Mental Health Edition",
-      category: "community",
-      date: "May 2025",
-      dateSort: "2025-05",
-      image: "/assets/csr/womenRun_2.webp",
-      description:
-        "A special marathon event focused on mental health awareness for women, featuring workshops, counseling, and support resources.",
-      impact: {
-        metric: "500+ Attendees",
-        detail: "Mental health resources distributed",
-        number: 500,
-      },
-      tags: ["Mental Health", "Women Empowerment", "Community Support"],
-      location: "Community Park",
-      duration: "1 day",
-      budget: "$30,000",
-      partners: ["Mental Health Association", "Local Businesses"],
-    },
-    {
-      id: 6,
       title:
         "Washington Healthcare Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
       category: "community",
