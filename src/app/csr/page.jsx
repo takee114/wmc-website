@@ -30,7 +30,7 @@ function MainComponent() {
       partners: ["Red Cross"],
     },
     {
-      id: 3,
+      id: 2,
       title: "First Aid Awareness Campaign",
       category: "education",
       date: "January 2025",
@@ -50,7 +50,7 @@ function MainComponent() {
       partners: ["Health Ministry", "Local Schools"],
     },
     {
-      id: 4,
+      id: 3,
       title: "Women Run for Health",
       category: "community",
       date: "March 2025",
@@ -70,7 +70,7 @@ function MainComponent() {
       partners: [ "Women’s Rights Organizations"],
     },
     {
-      id: 5,
+      id: 4,
       title:
         "Washington Healthcare Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
       category: "community",
