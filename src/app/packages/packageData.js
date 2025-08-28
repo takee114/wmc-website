@@ -1,7 +1,7 @@
   // Package data for different packages
   const  packageData = {
     "comprehensive-male-over40": {
-      name: "Comprehensive Advance Program - Health Check-up Male (Over40)",
+      name: "Comprehensive Advance Program - Health Check-up Male (Over 40)",
       ageGroup: "Male Over 40",
       tests: 15,
       price: "45,000",
@@ -40,7 +40,7 @@
       results: "Available within 7 days",
     },
      "comprehensive-female-over40": {
-      name: "Comprehensive Advance Program-Female (Over40)",
+      name: "Comprehensive Advance Program Health Check-up Female (Over 40)",
       ageGroup: "Female Over 40",
       tests: 18,
       price: "50,000",
@@ -122,7 +122,7 @@
       results: "Available within 5 days",
     },
     "comprehensive-male-under40": {
-      name: "Comprehensive Advance Program - Male Health Check-up (Under40)",
+      name: "Comprehensive Advance Program - Male Health Check-up (Under 40)",
       ageGroup: "Male Under 40",
       tests: 15,
       price: "30,000",
@@ -207,7 +207,7 @@
       results: "Available within 7 days",
     },
     "adolescent-female-program": {
-      name: "Adolescent Age Program Health Check-up Package (12 -24  Years)",
+      name: "Adolescent Age Program Health Check-up - Female (12 -24  Years)",
       ageGroup: "Female 12-24 Years",
       tests: 10,
       price: "35,000",
