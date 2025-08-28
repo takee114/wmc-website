@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+'use server';
 export async function GET(_req, { params }) {
   try {
     const { doctorId } = params;
