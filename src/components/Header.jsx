@@ -146,6 +146,14 @@ toast("Available Soon!", {
               <i className="fas fa-people-group  text-tertiary"></i>
               <span>CSR</span>
             </Link>
+            <Link
+              href="/careers"
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+            >
+              <i className="fas fa-briefcase text-[#B98C2E]"></i>
+
+              <span>Careers</span>
+            </Link>
           
               <button
                 onClick={handleDownloadClick}
@@ -190,6 +198,14 @@ toast("Available Soon!", {
   >
     <i className="fas fa-people-group text-[#B98C2E]"></i>
     <span>CSR</span>
+  </Link>
+  <Link
+    href="/careers"
+    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
+  >
+ <i className="fas fa-briefcase text-[#B98C2E]"></i>
+
+    <span>Careers</span>
   </Link>
 
   {/* Download */}
