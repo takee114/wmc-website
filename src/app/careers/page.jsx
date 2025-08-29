@@ -185,8 +185,9 @@ function MainComponent() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-10 px-6">
-      <SecondNavBar />
+   <><SecondNavBar />
+   <div className="min-h-screen bg-gray-50 py-10 px-6">
+
       <div className="max-w-4xl mx-auto">
         <div className="bg-white rounded-2xl shadow-xl p-10">
           <h1 className="text-3xl font-extrabold text-[#0A3161] mb-4 text-center tracking-wide">
@@ -216,8 +217,7 @@ function MainComponent() {
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1362A1] focus:border-[#1362A1] transition-colors duration-200"
                 placeholder="e.g., Application for Registered Nurse"
-                required
-              />
+                required />
             </div>
 
             {/* Cover Letter */}
@@ -257,8 +257,7 @@ function MainComponent() {
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1362A1] focus:border-[#1362A1] transition-colors duration-200"
                   placeholder="Enter your full name"
-                  required
-                />
+                  required />
               </div>
               <div>
                 <label
@@ -275,8 +274,7 @@ function MainComponent() {
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1362A1] focus:border-[#1362A1] transition-colors duration-200"
                   placeholder="Enter your email address"
-                  required
-                />
+                  required />
               </div>
               <div>
                 <label
@@ -293,8 +291,7 @@ function MainComponent() {
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1362A1] focus:border-[#1362A1] transition-colors duration-200"
                   placeholder="Enter your phone number"
-                  required
-                />
+                  required />
               </div>
             </div>
 
@@ -306,11 +303,9 @@ function MainComponent() {
 
             {/* Drag and Drop */}
             <div
-              className={`relative border-2 border-dashed rounded-xl p-12 text-center transition-all duration-200 cursor-pointer ${
-                dragActive
+              className={`relative border-2 border-dashed rounded-xl p-12 text-center transition-all duration-200 cursor-pointer ${dragActive
                   ? "border-[#1362A1] bg-blue-50"
-                  : "border-gray-300 hover:border-[#B98C2E] hover:bg-gray-50"
-              }`}
+                  : "border-gray-300 hover:border-[#B98C2E] hover:bg-gray-50"}`}
               onDragEnter={handleDrag}
               onDragLeave={handleDrag}
               onDragOver={handleDrag}
@@ -323,8 +318,7 @@ function MainComponent() {
                 multiple
                 onChange={handleFileInput}
                 accept=".pdf,.docx,.jpg,.jpeg,.png"
-                className="hidden"
-              />
+                className="hidden" />
 
               <div className="space-y-4">
                 <div className="mx-auto w-16 h-16 bg-[#1362A1] bg-opacity-10 rounded-full flex items-center justify-center">
@@ -373,13 +367,11 @@ function MainComponent() {
                         <div className="flex items-center gap-3 flex-1 min-w-0">
                           <div className="flex-shrink-0">
                             <i
-                              className={`fas ${
-                                fileItem.file.type.includes("pdf")
+                              className={`fas ${fileItem.file.type.includes("pdf")
                                   ? "fa-file-pdf text-[#8A181A]"
                                   : fileItem.file.type.includes("word")
-                                  ? "fa-file-word text-[#1362A1]"
-                                  : "fa-file-image text-[#1C603B]"
-                              } text-xl`}
+                                    ? "fa-file-word text-[#1362A1]"
+                                    : "fa-file-image text-[#1C603B]"} text-xl`}
                             ></i>
                           </div>
                           <div className="min-w-0 flex-1">
@@ -394,19 +386,17 @@ function MainComponent() {
 
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-xs px-2 py-1 rounded-full ${
-                              fileItem.status === "completed"
+                            className={`text-xs px-2 py-1 rounded-full ${fileItem.status === "completed"
                                 ? "bg-[#1C603B] bg-opacity-10 text-[#1C603B]"
                                 : fileItem.status === "uploading"
-                                ? "bg-[#1362A1] bg-opacity-10 text-[#1362A1]"
-                                : "bg-gray-100 text-gray-800"
-                            }`}
+                                  ? "bg-[#1362A1] bg-opacity-10 text-[#1362A1]"
+                                  : "bg-gray-100 text-gray-800"}`}
                           >
                             {fileItem.status === "completed"
                               ? "Completed"
                               : fileItem.status === "uploading"
-                              ? "Uploading..."
-                              : "Pending"}
+                                ? "Uploading..."
+                                : "Pending"}
                           </span>
 
                           <button
@@ -423,23 +413,21 @@ function MainComponent() {
                       {/* Progress */}
                       {(fileItem.status === "uploading" ||
                         fileItem.status === "completed") && (
-                        <div className="mt-2">
-                          <div className="flex items-center justify-between text-xs text-gray-600 mb-1">
-                            <span>Progress</span>
-                            <span>{Math.round(fileItem.progress)}%</span>
+                          <div className="mt-2">
+                            <div className="flex items-center justify-between text-xs text-gray-600 mb-1">
+                              <span>Progress</span>
+                              <span>{Math.round(fileItem.progress)}%</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div
+                                className={`h-2 rounded-full transition-all duration-300 ${fileItem.status === "completed"
+                                    ? "bg-[#1C603B]"
+                                    : "bg-[#1362A1]"}`}
+                                style={{ width: `${fileItem.progress}%` }}
+                              ></div>
+                            </div>
                           </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div
-                              className={`h-2 rounded-full transition-all duration-300 ${
-                                fileItem.status === "completed"
-                                  ? "bg-[#1C603B]"
-                                  : "bg-[#1362A1]"
-                              }`}
-                              style={{ width: `${fileItem.progress}%` }}
-                            ></div>
-                          </div>
-                        </div>
-                      )}
+                        )}
                     </div>
                   ))}
                 </div>
@@ -459,7 +447,7 @@ function MainComponent() {
           </form>
         </div>
       </div>
-    </div>
+    </div></>
   );
 }
 
