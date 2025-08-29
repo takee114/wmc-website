@@ -1,5 +1,5 @@
 import SecondNavBar from "@/components/SecondNavBar";
-import packages from "./packageData";
+import packages from "./package";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -64,8 +64,8 @@ export default function PackagesPage() {
                     </div>
                   </div>
                   <div className="border-t border-gray-100 pt-6 flex items-center justify-between">
-                    <div className="text-3xl font-bold text-emerald-600">
-                      {pkg.price}
+                    <div className="text-2xl font-bold text-emerald-600">
+                      ETB {pkg.price}
                     </div>
                     <div className="flex items-center gap-2 text-emerald-600 font-medium text-base group-hover:text-emerald-800 transition-colors">
                       View Details
