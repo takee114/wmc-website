@@ -92,7 +92,7 @@ export default function PackageDetailPage({ params }) {
                                 Unit Price
                               </th>
                               <th className="text-right py-3 px-2 font-semibold text-gray-800">
-                                D Price
+                                Discounted Price
                               </th>
                               <th className="text-right py-3 px-2 font-semibold text-gray-800">
                                 Savings
