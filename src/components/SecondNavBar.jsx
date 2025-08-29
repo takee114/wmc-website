@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -7,8 +7,8 @@ const SecondNavBar = () => {
 
   // Logo switching logic
   const logoSrc = isMobile
-    ?"/assets/WhiteFinalLogo.webp"
-: "/assets/white_logo.webp";
+    ? "/assets/WhiteFinalLogo.webp"
+    : "/assets/white_logo.webp";
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
@@ -18,12 +18,12 @@ const SecondNavBar = () => {
 
   return (
     <header className="bg-[#0A3161] text-white px-4 shadow z-10 sticky top-0">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
+      <div className="max-w-6xl mx-auto flex items-center justify-between h-20">
         <Link href="/" className="flex items-center space-x-3">
           <img
             src={logoSrc}
             alt="logo"
-            className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300 rounded-lg"
+            className="md:w-20 md:h-20 w-24 h-20 object-contain hover:scale-105 transition-transform duration-300 rounded-lg"
           />
           {/* Hide text on mobile, show only on md+ */}
           <span className="hidden md:block text-lg md:text-xl font-bold tracking-tight">

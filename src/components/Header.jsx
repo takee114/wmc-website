@@ -15,11 +15,11 @@ const Header = () => {
 
   // Detect screen size
   const handleResize = useCallback(() => {
-    setIsMobile(window.innerWidth < 768); // md breakpoint
+    setIsMobile(window.innerWidth < 768);
   }, []);
 
   useEffect(() => {
-    handleResize(); // run on mount
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, [handleResize]);
@@ -40,19 +40,16 @@ const Header = () => {
   }, [handleScroll]);
 
   const handleDownloadClick = () => {
-toast("Available Soon!", {
-  style: {
-    background: "linear-gradient(90deg, #B98C2E, #0A3161)", // beige → blue
-    color: "#FFFFFF", // white text for readability
-    fontWeight: "bold",
-    fontSize: "14px",
-  },
-  icon: "🚀",
-  duration: 1000,
-});
-
-
-
+    toast("Available Soon!", {
+      style: {
+        background: "linear-gradient(90deg, #B98C2E, #0A3161)",
+        color: "#FFFFFF",
+        fontWeight: "bold",
+        fontSize: "14px",
+      },
+      icon: "🚀",
+      duration: 1000,
+    });
   };
 
   // Logo switching logic
@@ -66,7 +63,7 @@ toast("Available Soon!", {
 
   return (
     <header
-      className={`w-full text-white shadow-md backdrop-blur-xl backdrop-saturate-150 z-30 fixed top-0 left-0 transition-all duration-300 ${
+      className={`w-full text-white shadow-md backdrop-blur-xl backdrop-saturate-150 z-30 fixed top-0 left-0 transition-all duration-200 ${
         scrolled ? "bg-[#0A3161] shadow-lg" : "bg-white"
       }`}
     >
@@ -78,11 +75,11 @@ toast("Available Soon!", {
           <img
             src={logoSrc}
             alt="Logo"
-            className="w-20 h-20 object-contain hover:scale-105 transition-transform duration-300 rounded-lg"
+            className="md:w-20 md:h-20 w-24 h-20 object-contain hover:scale-105 transition-transform duration-150 rounded-lg"
           />
           <div className="hidden md:block">
             <h1
-              className={`text-xl font-bold ${
+              className={`text-xl font-bold transition-colors duration-200 ${
                 scrolled ? "text-white" : "text-[#0A3161]"
               }`}
             >
@@ -92,58 +89,63 @@ toast("Available Soon!", {
         </div>
 
         {/* Hamburger Button (Mobile) */}
-     <button
-  className="md:hidden p-2 focus:outline-none absolute top-4 right-4"
-  onClick={() => setMenuOpen(!menuOpen)}
-  aria-label="Toggle menu"
->
-  {menuOpen ? (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke={scrolled ? "#ffffff" : "#0A3161"} // Dynamic color
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
-  ) : (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke={scrolled ? "#ffffff" : "#0A3161"} // Dynamic color
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  )}
-</button>
-
+        <button
+          className={`md:hidden p-2 focus:outline-none absolute top-4 right-4 z-50 transition-transform duration-150 ${
+            menuOpen ? "rotate-180" : ""
+          }`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          <div
+            className={`w-6 h-6 flex flex-col justify-center items-center ${
+              menuOpen ? "rotate-45" : ""
+            }`}
+          >
+            <span
+              className={`block h-0.5 rounded-full transition-all duration-150 ${
+                scrolled ? "bg-white" : "bg-[#0A3161]"
+              } ${menuOpen ? "w-6 translate-y-1" : "w-5"}`}
+            />
+            <span
+              className={`block h-0.5 rounded-full transition-all duration-150 mt-1 ${
+                scrolled ? "bg-white" : "bg-[#0A3161]"
+              } ${menuOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"}`}
+              style={{ marginLeft: menuOpen ? "0" : "auto" }}
+            />
+            <span
+              className={`block h-0.5 rounded-full transition-all duration-150 mt-1 ${
+                scrolled ? "bg-white" : "bg-[#0A3161]"
+              } ${menuOpen ? "w-6 -translate-y-1" : "w-5"}`}
+            />
+          </div>
+        </button>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-6 text-sm">
           <div className="flex items-center space-x-2">
-            <i className="fas fa-phone mr-2  text-tertiary"></i>
-            <Link href="tel:6511" className={`hover:text-[#28965B] font-bold ${
+            <i className="fas fa-phone mr-2 text-tertiary" />
+            <Link
+              href="tel:6511"
+              className={`hover:text-[#28965B] font-bold transition-colors duration-150 ${
                 scrolled ? "text-white" : "text-[#0A3161]"
-              }`}>
+              }`}
+            >
               6511
             </Link>
           </div>
           <div className="flex items-center space-x-4">
             <Link
               href="/news"
-              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-150 hover:scale-105 shadow-lg flex items-center space-x-2"
             >
-              <i className="fas fa-newspaper  text-tertiary"></i>
+              <i className="fas fa-newspaper text-tertiary" />
               <span>News & Blog</span>
             </Link>
             <Link
               href="/csr"
-              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-150 hover:scale-105 shadow-lg flex items-center space-x-2"
             >
-              <i className="fas fa-people-group  text-tertiary"></i>
+              <i className="fas fa-people-group text-tertiary" />
               <span>CSR</span>
             </Link>
             <Link
@@ -155,17 +157,22 @@ toast("Available Soon!", {
               <span>Careers</span>
             </Link>
           
+
               <button
                 onClick={handleDownloadClick}
-                className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 w-full text-left bg-white/10 hover:bg-white/20 text-white"
               >
-                <i className="fas fa-download  text-tertiary"></i>
-                <span>Download App</span>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
+                  <i className="fas fa-download text-white" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-sm">Download App</h4>
+                  <p className="text-xs text-gray-300">Get our mobile app</p>
+                </div>
               </button>
-          
+            </div>
           </div>
         </div>
-
      
       {/* Mobile Navigation */}
 <div
@@ -217,6 +224,7 @@ toast("Available Soon!", {
             <span>Download App</span>
           </button>
 </div>
+
 
       </div>
     </header>

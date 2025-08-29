@@ -229,7 +229,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.ariaLabel}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-tertiary flex items-center justify-center transition-all duration-300"
+                  className="w-9 h-9 rounded-full hover:bg-tertiary flex items-center justify-center transition-all duration-300"
                 >
                   <i className={`${social.icon} text-lg`}></i>
                 </Link>
