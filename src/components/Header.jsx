@@ -148,16 +148,80 @@ const Header = () => {
               <i className="fas fa-people-group text-tertiary" />
               <span>CSR</span>
             </Link>
-            <Link
-              href="/careers"
-              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg flex items-center space-x-2"
+
+            <button
+              onClick={handleDownloadClick}
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-150 hover:scale-105 shadow-lg flex items-center space-x-2"
             >
-              <i className="fas fa-briefcase text-[#B98C2E]"></i>
+              <i className="fas fa-download text-tertiary" />
+              <span>Download App</span>
+            </button>
+          </div>
+        </div>
 
-              <span>Careers</span>
-            </Link>
-          
+        {/* Optimized Mobile Menu */}
+        <div
+          className={`md:hidden absolute top-full right-0 z-40 w-80 transition-all duration-200 ease-out transform ${
+            menuOpen
+              ? "opacity-100 translate-x-0"
+              : "opacity-0 translate-x-full pointer-events-none"
+          }`}
+        >
+          <div
+            className="backdrop-blur-xl rounded-l-3xl p-6 shadow-xl border-l border-t border-b border-white/10"
+            style={{
+              background: "rgba(10, 49, 97, 0.95)",
+            }}
+          >
+            {/* Simplified decorative elements */}
+            <div className="absolute top-0 right-0 w-16 h-16 bg-[#B98C2E]/10 rounded-full blur-lg" />
+            <div className="absolute bottom-0 left-0 w-12 h-12 bg-[#28965B]/10 rounded-full blur-lg" />
 
+            {/* Menu Items */}
+            <div className="space-y-3">
+              {/* Phone */}
+              <Link
+                href="tel:6511"
+                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+              >
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
+                  <i className="fas fa-phone text-white" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-sm">Call Us</h4>
+                  <p className="text-xs text-gray-300">6511</p>
+                </div>
+              </Link>
+
+              {/* News */}
+              <Link
+                href="/news"
+                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+              >
+                <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
+                  <i className="fas fa-newspaper text-white" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-sm">News & Blog</h4>
+                  <p className="text-xs text-gray-300">Latest updates</p>
+                </div>
+              </Link>
+
+              {/* CSR */}
+              <Link
+                href="/csr"
+                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+              >
+                <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
+                  <i className="fas fa-people-group text-white" />
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-semibold text-sm">CSR</h4>
+                  <p className="text-xs text-gray-300">Social responsibility</p>
+                </div>
+              </Link>
+
+              {/* Download */}
               <button
                 onClick={handleDownloadClick}
                 className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 w-full text-left bg-white/10 hover:bg-white/20 text-white"
@@ -173,59 +237,6 @@ const Header = () => {
             </div>
           </div>
         </div>
-     
-      {/* Mobile Navigation */}
-<div
-  className={`${
-    menuOpen ? "flex" : "hidden"
-  } md:hidden flex-col items-start space-y-3 text-sm absolute top-full right-0 shadow-lg z-40 px-4 py-4 rounded-xl w-auto bg-[#0A3161]`}
->
-  {/* Phone */}
-  <Link
-    href="tel:6511"
-    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-  >
-    <i className="fas fa-phone text-[#B98C2E]"></i>
-    <span className="font-semibold">6511</span>
-  </Link>
-
-  {/* News */}
-  <Link
-    href="/news"
-    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-  >
-    <i className="fas fa-newspaper text-[#B98C2E]"></i>
-    <span>News & Blog</span>
-  </Link>
-
-  {/* CSR */}
-  <Link
-    href="/csr"
-    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-  >
-    <i className="fas fa-people-group text-[#B98C2E]"></i>
-    <span>CSR</span>
-  </Link>
-  <Link
-    href="/careers"
-    className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-  >
- <i className="fas fa-briefcase text-[#B98C2E]"></i>
-
-    <span>Careers</span>
-  </Link>
-
-  {/* Download */}
-    <button
-            onClick={handleDownloadClick}
-            className="flex items-center space-x-2 px-4 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg min-w-[200px] h-10 bg-[#0A3161] hover:bg-[#1362A1] text-white"
-          >
-            <i className="fas fa-download text-[#0A3161]"></i>
-            <span>Download App</span>
-          </button>
-</div>
-
-
       </div>
     </header>
   );
