@@ -72,155 +72,74 @@ export default function PackageDetailPage({ params }) {
                 </span>
               </div>
 
-              {/* Price Breakdown Section */}
+              {/* Discount Information Section */}
               {currentPackage.detailedBreakdown &&
                 currentPackage.detailedBreakdown.items && (
                   <div className="border-t border-dashed border-emerald-200 pt-10 mt-10">
                     <h3 className="text-2xl font-bold text-emerald-700 mb-6 flex items-center gap-2">
                       <span className="text-emerald-500 text-2xl">💰</span>
-                      Detailed Pricing Breakdown
+                      Package Pricing
                     </h3>
                     <div className="bg-emerald-50 rounded-xl p-6">
-                      <div className="overflow-x-auto">
-                        <table className="w-full">
-                          <thead>
-                            <tr className="border-b-2 border-emerald-300">
-                              <th className="text-left py-3 px-2 font-semibold text-gray-800">
-                                Service
-                              </th>
-                              <th className="text-right py-3 px-2 font-semibold text-gray-800">
-                                Unit Price
-                              </th>
-                              <th className="text-right py-3 px-2 font-semibold text-gray-800">
-                                Discounted Price
-                              </th>
-                              <th className="text-right py-3 px-2 font-semibold text-gray-800">
-                                Savings
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {currentPackage.detailedBreakdown.items.map(
-                              (item, index) => {
-                                const hasPrice =
-                                  item.unitPrice !== null &&
-                                  item.discountedPrice !== null;
-                                const savings = hasPrice
-                                  ? item.unitPrice - item.discountedPrice
-                                  : 0;
-                                const hasDiscount = hasPrice && savings > 0;
-                                const savingsPercentage = hasDiscount
-                                  ? ((savings / item.unitPrice) * 100).toFixed(
-                                      0
-                                    )
-                                  : 0;
+                      {(() => {
+                        const originalTotal =
+                          currentPackage.detailedBreakdown.items
+                            .filter((item) => item.unitPrice !== null)
+                            .reduce((sum, item) => sum + item.unitPrice, 0);
+                        const packagePrice =
+                          currentPackage.detailedBreakdown.subtotal;
+                        const totalSavings = originalTotal - packagePrice;
+                        const discountPercentage =
+                          originalTotal > 0
+                            ? ((totalSavings / originalTotal) * 100).toFixed(0)
+                            : 0;
 
-                                return (
-                                  <tr
-                                    key={index}
-                                    className="border-b border-emerald-200 hover:bg-emerald-100 transition-colors"
-                                  >
-                                    <td className="py-3 px-2 text-gray-700 text-sm">
-                                      {item.service}
-                                    </td>
-                                    <td className="py-3 px-2 text-right">
-                                      {hasPrice ? (
-                                        <span
-                                          className={
-                                            hasDiscount
-                                              ? "text-gray-500 line-through text-sm"
-                                              : "text-gray-700 text-sm"
-                                          }
-                                        >
-                                          ETB {item.unitPrice.toFixed(2)}
-                                        </span>
-                                      ) : (
-                                        <span className="text-gray-400 text-sm">
-                                          Included
-                                        </span>
-                                      )}
-                                    </td>
-                                    <td className="py-3 px-2 text-right">
-                                      {hasPrice ? (
-                                        hasDiscount ? (
-                                          <span className="font-semibold text-emerald-600">
-                                            ETB{" "}
-                                            {item.discountedPrice.toFixed(2)}
-                                          </span>
-                                        ) : (
-                                          <span className="text-gray-700 text-sm">
-                                            ETB {item.unitPrice.toFixed(2)}
-                                          </span>
-                                        )
-                                      ) : (
-                                        <span className="text-emerald-600 font-semibold text-sm">
-                                          Free
-                                        </span>
-                                      )}
-                                    </td>
-                                    <td className="py-3 px-2 text-right">
-                                      {hasDiscount ? (
-                                        <span className="text-red-600 font-semibold text-sm">
-                                          -{savingsPercentage}%
-                                        </span>
-                                      ) : (
-                                        <span className="text-gray-400 text-sm">
-                                          -
-                                        </span>
-                                      )}
-                                    </td>
-                                  </tr>
-                                );
-                              }
-                            )}
-                          </tbody>
-                        </table>
-                      </div>
+                        return (
+                          <div className="text-center">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                              <div>
+                                <span className="block text-sm text-gray-600 mb-2">
+                                  Individual Services Total
+                                </span>
+                                <span className="text-2xl font-bold text-gray-500 line-through">
+                                  ETB {originalTotal.toLocaleString()}
+                                </span>
+                              </div>
+                              <div>
+                                <span className="block text-sm text-gray-600 mb-2">
+                                  Package Price
+                                </span>
+                                <span className="text-3xl font-bold text-emerald-600">
+                                  ETB {packagePrice.toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
 
-                      {/* Summary */}
-                      <div className="border-t-2 border-emerald-300 mt-6 pt-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                          <div>
-                            <span className="block text-sm text-gray-600">
-                              Individual Services Total
-                            </span>
-                            <span className="text-lg font-bold text-gray-500 line-through">
-                              ETB{" "}
-                              {currentPackage.detailedBreakdown.items
-                                .filter((item) => item.unitPrice !== null)
-                                .reduce((sum, item) => sum + item.unitPrice, 0)
-                                .toFixed(2)}
-                            </span>
+                            <div className="bg-red-100 rounded-lg p-4 border-l-4 border-red-400 shadow-sm mb-4">
+                              <div className="flex items-center justify-center gap-2">
+                                <span className="text-2xl">🎉</span>
+                                <div>
+                                  <p className="text-red-700 font-bold text-lg">
+                                    You Save {discountPercentage}%!
+                                  </p>
+                                  <p className="text-red-600 font-semibold">
+                                    Total Savings: ETB{" "}
+                                    {totalSavings.toLocaleString()}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="bg-white rounded-lg p-4 border-l-4 border-emerald-400 shadow-sm">
+                              <p className="text-gray-700 font-medium">
+                                ✨ This package includes all services listed in
+                                the inclusions at a significantly discounted
+                                rate
+                              </p>
+                            </div>
                           </div>
-                          <div>
-                            <span className="block text-sm text-gray-600">
-                              Package Price
-                            </span>
-                            <span className="text-2xl font-bold text-emerald-600">
-                              ETB{" "}
-                              {currentPackage.detailedBreakdown.subtotal.toFixed(
-                                2
-                              )}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block text-sm text-gray-600">
-                              Total Savings
-                            </span>
-                            <span className="text-lg font-bold text-red-600">
-                              ETB{" "}
-                              {(
-                                currentPackage.detailedBreakdown.items
-                                  .filter((item) => item.unitPrice !== null)
-                                  .reduce(
-                                    (sum, item) => sum + item.unitPrice,
-                                    0
-                                  ) - currentPackage.detailedBreakdown.subtotal
-                              ).toFixed(2)}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+                        );
+                      })()}
                     </div>
                   </div>
                 )}
