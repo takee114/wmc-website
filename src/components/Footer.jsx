@@ -27,6 +27,7 @@ const Footer = () => {
     },
     { name: "Our Doctors", href: "/doctors", icon: "fas fa-user-md" },
     { name: "CSR", href: "/csr", icon: "fas fa-hands-helping" },
+    { name: "Careers", href: "/careers", icon: "fa-solid fa-briefcase " },
   ];
 
   const currentDate = new Date();
