@@ -87,38 +87,35 @@ const Header = () => {
             </h1>
           </div>
         </div>
+      {/* Hamburger Button (Mobile) */}
+     <button
+  className="md:hidden p-2 focus:outline-none absolute top-4 right-4"
+  onClick={() => setMenuOpen(!menuOpen)}
+  aria-label="Toggle menu"
+>
+  {menuOpen ? (
+    <svg
+      className="w-6 h-6"
+      fill="none"
+      stroke={scrolled ? "#ffffff" : "#0A3161"} // Dynamic color
+      strokeWidth={2}
+      viewBox="0 0 24 24"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  ) : (
+    <svg
+      className="w-6 h-6"
+      fill="none"
+      stroke={scrolled ? "#ffffff" : "#0A3161"} // Dynamic color
+      strokeWidth={2}
+      viewBox="0 0 24 24"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  )}
+</button>
 
-        {/* Hamburger Button (Mobile) */}
-        <button
-          className={`md:hidden p-2 focus:outline-none absolute top-4 right-4 z-50 transition-transform duration-150 ${
-            menuOpen ? "rotate-180" : ""
-          }`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <div
-            className={`w-6 h-6 flex flex-col justify-center items-center ${
-              menuOpen ? "rotate-45" : ""
-            }`}
-          >
-            <span
-              className={`block h-0.5 rounded-full transition-all duration-150 ${
-                scrolled ? "bg-white" : "bg-[#0A3161]"
-              } ${menuOpen ? "w-6 translate-y-1" : "w-5"}`}
-            />
-            <span
-              className={`block h-0.5 rounded-full transition-all duration-150 mt-1 ${
-                scrolled ? "bg-white" : "bg-[#0A3161]"
-              } ${menuOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"}`}
-              style={{ marginLeft: menuOpen ? "0" : "auto" }}
-            />
-            <span
-              className={`block h-0.5 rounded-full transition-all duration-150 mt-1 ${
-                scrolled ? "bg-white" : "bg-[#0A3161]"
-              } ${menuOpen ? "w-6 -translate-y-1" : "w-5"}`}
-            />
-          </div>
-        </button>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-6 text-sm">
