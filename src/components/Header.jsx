@@ -17,7 +17,12 @@ const Header = () => {
   const handleResize = useCallback(() => {
     setIsMobile(window.innerWidth < 768);
   }, []);
-
+const handleCloseMenu = useCallback(() => {
+    if (isMobile && menuOpen) {
+      setMenuOpen(false);
+    }
+  }, [isMobile, menuOpen]);
+  
   useEffect(() => {
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -38,7 +43,17 @@ const Header = () => {
     window.addEventListener("scroll", throttledScroll, { passive: true });
     return () => window.removeEventListener("scroll", throttledScroll);
   }, [handleScroll]);
-
+// 🔥 Attach scroll + touch listener ONLY when menu is open
+  useEffect(() => {
+    if (menuOpen && isMobile) {
+      window.addEventListener("scroll", handleCloseMenu, { passive: true });
+      window.addEventListener("touchstart", handleCloseMenu, { passive: true });
+    }
+    return () => {
+      window.removeEventListener("scroll", handleCloseMenu);
+      window.removeEventListener("touchstart", handleCloseMenu);
+    };
+  }, [menuOpen, isMobile, handleCloseMenu]);
   const handleDownloadClick = () => {
     toast("Available Soon!", {
       style: {
