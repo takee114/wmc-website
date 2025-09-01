@@ -247,7 +247,7 @@ const handleCloseMenu = useCallback(() => {
     </div>
   </button>
 </div>
-
+</div>
         </div>
       </div>
     </header>
