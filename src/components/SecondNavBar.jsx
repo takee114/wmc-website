@@ -9,6 +9,7 @@ const SecondNavBar = () => {
   const logoSrc = isMobile
     ? "/assets/WhiteFinalLogo.webp"
     : "/assets/white_logo.webp";
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
@@ -18,8 +19,14 @@ const SecondNavBar = () => {
 
   return (
     <header className="bg-[#0A3161] text-white px-4 shadow z-10 sticky top-0">
-      <div className="max-w-6xl mx-auto flex items-center justify-between h-20">
-        <Link href="/" className="flex items-center space-x-3">
+      <div className="relative max-w-6xl mx-auto flex items-center h-20">
+        {/* ✅ Centered on mobile, normal on desktop */}
+        <Link
+          href="/"
+          className="flex items-center space-x-3 
+                     absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 
+                     md:static md:translate-x-0 md:translate-y-0"
+        >
           <img
             src={logoSrc}
             alt="logo"
@@ -30,12 +37,18 @@ const SecondNavBar = () => {
             Washington Healthcare
           </span>
         </Link>
-        <Link
-          href="/"
-          className="px-4 py-2 rounded-full bg-tertiary hover:bg-[#8A181A] transition-colors text-white font-medium text-sm md:text-base flex items-center justify-center"
-        >
-          <i className="fas fa-home mr-2"></i> Home
-        </Link>
+
+        {/* ✅ Always right-aligned */}
+        <div className="ml-auto">
+          <Link
+            href="/"
+            className="px-4 py-2 rounded-full bg-tertiary hover:bg-[#8A181A] 
+                       transition-colors text-white font-medium text-sm md:text-base 
+                       flex items-center justify-center"
+          >
+            <i className="fas fa-home mr-2"></i> Home
+          </Link>
+        </div>
       </div>
     </header>
   );
