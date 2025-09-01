@@ -190,64 +190,64 @@ const handleCloseMenu = useCallback(() => {
             <div className="absolute bottom-0 left-0 w-12 h-12 bg-[#28965B]/10 rounded-full blur-lg" />
 
             {/* Menu Items */}
-            <div className="space-y-3">
-              {/* Phone */}
-              <Link
-                href="tel:6511"
-                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
-              >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
-                  <i className="fas fa-phone text-white" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-sm">Call Us</h4>
-                  <p className="text-xs text-gray-300">6511</p>
-                </div>
-              </Link>
+          <div className="space-y-3">
+  {/* Phone */}
+  <Link
+    href="tel:6511"
+    className="group flex items-center w-full px-4 py-3 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+  >
+    <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
+      <i className="fas fa-phone text-white" />
+    </div>
+    <div className="flex-1">
+      <h4 className="font-semibold text-sm">Call Us</h4>
+      <p className="text-xs text-gray-300">6511</p>
+    </div>
+  </Link>
 
-              {/* News */}
-              <Link
-                href="/news"
-                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
-              >
-                <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
-                  <i className="fas fa-newspaper text-white" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-sm">News & Blog</h4>
-                  <p className="text-xs text-gray-300">Latest updates</p>
-                </div>
-              </Link>
+  {/* News */}
+  <Link
+    href="/news"
+    className="group flex items-center w-full px-4 py-3 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+  >
+    <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
+      <i className="fas fa-newspaper text-white" />
+    </div>
+    <div className="flex-1">
+      <h4 className="font-semibold text-sm">News & Blog</h4>
+      <p className="text-xs text-gray-300">Latest updates</p>
+    </div>
+  </Link>
 
-              {/* CSR */}
-              <Link
-                href="/csr"
-                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
-              >
-                <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
-                  <i className="fas fa-people-group text-white" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-sm">CSR</h4>
-                  <p className="text-xs text-gray-300">Social responsibility</p>
-                </div>
-              </Link>
+  {/* CSR */}
+  <Link
+    href="/csr"
+    className="group flex items-center w-full px-4 py-3 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+  >
+    <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
+      <i className="fas fa-people-group text-white" />
+    </div>
+    <div className="flex-1">
+      <h4 className="font-semibold text-sm">CSR</h4>
+      <p className="text-xs text-gray-300">Social responsibility</p>
+    </div>
+  </Link>
 
-              {/* Download */}
-              <button
-                onClick={handleDownloadClick}
-                className="group flex items-center p-4 rounded-xl transition-all duration-150 transform hover:scale-102 w-full text-left bg-white/10 hover:bg-white/20 text-white"
-              >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
-                  <i className="fas fa-download text-white" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="font-semibold text-sm">Download App</h4>
-                  <p className="text-xs text-gray-300">Get our mobile app</p>
-                </div>
-              </button>
-            </div>
-          </div>
+  {/* Download */}
+  <button
+    onClick={handleDownloadClick}
+    className="group flex items-center w-full px-4 py-3 rounded-xl transition-all duration-150 transform hover:scale-102 text-left bg-white/10 hover:bg-white/20 text-white"
+  >
+    <div className="w-10 h-10 rounded-lg flex items-center justify-center mr-4 bg-[#B98C2E] transition-transform duration-150 group-hover:scale-110">
+      <i className="fas fa-download text-white" />
+    </div>
+    <div className="flex-1">
+      <h4 className="font-semibold text-sm">Download App</h4>
+      <p className="text-xs text-gray-300">Get our mobile app</p>
+    </div>
+  </button>
+</div>
+
         </div>
       </div>
     </header>
