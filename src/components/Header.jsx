@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-
+  const headerRef = useRef(null);
   // Detect scroll
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 50);
@@ -43,17 +43,27 @@ const handleCloseMenu = useCallback(() => {
     window.addEventListener("scroll", throttledScroll, { passive: true });
     return () => window.removeEventListener("scroll", throttledScroll);
   }, [handleScroll]);
-// 🔥 Attach scroll + touch listener ONLY when menu is open
+  // 🔥 Close menu on scroll/touch outside of header
   useEffect(() => {
-    if (menuOpen && isMobile) {
-      window.addEventListener("scroll", handleCloseMenu, { passive: true });
-      window.addEventListener("touchstart", handleCloseMenu, { passive: true });
-    }
+    if (!menuOpen || !isMobile) return;
+
+    const handleOutsideClick = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleCloseMenu, { passive: true });
+    window.addEventListener("mousedown", handleOutsideClick);
+    window.addEventListener("touchstart", handleOutsideClick);
+
     return () => {
       window.removeEventListener("scroll", handleCloseMenu);
-      window.removeEventListener("touchstart", handleCloseMenu);
+      window.removeEventListener("mousedown", handleOutsideClick);
+      window.removeEventListener("touchstart", handleOutsideClick);
     };
   }, [menuOpen, isMobile, handleCloseMenu]);
+
   const handleDownloadClick = () => {
     toast("Available Soon!", {
       style: {
@@ -77,7 +87,7 @@ const handleCloseMenu = useCallback(() => {
     : "/assets/colored_logo.webp";
 
   return (
-    <header
+    <header    ref={headerRef}
       className={`w-full text-white shadow-md backdrop-blur-xl backdrop-saturate-150 z-30 fixed top-0 left-0 transition-all duration-200 ${
         scrolled ? "bg-[#0A3161] shadow-lg" : "bg-white"
       }`}
