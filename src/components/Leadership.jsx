@@ -48,7 +48,7 @@ const Leadership = () => {
     {
       id: 6,
       name: "Alodia Zeru",
-      title: "Director, Buisness Development & Partnerships",
+      title: "Director, Business Development & Partnerships",
       subtitle: "",
       image: "/assets/leadership/alodia.webp",
       level: 2,
