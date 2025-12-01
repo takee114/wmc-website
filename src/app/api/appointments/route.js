@@ -14,7 +14,7 @@ export async function POST(request) {
     // Prepare the data for the external API
     const appointmentData = {
       fullName: patientName,
-      gender: gender || null, 
+      gender: gender || null,
       phoneNumber: patientPhone,
       dob: dob || null,
       opdunitId: doctorId.toString(),
@@ -36,41 +36,35 @@ export async function POST(request) {
       throw new Error(`External API responded with status: ${response.status}`);
     }
 
-    const result = await response.json();
+    // The external API returns the hash directly as plain text
+    const paymentHash = await response.text();
+    console.log("Payment hash received from API:", paymentHash);
 
-    // Check if the external API returned an error
-    if (result.error || result.status === "error") {
-      return Response.json({ 
-        error: result.message || result.error || "Failed to book appointment" 
+    // Trim any whitespace and validate it looks like a hash
+    const cleanHash = paymentHash.trim();
+
+    // Check if the API returned -2 (time slot not available)
+    if (cleanHash === "-2") {
+      console.log("Time slot not available");
+      return Response.json({
+        error: "Can't book appointment. Please choose another time."
       }, { status: 400 });
+    }
+
+    if (!cleanHash || cleanHash.length < 10) {
+      console.error("Invalid hash received:", cleanHash);
+      return Response.json({
+        error: "Failed to get payment hash from appointment system"
+      }, { status: 500 });
     }
 
     return Response.json({
       success: true,
       message: "Appointment booked successfully",
-      data: result
+      paymentHash: cleanHash
     });
   } catch (error) {
     console.error("Error booking appointment:", error);
     return Response.json({ error: "Internal server error" }, { status: 500 });
   }
 }
-
-// export async function GET(request) {
-//   try {
-//     const url = new URL(request.url);
-//     const doctorIdParam = url.searchParams.get("doctorId");
-//     const date = url.searchParams.get("date");
-
-//     if (!doctorIdParam || !date) {
-//       return Response.json({ error: "Doctor ID and date are required" }, { status: 400 });
-//     }
-
-//     // Since we're not using MongoDB anymore, we'll return an empty array
-//     // The available slots will be determined by the doctor's schedule from the external API
-//     return Response.json([]);
-//   } catch (error) {
-//     console.error("Error fetching appointments:", error);
-//     return Response.json({ error: "Internal server error" }, { status: 500 });
-//   }
-// }

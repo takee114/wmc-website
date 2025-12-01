@@ -15,6 +15,7 @@ export default function AppointmentPage({ params }) {
   const [patientDob, setPatientDob] = useState("");
   const [bookingStep, setBookingStep] = useState("form"); // form, confirmation
   const [errorMessage, setErrorMessage] = useState("");
+  const [paymentHash, setPaymentHash] = useState("");
   const queryClient = useQueryClient();
 
   const formatDateLocal = (date) => {
@@ -81,8 +82,12 @@ export default function AppointmentPage({ params }) {
 
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       setErrorMessage("");
+      // Store the payment hash from the API response
+      if (data.paymentHash) {
+        setPaymentHash(data.paymentHash);
+      }
       setBookingStep("confirmation");
       queryClient.invalidateQueries({ queryKey: ["available-slots"] });
     },
@@ -93,7 +98,7 @@ export default function AppointmentPage({ params }) {
   });
 
   const handleBookAppointment = () => {
-    if (!selectedDate || !selectedTime || !patientName || !patientPhone) {
+    if (!selectedDate || !selectedTime || !patientName || !patientPhone || !patientEmail) {
       alert("Please fill in all required fields");
       return;
     }
@@ -311,15 +316,21 @@ export default function AppointmentPage({ params }) {
                 </button>
                 <button
                   onClick={() => {
-                    setBookingStep("form");
-                    setSelectedTime("");
-                    setPatientName("");
-                    setPatientPhone("");
-                    setPatientEmail("");
+                    // Redirect to Telebirr payment page with the hash
+                    if (paymentHash) {
+                      window.location.href = `https://payment.wmcethiopia.com/makePayment.php?id=${paymentHash}`;
+                    } else {
+                      alert("Payment hash not available. Please try booking again.");
+                    }
                   }}
-                  className="border-2 border-[#0A3161] text-[#0A3161] px-6 py-3 rounded-lg hover:bg-[#0A3161]/5 transition-colors font-semibold"
+                  className="bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-all font-semibold shadow-md flex items-center gap-2"
                 >
-                  Book with This Doctor Again
+                  <img
+                    src="/assets/Telebirr.png"
+                    alt="Telebirr"
+                    className="w-6 h-6 object-contain"
+                  />
+                  Pay with Telebirr
                 </button>
               </div>
             </div>
@@ -520,10 +531,9 @@ export default function AppointmentPage({ params }) {
                         p-2 rounded-full text-center
                         ${isCurrentMonth ? "text-gray-900" : "text-gray-400"}
                         ${isSelected ? "bg-[#0A3161] text-white" : ""}
-                        ${
-                          !isDisabled
-                            ? "hover:bg-gray-100 cursor-pointer"
-                            : "opacity-50 cursor-not-allowed"
+                        ${!isDisabled
+                          ? "hover:bg-gray-100 cursor-pointer"
+                          : "opacity-50 cursor-not-allowed"
                         }
                         ${!isCurrentMonth ? "opacity-50" : ""}
                         transition-colors
@@ -554,11 +564,10 @@ export default function AppointmentPage({ params }) {
                     <button
                       key={index}
                       onClick={() => handleTimeSelect(slot.time)}
-                      className={`p-3 rounded-lg text-sm font-medium transition-all duration-200 border ${
-                        selectedTime === slot.time
-                          ? "bg-[#0A3161] text-white border-[#0A3161]"
-                          : "bg-white text-[#0A3161] border-gray-300 hover:bg-[#0A3161]/5 hover:border-[#0A3161]"
-                      }`}
+                      className={`p-3 rounded-lg text-sm font-medium transition-all duration-200 border ${selectedTime === slot.time
+                        ? "bg-[#0A3161] text-white border-[#0A3161]"
+                        : "bg-white text-[#0A3161] border-gray-300 hover:bg-[#0A3161]/5 hover:border-[#0A3161]"
+                        }`}
                     >
                       {slot.time}
                     </button>
@@ -603,8 +612,9 @@ export default function AppointmentPage({ params }) {
                 />
 
                 <input
+                  required
                   type="email"
-                  placeholder="Email (Optional)"
+                  placeholder="Email *"
                   value={patientEmail}
                   onChange={(e) => setPatientEmail(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
