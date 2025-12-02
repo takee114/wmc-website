@@ -408,10 +408,10 @@ export default function AppointmentPage({ params }) {
               </p>
               <div className="flex gap-4 justify-center">
                 <button
-                  onClick={() => (window.location.href = "/doctors")}
+                  onClick={() => (window.location.href = "/")}
                   className="bg-[#0A3161] text-white px-6 py-3 rounded-lg hover:bg-[#0A3161]/90 transition-colors font-semibold"
                 >
-                  Book Another Appointment
+                  Back to Home
                 </button>
                 <button
                   onClick={() => {
