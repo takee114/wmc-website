@@ -1,8 +1,10 @@
 "use client";
 import SecondNaveBar from "@/components/SecondNavBar";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function AppointmentPage({ params }) {
   const { doctorId } = params;
@@ -16,6 +18,11 @@ export default function AppointmentPage({ params }) {
   const [bookingStep, setBookingStep] = useState("form"); // form, confirmation
   const [errorMessage, setErrorMessage] = useState("");
   const [paymentHash, setPaymentHash] = useState("");
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [ussdPushed, setUssdPushed] = useState(false);
+  const [canResendUSSD, setCanResendUSSD] = useState(false);
+  const [isCheckingPayment, setIsCheckingPayment] = useState(false);
+  const [paymentVerified, setPaymentVerified] = useState(false);
   const queryClient = useQueryClient();
 
   const formatDateLocal = (date) => {
@@ -35,6 +42,8 @@ export default function AppointmentPage({ params }) {
     const today = new Date();
     setSelectedDate(formatDateLocal(today));
   }, []);
+
+
 
   // Fetch doctor details
   const { data: doctor, isLoading: doctorLoading } = useQuery({
@@ -75,12 +84,17 @@ export default function AppointmentPage({ params }) {
         body: JSON.stringify(appointmentData),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to book appointment");
+        // Handle specific error cases
+        if (data.code === -2 || data.slotUnavailable) {
+          throw new Error("This time slot is no longer available. Please select a different time.");
+        }
+        throw new Error(data.error || "Failed to book appointment");
       }
 
-      return response.json();
+      return data;
     },
     onSuccess: (data) => {
       setErrorMessage("");
@@ -90,16 +104,20 @@ export default function AppointmentPage({ params }) {
       }
       setBookingStep("confirmation");
       queryClient.invalidateQueries({ queryKey: ["available-slots"] });
+      toast.success("Appointment booked successfully!");
     },
     onError: (err) => {
-      setErrorMessage(err?.message || "Failed to book appointment");
+      const errorMsg = err?.message || "Failed to book appointment";
+      setErrorMessage(errorMsg);
+      toast.error(errorMsg);
       queryClient.invalidateQueries({ queryKey: ["available-slots"] });
     },
   });
 
   const handleBookAppointment = () => {
-    if (!selectedDate || !selectedTime || !patientName || !patientPhone || !patientEmail) {
-      alert("Please fill in all required fields");
+    // Email is now optional, so removed from validation
+    if (!selectedDate || !selectedTime || !patientName || !patientPhone) {
+      toast.error("Please fill in all required fields");
       return;
     }
 
@@ -114,6 +132,87 @@ export default function AppointmentPage({ params }) {
       dob: patientDob || "1990-01-01",
     });
   };
+
+
+
+  const handleGetPushUSSD = async () => {
+    if (!paymentHash) return;
+
+    setIsCheckingPayment(true); // Show loading state
+    try {
+      // Call API to send USSD push
+      const response = await fetch('/api/send-ussd', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ paymentHash }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send USSD push');
+      }
+
+      const data = await response.json();
+      console.log('USSD push sent:', data);
+
+      // Mark USSD as pushed
+      setUssdPushed(true);
+
+      // Show success toast
+      toast.info("USSD push sent! Please check your phone and enter your Telebirr PIN.");
+
+      // Enable resend after 30 seconds
+      setTimeout(() => {
+        setCanResendUSSD(true);
+      }, 10000); // 30 seconds
+
+      // Wait a bit for user to complete payment, then check status
+      setTimeout(() => {
+        checkPaymentStatus();
+      }, 20000); // Wait 5 seconds before first check
+    } catch (error) {
+      console.error('Error sending USSD push:', error);
+      toast.error('Failed to send USSD push. Please try again.');
+    } finally {
+      setIsCheckingPayment(false);
+    }
+  };
+
+  const checkPaymentStatus = async () => {
+    if (!paymentHash) return;
+
+    setIsCheckingPayment(true);
+    try {
+      const response = await fetch(
+        `/api/appointments?hash=${paymentHash}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to check payment status");
+      }
+
+      const data = await response.json();
+      console.log("Payment verification response:", data);
+
+      if (data.paymentDone === true) {
+        setPaymentVerified(true);
+        toast.success("Payment completed successfully! Your appointment is confirmed.");
+        // Close modal after showing notification (give user time to see it)
+        setTimeout(() => {
+          setShowPaymentModal(false);
+        }, 1000); // Wait 4 seconds before closing
+      } else {
+        toast.error("Payment not completed yet. Please complete the payment via USSD and try again.");
+      }
+    } catch (error) {
+      console.error("Error checking payment:", error);
+      toast.error("Failed to verify payment status. Please try again.");
+    } finally {
+      setIsCheckingPayment(false);
+    }
+  };
+
 
   // Generate calendar days for current month
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
@@ -316,17 +415,19 @@ export default function AppointmentPage({ params }) {
                 </button>
                 <button
                   onClick={() => {
-                    // Redirect to Telebirr payment page with the hash
+                    console.log("Button clicked!");
+                    console.log("Payment hash:", paymentHash);
                     if (paymentHash) {
-                      window.location.href = `https://payment.wmcethiopia.com/makePayment.php?id=${paymentHash}`;
+                      console.log("Opening payment modal...");
+                      setShowPaymentModal(true);
                     } else {
-                      alert("Payment hash not available. Please try booking again.");
+                      toast.error("Payment hash not available. Please try booking again.");
                     }
                   }}
-                  className="bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white px-6 py-3 rounded-lg hover:opacity-90 transition-all font-semibold shadow-md flex items-center gap-2"
+                  className="text-black px-6 py-3 rounded-lg hover:opacity-90 transition-all font-semibold shadow-md flex items-center gap-2"
                 >
                   <img
-                    src="/assets/Telebirr.png"
+                    src="/assets/telebirr2.jpg"
                     alt="Telebirr"
                     className="w-6 h-6 object-contain"
                   />
@@ -336,6 +437,150 @@ export default function AppointmentPage({ params }) {
             </div>
           </div>
         </div>
+
+        {/* Payment Modal */}
+        {showPaymentModal && (
+          <div
+            className="fixed inset-0 bg-black/80 flex items-center justify-center p-4"
+            style={{ zIndex: 9999 }}
+            onClick={(e) => {
+              console.log("Modal overlay clicked");
+              if (e.target === e.currentTarget) {
+                setShowPaymentModal(false);
+              }
+            }}
+          >
+            <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative" onClick={(e) => e.stopPropagation()}>
+              <button
+                onClick={() => setShowPaymentModal(false)}
+                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <i className="fas fa-times text-xl"></i>
+              </button>
+
+              <div className="text-center mb-6">
+                <div className="w-20 h-20 mx-auto mb-4  rounded-full flex items-center justify-center">
+                  <img
+                    src="/assets/telebirr2.jpg"
+                    alt="Telebirr"
+                    className="w-12 h-12 object-contain"
+                  />
+                </div>
+                <h2 className="text-2xl font-bold text-[#0A3161] mb-2">
+                  Complete Payment
+                </h2>
+                <p className="text-gray-600 text-sm">
+                  Please follow the instructions below to complete your payment
+                </p>
+              </div>
+
+              <div className="bg-[#1C603B]/10 rounded-lg p-4 mb-6 border border-[#B98e2E]">
+                <h3 className="font-semibold text-[#0A3161] mb-3 flex items-center">
+                  <i className="fas fa-mobile-alt mr-2 text-[#1C603B]"></i>
+                  Payment Instructions
+                </h3>
+                <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
+                  <li>Enter your <strong>Telebirr PIN code</strong></li>
+                  <li>Confirm the payment</li>
+                  <li>Click <strong>"Check Payment Status"</strong> below after completing payment</li>
+                </ol>
+              </div>
+
+              <div className="space-y-3">
+                {!ussdPushed ? (
+                  // Step 1: Get Push USSD
+                  <>
+                    <button
+                      onClick={handleGetPushUSSD}
+                      disabled={isCheckingPayment}
+                      className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isCheckingPayment ? (
+                        <>
+                          <i className="fas fa-spinner fa-spin"></i>
+                          Sending USSD...
+                        </>
+                      ) : (
+                        <>
+                          <i className="fas fa-mobile-alt"></i>
+                          Get Push USSD
+                        </>
+                      )}
+                    </button>
+                    <p className="text-xs text-gray-600 text-center">
+                      Click to receive USSD push notification on your phone
+                    </p>
+                  </>
+                ) : (
+                  // Step 2: After USSD pushed - show waiting state and check button
+                  <>
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="animate-pulse">
+                          <i className="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm font-semibold text-blue-900">USSD Push Sent!</p>
+                          <p className="text-xs text-blue-700">Please enter your PIN on your phone</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={checkPaymentStatus}
+                      disabled={isCheckingPayment}
+                      className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    >
+                      {isCheckingPayment ? (
+                        <>
+                          <i className="fas fa-spinner fa-spin"></i>
+                          Checking Payment...
+                        </>
+                      ) : (
+                        <>
+                          <i className="fas fa-check-circle"></i>
+                          Check Payment Status
+                        </>
+                      )}
+                    </button>
+
+                    {canResendUSSD && (
+                      <button
+                        onClick={() => {
+                          setUssdPushed(false);
+                          setCanResendUSSD(false);
+                          handleGetPushUSSD();
+                        }}
+                        className="w-full border-2 border-[#1C603B] text-[#1C603B] py-3 rounded-lg font-semibold hover:bg-[#1C603B]/5 transition-colors flex items-center justify-center gap-2"
+                      >
+                        <i className="fas fa-redo"></i>
+                        Resend USSD Push
+                      </button>
+                    )}
+
+                    <p className="text-xs text-gray-600 text-center">
+                      Complete the payment on your phone, then click to verify
+                    </p>
+                  </>
+                )}
+
+                <button
+                  onClick={() => {
+                    setShowPaymentModal(false);
+                    setUssdPushed(false);
+                  }}
+                  className="w-full border-2 border-[#0A3161] text-[#0A3161] py-3 rounded-lg font-semibold hover:bg-[#0A3161]/5 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <p className="text-xs text-gray-500 text-center mt-4">
+                Payment Hash: <span className="font-mono">{paymentHash}</span>
+              </p>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -612,9 +857,8 @@ export default function AppointmentPage({ params }) {
                 />
 
                 <input
-                  required
                   type="email"
-                  placeholder="Email *"
+                  placeholder="(Optional) Email"
                   value={patientEmail}
                   onChange={(e) => setPatientEmail(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
@@ -639,7 +883,7 @@ export default function AppointmentPage({ params }) {
               </div>
 
               <div className="bg-[#1C603B]/10 p-4 rounded-lg border border-[#B98e2E]">
-                <div className="text-sm font-semibold text-[#0A3161] mb-2">L
+                <div className="text-sm font-semibold text-[#0A3161] mb-2">
                   Appointment Summary
                 </div>
                 <div className="text-xs space-y-1 text-gray-600">
@@ -677,6 +921,156 @@ export default function AppointmentPage({ params }) {
           </div>
         </div>
       </div>
+
+      {/* Payment Modal */}
+      {showPaymentModal && (
+        <div
+          className="fixed inset-0 bg-black/80 flex items-center justify-center p-4"
+          style={{ zIndex: 9999 }}
+          onClick={(e) => {
+            console.log("Modal overlay clicked");
+            if (e.target === e.currentTarget) {
+              setShowPaymentModal(false);
+            }
+          }}
+        >
+          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setShowPaymentModal(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+            >
+              <i className="fas fa-times text-xl"></i>
+            </button>
+
+            <div className="text-center mb-6">
+              <div className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center">
+                <img
+                  src="/assets/Telebirr.png"
+                  alt="Telebirr"
+                  className="w-12 h-12 object-contain"
+                />
+              </div>
+              <h2 className="text-2xl font-bold text-[#0A3161] mb-2">
+                Complete Payment
+              </h2>
+              <p className="text-gray-600 text-sm">
+                Please follow the instructions below to complete your payment
+              </p>
+            </div>
+
+            <div className="bg-[#1C603B]/10 rounded-lg p-4 mb-6 border border-[#B98e2E]">
+              <h3 className="font-semibold text-[#0A3161] mb-3 flex items-center">
+                <i className="fas fa-mobile-alt mr-2 text-[#1C603B]"></i>
+                Payment Instructions
+              </h3>
+              <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
+                <li>Select <strong>Telebirr</strong> payment option</li>
+                <li>Enter your <strong>Telebirr PIN code</strong></li>
+                <li>Confirm the payment</li>
+                <li>Click <strong>"Done"</strong> below after completing payment</li>
+              </ol>
+            </div>
+
+            <div className="space-y-3">
+              {!ussdPushed ? (
+                // Step 1: Get Push USSD
+                <>
+                  <button
+                    onClick={handleGetPushUSSD}
+                    disabled={isCheckingPayment}
+                    className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isCheckingPayment ? (
+                      <>
+                        <i className="fas fa-spinner fa-spin"></i>
+                        Sending USSD...
+                      </>
+                    ) : (
+                      <>
+                        <i className="fas fa-mobile-alt"></i>
+                        Get Push USSD
+                      </>
+                    )}
+                  </button>
+                  <p className="text-xs text-gray-600 text-center">
+                    Click to receive USSD push notification on your phone
+                  </p>
+                </>
+              ) : (
+                // Step 2: After USSD pushed - show waiting state and check button
+                <>
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="animate-pulse">
+                        <i className="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-blue-900">USSD Push Sent!</p>
+                        <p className="text-xs text-blue-700">Please enter your PIN on your phone</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={checkPaymentStatus}
+                    disabled={isCheckingPayment}
+                    className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  >
+                    {isCheckingPayment ? (
+                      <>
+                        <i className="fas fa-spinner fa-spin"></i>
+                        Checking Payment...
+                      </>
+                    ) : (
+                      <>
+                        <i className="fas fa-check-circle"></i>
+                        Check Payment Status
+                      </>
+                    )}
+                  </button>
+
+                  {canResendUSSD && (
+                    <button
+                      onClick={() => {
+                        setUssdPushed(false);
+                        setCanResendUSSD(false);
+                        handleGetPushUSSD();
+                      }}
+                      className="w-full border-2 border-[#1C603B] text-[#1C603B] py-3 rounded-lg font-semibold hover:bg-[#1C603B]/5 transition-colors flex items-center justify-center gap-2"
+                    >
+                      <i className="fas fa-redo"></i>
+                      Resend USSD Push
+                    </button>
+                  )}
+
+                  <p className="text-xs text-gray-600 text-center">
+                    Complete the payment on your phone, then click to verify
+                  </p>
+                </>
+              )}
+
+              <button
+                onClick={() => {
+                  setShowPaymentModal(false);
+                  setUssdPushed(false);
+                }}
+                className="w-full border-2 border-[#0A3161] text-[#0A3161] py-3 rounded-lg font-semibold hover:bg-[#0A3161]/5 transition-colors"
+              >
+                Cancel
+              </button>
+            </div>
+
+            <p className="text-xs text-gray-500 text-center mt-4">
+              Payment Hash: <span className="font-mono">{paymentHash}</span>
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Sonner Toaster */}
+      <Toaster />
+
+
     </div>
   );
 }

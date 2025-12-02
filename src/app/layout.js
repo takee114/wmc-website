@@ -1,5 +1,6 @@
 import "./globals.css";
 import Providers from "@/components/Providers";
+import { Toaster } from "@/components/ui/sonner";
 
 export const metadata = {
   title: "Washington Healthcare",
@@ -26,6 +27,7 @@ export default function RootLayout({ children }) {
       <body>
         <Providers>
           {children}
+          <Toaster />
         </Providers>
       </body>
     </html>
