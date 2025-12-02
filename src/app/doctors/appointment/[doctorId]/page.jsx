@@ -160,7 +160,7 @@ export default function AppointmentPage({ params }) {
       setUssdPushed(true);
 
       // Show success toast
-      toast.info("USSD push sent! Please check your phone and enter your Telebirr PIN.");
+      toast.info("USSD push sent! Please check your phone and enter your telebirr PIN.");
 
       // Enable resend after 30 seconds
       setTimeout(() => {
@@ -429,9 +429,9 @@ export default function AppointmentPage({ params }) {
                   <img
                     src="/assets/telebirr2.jpg"
                     alt="Telebirr"
-                    className="w-6 h-6 object-contain"
+                    className="w-20 h-20 object-contain"
                   />
-                  Pay with Telebirr
+                  Pay with telebirr
                 </button>
               </div>
             </div>
@@ -459,11 +459,11 @@ export default function AppointmentPage({ params }) {
               </button>
 
               <div className="text-center mb-6">
-                <div className="w-20 h-20 mx-auto mb-4  rounded-full flex items-center justify-center">
+                <div className="w-35 h-35 mx-auto mb-4  rounded-full flex items-center justify-center">
                   <img
                     src="/assets/telebirr2.jpg"
                     alt="Telebirr"
-                    className="w-12 h-12 object-contain"
+                    className="w-35 h-35 object-contain"
                   />
                 </div>
                 <h2 className="text-2xl font-bold text-[#0A3161] mb-2">
@@ -480,7 +480,7 @@ export default function AppointmentPage({ params }) {
                   Payment Instructions
                 </h3>
                 <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
-                  <li>Enter your <strong>Telebirr PIN code</strong></li>
+                  <li>Enter your <strong>telebirr PIN code</strong></li>
                   <li>Confirm the payment</li>
                   <li>Click <strong>"Check Payment Status"</strong> below after completing payment</li>
                 </ol>
@@ -503,7 +503,7 @@ export default function AppointmentPage({ params }) {
                       ) : (
                         <>
                           <i className="fas fa-mobile-alt"></i>
-                          Get Push USSD
+                          Pay with telebirr
                         </>
                       )}
                     </button>
@@ -595,8 +595,8 @@ export default function AppointmentPage({ params }) {
                     setCanResendUSSD(false);
                   }}
                   className={`w-full border-2 py-3 rounded-lg font-semibold transition-colors ${paymentVerified
-                      ? 'border-green-600 text-green-600 hover:bg-green-50'
-                      : 'border-[#0A3161] text-[#0A3161] hover:bg-[#0A3161]/5'
+                    ? 'border-green-600 text-green-600 hover:bg-green-50'
+                    : 'border-[#0A3161] text-[#0A3161] hover:bg-[#0A3161]/5'
                     }`}
                 >
                   {paymentVerified ? 'Close' : 'Cancel'}
@@ -974,7 +974,7 @@ export default function AppointmentPage({ params }) {
               <div className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center">
                 <img
                   src="/assets/Telebirr.png"
-                  alt="Telebirr"
+                  alt="telebirr"
                   className="w-12 h-12 object-contain"
                 />
               </div>
@@ -992,8 +992,8 @@ export default function AppointmentPage({ params }) {
                 Payment Instructions
               </h3>
               <ol className="text-sm text-gray-700 space-y-2 list-decimal list-inside">
-                <li>Select <strong>Telebirr</strong> payment option</li>
-                <li>Enter your <strong>Telebirr PIN code</strong></li>
+                <li>Select <strong>telebirr</strong> payment option</li>
+                <li>Enter your <strong>telebirr PIN code</strong></li>
                 <li>Confirm the payment</li>
                 <li>Click <strong>"Done"</strong> below after completing payment</li>
               </ol>
@@ -1016,7 +1016,7 @@ export default function AppointmentPage({ params }) {
                     ) : (
                       <>
                         <i className="fas fa-mobile-alt"></i>
-                        Get Push USSD
+                        pay with telebirr
                       </>
                     )}
                   </button>
