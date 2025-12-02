@@ -492,7 +492,7 @@ export default function AppointmentPage({ params }) {
                   <>
                     <button
                       onClick={handleGetPushUSSD}
-                      disabled={isCheckingPayment}
+                      disabled={isCheckingPayment || paymentVerified}
                       className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isCheckingPayment ? (
@@ -514,27 +514,48 @@ export default function AppointmentPage({ params }) {
                 ) : (
                   // Step 2: After USSD pushed - show waiting state and check button
                   <>
-                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
-                      <div className="flex items-center gap-3">
-                        <div className="animate-pulse">
-                          <i className="fas fa-mobile-alt text-blue-600 text-2xl"></i>
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-sm font-semibold text-blue-900">USSD Push Sent!</p>
-                          <p className="text-xs text-blue-700">Please enter your PIN on your phone</p>
+                    {paymentVerified ? (
+                      // Payment completed - show success message
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-3">
+                        <div className="flex items-center gap-3">
+                          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-green-500 flex items-center justify-center">
+                            <i className="fas fa-check text-white text-xl"></i>
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-sm font-semibold text-green-900">Payment Completed!</p>
+                            <p className="text-xs text-green-700">Your appointment is confirmed</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    ) : (
+                      // Payment pending - show waiting message
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-3">
+                        <div className="flex items-center gap-3">
+                          <div className="animate-pulse">
+                            <i className="fas fa-mobile-alt text-blue-600 text-2xl"></i>
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-sm font-semibold text-blue-900">USSD Push Sent!</p>
+                            <p className="text-xs text-blue-700">Please enter your PIN on your phone</p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     <button
                       onClick={checkPaymentStatus}
-                      disabled={isCheckingPayment}
+                      disabled={isCheckingPayment || paymentVerified}
                       className="w-full bg-gradient-to-r from-[#1C603B] to-[#B98e2E] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isCheckingPayment ? (
                         <>
                           <i className="fas fa-spinner fa-spin"></i>
                           Checking Payment...
+                        </>
+                      ) : paymentVerified ? (
+                        <>
+                          <i className="fas fa-check-circle"></i>
+                          Payment Verified
                         </>
                       ) : (
                         <>
@@ -544,7 +565,7 @@ export default function AppointmentPage({ params }) {
                       )}
                     </button>
 
-                    {canResendUSSD && (
+                    {canResendUSSD && !paymentVerified && (
                       <button
                         onClick={() => {
                           setUssdPushed(false);
@@ -558,9 +579,11 @@ export default function AppointmentPage({ params }) {
                       </button>
                     )}
 
-                    <p className="text-xs text-gray-600 text-center">
-                      Complete the payment on your phone, then click to verify
-                    </p>
+                    {!paymentVerified && (
+                      <p className="text-xs text-gray-600 text-center">
+                        Complete the payment on your phone, then click to verify
+                      </p>
+                    )}
                   </>
                 )}
 
@@ -568,10 +591,15 @@ export default function AppointmentPage({ params }) {
                   onClick={() => {
                     setShowPaymentModal(false);
                     setUssdPushed(false);
+                    setPaymentVerified(false);
+                    setCanResendUSSD(false);
                   }}
-                  className="w-full border-2 border-[#0A3161] text-[#0A3161] py-3 rounded-lg font-semibold hover:bg-[#0A3161]/5 transition-colors"
+                  className={`w-full border-2 py-3 rounded-lg font-semibold transition-colors ${paymentVerified
+                      ? 'border-green-600 text-green-600 hover:bg-green-50'
+                      : 'border-[#0A3161] text-[#0A3161] hover:bg-[#0A3161]/5'
+                    }`}
                 >
-                  Cancel
+                  {paymentVerified ? 'Close' : 'Cancel'}
                 </button>
               </div>
 
