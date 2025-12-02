@@ -79,11 +79,10 @@ function MainComponent() {
               <button
                 key={category.id}
                 onClick={() => setCurrentCategory(category.id)}
-                className={`flex-shrink-0 flex items-center gap-1 px-3 py-2 md:px-6 md:py-3 rounded-full font-medium md:font-semibold text-xs md:text-base transition-all transform hover:scale-105 border-2 ${
-                  currentCategory === category.id
+                className={`flex-shrink-0 flex items-center gap-1 px-3 py-2 md:px-6 md:py-3 rounded-full font-medium md:font-semibold text-xs md:text-base transition-all transform hover:scale-105 border-2 ${currentCategory === category.id
                     ? "text-white shadow-lg scale-105"
                     : "text-gray-600 bg-gray-50 hover:bg-gray-100 border-gray-200"
-                }`}
+                  }`}
                 style={{
                   backgroundColor: currentCategory === category.id ? category.color : undefined,
                   borderColor: currentCategory === category.id ? category.color : undefined,
@@ -100,7 +99,7 @@ function MainComponent() {
       {renderCategoryComponent()}
 
       {/* Newsletter Signup */}
-      <section className="py-10 md:py-16 px-4 bg-gradient-to-r from-[#1C603B] to-[#28965B] text-white">
+      {/* <section className="py-10 md:py-16 px-4 bg-gradient-to-r from-[#1C603B] to-[#28965B] text-white">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-14 h-14 md:w-20 md:h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
             <i className="fas fa-envelope text-2xl md:text-3xl"></i>
@@ -120,7 +119,7 @@ function MainComponent() {
             </button>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

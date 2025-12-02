@@ -178,13 +178,13 @@ const Footer = () => {
               </div>
 
               <div>
-                <Link
+                {/* <Link
                   href="mailto:info@washmedcenter.et"
                   className="hover:text-tertiary flex items-center gap-3 transition-colors duration-300"
                 >
                   <i className="fas fa-envelope text-tertiary"></i>
                   info@washmedcenter.et
-                </Link>
+                </Link> */}
               </div>
 
               <div>
