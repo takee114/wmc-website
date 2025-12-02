@@ -424,14 +424,28 @@ export default function AppointmentPage({ params }) {
                       toast.error("Payment hash not available. Please try booking again.");
                     }
                   }}
-                  className="text-black px-6 py-3 rounded-lg hover:opacity-90 transition-all font-semibold shadow-md flex items-center gap-2"
+                  className="
+    text-black 
+    px-4 py-3 
+    rounded-lg 
+    hover:opacity-90 
+    transition-all 
+    font-semibold 
+    shadow-md 
+    flex 
+    flex-col sm:flex-row 
+    items-center 
+    justify-center 
+    gap-2 sm:gap-3
+    w-full sm:w-auto
+  "
                 >
                   <img
                     src="/assets/telebirr2.jpg"
                     alt="Telebirr"
-                    className="w-20 h-20 object-contain"
+                    className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
                   />
-                  Pay with telebirr
+                  <span className="text-sm sm:text-base">Pay with Telebirr</span>
                 </button>
               </div>
             </div>
@@ -535,7 +549,7 @@ export default function AppointmentPage({ params }) {
                             <i className="fas fa-mobile-alt text-blue-600 text-2xl"></i>
                           </div>
                           <div className="flex-1">
-                            <p className="text-sm font-semibold text-blue-900">USSD Push Sent!</p>
+                            <p className="text-sm font-semibold text-blue-900">Payment Request Sent!</p>
                             <p className="text-xs text-blue-700">Please enter your PIN on your phone</p>
                           </div>
                         </div>
