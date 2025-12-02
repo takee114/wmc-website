@@ -617,9 +617,9 @@ export default function AppointmentPage({ params }) {
                 </button>
               </div>
 
-              <p className="text-xs text-gray-500 text-center mt-4">
+              {/* <p className="text-xs text-gray-500 text-center mt-4">
                 Payment Hash: <span className="font-mono">{paymentHash}</span>
-              </p>
+              </p> */}
             </div>
           </div>
         )}
