@@ -415,10 +415,8 @@ export default function AppointmentPage({ params }) {
                 </button>
                 <button
                   onClick={() => {
-                    console.log("Button clicked!");
-                    console.log("Payment hash:", paymentHash);
+
                     if (paymentHash) {
-                      console.log("Opening payment modal...");
                       setShowPaymentModal(true);
                     } else {
                       toast.error("Payment hash not available. Please try booking again.");
