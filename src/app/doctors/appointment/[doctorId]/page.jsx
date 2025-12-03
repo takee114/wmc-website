@@ -23,6 +23,7 @@ export default function AppointmentPage({ params }) {
   const [canResendUSSD, setCanResendUSSD] = useState(false);
   const [isCheckingPayment, setIsCheckingPayment] = useState(false);
   const [paymentVerified, setPaymentVerified] = useState(false);
+  const [redirectCountdown, setRedirectCountdown] = useState(3);
   const queryClient = useQueryClient();
 
   const formatDateLocal = (date) => {
@@ -198,10 +199,28 @@ export default function AppointmentPage({ params }) {
       if (data.paymentDone === true) {
         setPaymentVerified(true);
         toast.success("Payment completed successfully! Your appointment is confirmed.");
-        // Close modal after showing notification (give user time to see it)
+
+        // Start countdown
+        setRedirectCountdown(3);
+
+        // Countdown timer
+        const countdownInterval = setInterval(() => {
+          setRedirectCountdown((prev) => {
+            if (prev <= 1) {
+              clearInterval(countdownInterval);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+
+        // Close modal and redirect to home page
         setTimeout(() => {
+          clearInterval(countdownInterval);
           setShowPaymentModal(false);
-        }, 1000); // Wait 4 seconds before closing
+          // Redirect to home page
+          window.location.href = "/";
+        }, 3000); // Wait 3 seconds before redirecting
       } else {
         toast.error("Payment not completed yet. Please complete the payment via USSD and try again.");
       }
@@ -443,7 +462,7 @@ export default function AppointmentPage({ params }) {
                     alt="Telebirr"
                     className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
                   />
-                  <span className="text-sm sm:text-base">Pay with Telebirr</span>
+                  <span className="text-sm sm:text-base">Pay with telebirr</span>
                 </button>
               </div>
             </div>
@@ -527,7 +546,7 @@ export default function AppointmentPage({ params }) {
                   // Step 2: After USSD pushed - show waiting state and check button
                   <>
                     {paymentVerified ? (
-                      // Payment completed - show success message
+                      // Payment completed - show success message with countdown
                       <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-3">
                         <div className="flex items-center gap-3">
                           <div className="flex-shrink-0 w-10 h-10 rounded-full bg-green-500 flex items-center justify-center">
@@ -535,7 +554,9 @@ export default function AppointmentPage({ params }) {
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-semibold text-green-900">Payment Completed!</p>
-                            <p className="text-xs text-green-700">Your appointment is confirmed</p>
+                            <p className="text-xs text-green-700">
+                              Redirecting to home page in {redirectCountdown} second{redirectCountdown !== 1 ? 's' : ''}...
+                            </p>
                           </div>
                         </div>
                       </div>
