@@ -443,7 +443,7 @@ export default function AppointmentPage({ params }) {
                     alt="Telebirr"
                     className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
                   />
-                  <span className="text-sm sm:text-base">Pay with Telebirr</span>
+                  <span className="text-sm sm:text-base">Pay with telebirr</span>
                 </button>
               </div>
             </div>
