@@ -124,6 +124,7 @@ export default function AppointmentPage({ params }) {
     if (!patientName) missingFields.push("Patient Name");
     if (!patientPhone) missingFields.push("Phone Number");
     if (!patientGender) missingFields.push("Gender");
+    if (!patientDob) missingFields.push("Date of Birth");
 
     if (missingFields.length > 0) {
       const errorMsg = `Please fill in the following required fields: ${missingFields.join(", ")}`;
@@ -140,7 +141,7 @@ export default function AppointmentPage({ params }) {
       appointmentDate: selectedDate,
       appointmentTime: selectedTime,
       gender: patientGender,
-      dob: patientDob || "1990-01-01",
+      dob: patientDob,
     });
   };
 
@@ -1038,7 +1039,7 @@ export default function AppointmentPage({ params }) {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth <span className="text-gray-400 font-normal">(Optional)</span></label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth <span className="text-red-500">*</span></label>
                   <input
                     required
                     type="date"
