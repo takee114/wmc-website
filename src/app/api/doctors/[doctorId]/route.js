@@ -21,6 +21,7 @@ export async function GET(_req, { params }) {
       specialty: raw.specialityTitle || raw.doctorDepartment,
       department: raw.doctorDepartment,
       experience: raw.doctorExperience || null,
+      price: raw.price || "0",
       photo: `https://appointment.whethiopia.com/images/${raw.id}.png`,
       schedule: {
         monday:

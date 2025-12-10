@@ -401,6 +401,11 @@ export default function AppointmentPage({ params }) {
                 <p>
                   <strong>Time:</strong> {selectedTime}
                 </p>
+                {doctor.price && (
+                  <p>
+                    <strong>Price:</strong> {doctor.price} ETB
+                  </p>
+                )}
                 <p>
                   <strong>Patient:</strong> {patientName}
                 </p>
@@ -500,6 +505,13 @@ export default function AppointmentPage({ params }) {
                 <h2 className="text-2xl font-bold text-[#0A3161] mb-2">
                   Complete Payment
                 </h2>
+                <div className="bg-[#1C603B]/5 p-4 rounded-xl border border-[#1C603B]/20 mb-4">
+                  <p className="text-gray-500 text-xs uppercase tracking-wide font-semibold mb-1">Total Amount</p>
+                  <div className="flex items-baseline justify-center gap-1">
+                    <span className="text-3xl font-bold text-[#1C603B]">{doctor.price}</span>
+                    <span className="text-sm font-semibold text-gray-400">ETB</span>
+                  </div>
+                </div>
                 <p className="text-gray-600 text-sm">
                   Please follow the instructions below to complete your payment
                 </p>
@@ -776,6 +788,12 @@ export default function AppointmentPage({ params }) {
                     {doctor.experience} years experience
                   </p>
                 )}
+                {doctor.price && (
+                  <p className="text-[#1C603B] font-bold text-lg mt-2 bg-green-50 py-1 rounded-md">
+                    <i className="fas fa-tag mr-2"></i>
+                    {doctor.price} ETB Consultation Fee
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -899,48 +917,64 @@ export default function AppointmentPage({ params }) {
               )}
 
               <div className="space-y-3">
-                <input
-                  required
-                  type="text"
-                  placeholder="Patient Name *"
-                  value={patientName}
-                  onChange={(e) => setPatientName(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                />
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Patient Name <span className="text-red-500">*</span></label>
+                  <input
+                    required
+                    type="text"
+                    placeholder="Enter full name"
+                    value={patientName}
+                    onChange={(e) => setPatientName(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                  />
+                </div>
 
-                <input
-                  required
-                  type="number"
-                  placeholder="Phone Number *"
-                  value={patientPhone}
-                  onChange={(e) => setPatientPhone(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                />
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number <span className="text-red-500">*</span></label>
+                  <input
+                    required
+                    type="number"
+                    placeholder="e.g. 0911223344"
+                    value={patientPhone}
+                    onChange={(e) => setPatientPhone(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                  />
+                </div>
 
-                <input
-                  type="email"
-                  placeholder="(Optional) Email"
-                  value={patientEmail}
-                  onChange={(e) => setPatientEmail(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                />
-                <select
-                  required
-                  value={patientGender}
-                  onChange={(e) => setPatientGender(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                >
-                  <option value="M">Male</option>
-                  <option value="F">Female</option>
-                </select>
-                <input
-                  required
-                  type="date"
-                  placeholder="Date of Birth (Optional)"
-                  value={patientDob}
-                  onChange={(e) => setPatientDob(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
-                />
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Email <span className="text-gray-400 font-normal">(Optional)</span></label>
+                  <input
+                    type="email"
+                    placeholder="name@example.com"
+                    value={patientEmail}
+                    onChange={(e) => setPatientEmail(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Gender <span className="text-red-500">*</span></label>
+                  <select
+                    required
+                    value={patientGender}
+                    onChange={(e) => setPatientGender(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                  >
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth <span className="text-gray-400 font-normal">(Optional)</span></label>
+                  <input
+                    required
+                    type="date"
+                    value={patientDob}
+                    onChange={(e) => setPatientDob(e.target.value)}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
+                  />
+                </div>
               </div>
 
               <div className="bg-[#1C603B]/10 p-4 rounded-lg border border-[#B98e2E]">
