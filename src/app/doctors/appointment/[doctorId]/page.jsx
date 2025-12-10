@@ -13,7 +13,7 @@ export default function AppointmentPage({ params }) {
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
   const [patientEmail, setPatientEmail] = useState("");
-  const [patientGender, setPatientGender] = useState("M");
+  const [patientGender, setPatientGender] = useState("");
   const [patientDob, setPatientDob] = useState("");
   const [bookingStep, setBookingStep] = useState("form"); // form, confirmation
   const [errorMessage, setErrorMessage] = useState("");
@@ -116,9 +116,19 @@ export default function AppointmentPage({ params }) {
   });
 
   const handleBookAppointment = () => {
-    // Email is now optional, so removed from validation
-    if (!selectedDate || !selectedTime || !patientName || !patientPhone) {
-      toast.error("Please fill in all required fields");
+    // Validation: Check each required field individually
+    const missingFields = [];
+
+    if (!selectedDate) missingFields.push("Date");
+    if (!selectedTime) missingFields.push("Time");
+    if (!patientName) missingFields.push("Patient Name");
+    if (!patientPhone) missingFields.push("Phone Number");
+    if (!patientGender) missingFields.push("Gender");
+
+    if (missingFields.length > 0) {
+      const errorMsg = `Please fill in the following required fields: ${missingFields.join(", ")}`;
+      toast.error(errorMsg);
+      setErrorMessage(errorMsg);
       return;
     }
 
@@ -407,7 +417,7 @@ export default function AppointmentPage({ params }) {
                   </p>
                 )}
                 <p>
-                  <strong>Patient:</strong> {patientName}
+                  <strong>Name:</strong> {patientName}
                 </p>
                 <p>
                   <strong>Phone:</strong> {patientPhone}
@@ -1021,6 +1031,7 @@ export default function AppointmentPage({ params }) {
                     onChange={(e) => setPatientGender(e.target.value)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#B98e2E] focus:border-[#B98e2E] transition-all"
                   >
+                    <option value="" disabled>Select Gender</option>
                     <option value="M">Male</option>
                     <option value="F">Female</option>
                   </select>
