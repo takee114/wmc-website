@@ -472,25 +472,25 @@ export default function AppointmentPage({ params }) {
               </div>
 
               <div className="mt-8 border-t pt-6">
-                <h3 className="text-[#0A3161] font-semibold mb-4 text-center">Coming Soon Payment Methods</h3>
+                <h3 className="text-[#0A3161] font-semibold mb-4 text-center">Coming Soon</h3>
                 <div className="flex justify-center gap-6 items-center">
                   <div className="flex flex-col items-center group cursor-default">
                     <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
                       <img src="/assets/dashen.png" alt="Dashen Bank" className="h-10 w-10 object-contain" />
                     </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors">Dashen</span>
+                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
                   </div>
                   <div className="flex flex-col items-center group cursor-default">
                     <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
                       <img src="/assets/cbe.jpeg" alt="CBE" className="h-14 w-14 object-cover" />
                     </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors">CBE</span>
+                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
                   </div>
                   <div className="flex flex-col items-center group cursor-default">
                     <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
                       <img src="/assets/mpessa.png" alt="M-Pesa" className="h-10 w-10 object-contain" />
                     </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors">M-Pesa</span>
+                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
                   </div>
                 </div>
               </div>
