@@ -430,16 +430,36 @@ export default function AppointmentPage({ params }) {
                 Your appointment has been successfully booked. You will receive
                 a confirmation text shortly.
               </p>
-              <div className="flex gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center w-full max-w-lg mx-auto">
                 <button
                   onClick={() => (window.location.href = "/")}
-                  className="bg-[#0A3161] text-white px-6 py-3 rounded-lg hover:bg-[#0A3161]/90 transition-colors font-semibold"
+                  className="
+                    group
+                    relative
+                    overflow-hidden
+                    bg-white 
+                    text-[#0A3161] 
+                    border-2 border-[#0A3161]
+                    px-8 py-4 
+                    rounded-2xl 
+                    font-bold 
+                    transition-all 
+                    duration-300
+                    hover:text-white
+                    shadow-sm
+                    hover:shadow-lg
+                    flex-1
+                  "
                 >
-                  Back to Home
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                    Back to Home
+                  </span>
+                  <div className="absolute inset-0 bg-[#0A3161] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
                 </button>
+
                 <button
                   onClick={() => {
-
                     if (paymentHash) {
                       setShowPaymentModal(true);
                     } else {
@@ -447,27 +467,44 @@ export default function AppointmentPage({ params }) {
                     }
                   }}
                   className="
-    text-black 
-    px-4 py-3 
-    rounded-lg 
-    hover:opacity-90 
-    transition-all 
-    font-semibold 
-    shadow-md 
-    flex 
-    flex-col sm:flex-row 
-    items-center 
-    justify-center 
-    gap-2 sm:gap-3
-    w-full sm:w-auto
-  "
+                    relative
+                    group
+                    bg-white 
+                    text-[#0A3161] 
+                    px-6 py-3 
+                    rounded-2xl 
+                    transition-all 
+                    duration-300
+                    font-bold 
+                    shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]
+                    hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)]
+                    hover:-translate-y-0.5
+                    flex 
+                    items-center 
+                    justify-center 
+                    gap-4
+                    flex-1
+                    border border-transparent
+                    hover:border-[#82D0F5]/30
+                    bg-gradient-to-r from-white to-white
+                  "
                 >
-                  <img
-                    src="/assets/telebirr2.jpg"
-                    alt="Telebirr"
-                    className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
-                  />
-                  <span className="text-sm sm:text-base">Pay with telebirr</span>
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#82D0F5] to-[#1C603B] opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                  <div className="relative flex items-center gap-3">
+                    <div className="w-14 h-14 rounded-xl overflow-hidden group-hover:scale-105 transition-transform duration-300">
+                      <img
+                        src="/assets/telebirr2.jpg"
+                        alt="Telebirr"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="flex items-center">
+                      <span className="text-sm font-bold text-[#0A3161] whitespace-nowrap">Pay with telebirr</span>
+                    </div>
+                  </div>
+                  <div className="ml-auto opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+                    <i className="fas fa-arrow-right text-[#1C603B]"></i>
+                  </div>
                 </button>
               </div>
 
