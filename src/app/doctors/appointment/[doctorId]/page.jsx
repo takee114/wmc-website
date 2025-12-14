@@ -503,8 +503,8 @@ export default function AppointmentPage({ params }) {
                     <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">CBE</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
-                      Soon
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold  tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Coming Soon
                     </span>
                   </button>
 
@@ -525,8 +525,8 @@ export default function AppointmentPage({ params }) {
                     <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">Dashen</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
-                      Soon
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold  tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Coming Soon
                     </span>
                   </button>
 
@@ -547,19 +547,25 @@ export default function AppointmentPage({ params }) {
                     <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">M-Pesa</div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
-                      Soon
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Coming Soon
                     </span>
                   </button>
                 </div>
 
-                <div className="mt-4 flex justify-center">
+                <div className="mt-8">
                   <button
                     onClick={() => (window.location.href = "/")}
-                    className="text-[#0A3161] font-semibold hover:underline flex items-center gap-2 text-sm"
+                    className="
+                      group relative overflow-hidden bg-white p-4 rounded-xl border-2 border-transparent 
+                      hover:border-[#0A3161]/30 shadow-sm hover:shadow-md transition-all duration-300
+                      flex items-center justify-center gap-3 w-full sm:w-auto sm:min-w-[200px] mx-auto
+                    "
                   >
-                    <ArrowLeft className="w-4 h-4" />
-                    Back to Home
+                    <div className="w-8 h-8 rounded-full bg-[#0A3161]/10 flex items-center justify-center group-hover:bg-[#0A3161] transition-colors duration-300">
+                      <ArrowLeft className="w-4 h-4 text-[#0A3161] group-hover:text-white transition-colors duration-300 group-hover:-translate-x-0.5 transform" />
+                    </div>
+                    <span className="font-bold text-[#0A3161]">Back to Home</span>
                   </button>
                 </div>
               </div>
