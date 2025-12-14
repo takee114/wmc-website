@@ -285,10 +285,14 @@ export default function AppointmentPage({ params }) {
   };
 
   const isDateAvailable = (date) => {
+    if (!doctor || !doctor.schedule) return false;
+
     const dayOfWeek = date
       .toLocaleDateString("en-US", { weekday: "long" })
       .toLowerCase();
-    return true;
+
+    // Check if the doctor works on this day of the week
+    return doctor.schedule[dayOfWeek]?.available === true;
   };
 
   const timeSlotsRef = useRef(null);
