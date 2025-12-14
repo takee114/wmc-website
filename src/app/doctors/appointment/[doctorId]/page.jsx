@@ -445,105 +445,122 @@ export default function AppointmentPage({ params }) {
                 Your appointment has been successfully booked. You will receive
                 a confirmation text shortly.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center w-full max-w-lg mx-auto">
-                <button
-                  onClick={() => (window.location.href = "/")}
-                  className="
-                    group
-                    relative
-                    overflow-hidden
-                    bg-white 
-                    text-[#0A3161] 
-                    border-2 border-[#0A3161]
-                    px-8 py-4 
-                    rounded-2xl 
-                    font-bold 
-                    transition-all 
-                    duration-300
-                    hover:text-white
-                    shadow-sm
-                    hover:shadow-lg
-                    flex-1
-                  "
-                >
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+              <div className="flex flex-col gap-6 w-full max-w-2xl mx-auto">
+                <div className="text-center mb-2">
+                  <h3 className="text-[#0A3161] font-bold text-lg mb-1">Select Payment Method</h3>
+                  <p className="text-gray-500 text-sm">Choose your preferred way to pay</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Telebirr - Active */}
+                  <button
+                    onClick={() => {
+                      if (paymentHash) {
+                        setShowPaymentModal(true);
+                      } else {
+                        toast.error("Payment hash not available. Please try booking again.");
+                      }
+                    }}
+                    className="
+                      group relative overflow-hidden bg-white p-5 rounded-2xl border border-gray-100 
+                      hover:border-[#1C603B]/30 shadow-[0_2px_8px_rgba(0,0,0,0.04)] 
+                      hover:shadow-[0_8px_24px_rgba(28,96,59,0.12)] hover:-translate-y-1 
+                      transition-all duration-300 ease-out
+                      text-left flex items-center gap-4 w-full
+                    "
+                  >
+                    <div className="relative">
+                      <div className="w-14 h-14 flex-shrink-0 rounded-full bg-gray-50 flex items-center justify-center p-1 border border-gray-100 group-hover:border-[#1C603B]/20 transition-colors">
+                        <img src="/assets/telebirr2.jpg" alt="Telebirr" className="w-full h-full object-contain rounded-full" />
+                      </div>
+                      <div className="absolute -bottom-1 -right-1 bg-[#1C603B] rounded-full w-5 h-5 flex items-center justify-center border-2 border-white opacity-0 group-hover:opacity-100 transform scale-0 group-hover:scale-100 transition-all duration-300 delay-75">
+                        <i className="fas fa-check text-white text-[10px]"></i>
+                      </div>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-bold text-lg text-[#0A3161] group-hover:text-[#1C603B] transition-colors">telebirr</div>
+                      {/* <div className="text-xs font-medium text-gray-400 group-hover:text-[#1C603B]/60 transition-colors">Pay Now</div> */}
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-[#1C603B] transition-colors duration-300">
+                      <i className="fas fa-chevron-right text-gray-400 text-xs group-hover:text-white transition-colors duration-300 transform group-hover:translate-x-0.5"></i>
+                    </div>
+                  </button>
+
+                  {/* CBE - Coming Soon */}
+                  <button
+                    onClick={() => toast.info("CBE payment integration is coming soon!")}
+                    className="
+                      group relative overflow-hidden bg-white p-5 rounded-2xl border border-gray-100 
+                      hover:border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] 
+                      hover:shadow-md hover:-translate-y-0.5 
+                      transition-all duration-300
+                      text-left flex items-center gap-4 w-full
+                    "
+                  >
+                    <div className="w-14 h-14 flex-shrink-0 rounded-full bg-gray-50 flex items-center justify-center p-1 border border-gray-100 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                      <img src="/assets/cbe.jpeg" alt="CBE" className="w-full h-full object-cover rounded-full" />
+                    </div>
+                    <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">CBE</div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Soon
+                    </span>
+                  </button>
+
+                  {/* Dashen - Coming Soon */}
+                  <button
+                    onClick={() => toast.info("Dashen payment integration is coming soon!")}
+                    className="
+                      group relative overflow-hidden bg-white p-5 rounded-2xl border border-gray-100 
+                      hover:border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] 
+                      hover:shadow-md hover:-translate-y-0.5 
+                      transition-all duration-300
+                      text-left flex items-center gap-4 w-full
+                    "
+                  >
+                    <div className="w-14 h-14 flex-shrink-0 rounded-full bg-gray-50 flex items-center justify-center p-1 border border-gray-100 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                      <img src="/assets/dashen.png" alt="Dashen" className="w-full h-full object-contain rounded-full" />
+                    </div>
+                    <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">Dashen</div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Soon
+                    </span>
+                  </button>
+
+                  {/* M-Pesa - Coming Soon */}
+                  <button
+                    onClick={() => toast.info("M-Pesa payment integration is coming soon!")}
+                    className="
+                      group relative overflow-hidden bg-white p-5 rounded-2xl border border-gray-100 
+                      hover:border-gray-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] 
+                      hover:shadow-md hover:-translate-y-0.5 
+                      transition-all duration-300
+                      text-left flex items-center gap-4 w-full
+                    "
+                  >
+                    <div className="w-14 h-14 flex-shrink-0 rounded-full bg-gray-50 flex items-center justify-center p-1 border border-gray-100 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300">
+                      <img src="/assets/mpessa.png" alt="M-Pesa" className="w-full h-full object-contain rounded-full" />
+                    </div>
+                    <div className="flex-1 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="font-bold text-lg text-gray-700 group-hover:text-[#0A3161] transition-colors">M-Pesa</div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-gray-100 text-gray-500 text-[10px] font-bold uppercase tracking-wider group-hover:bg-gray-200 transition-colors">
+                      Soon
+                    </span>
+                  </button>
+                </div>
+
+                <div className="mt-4 flex justify-center">
+                  <button
+                    onClick={() => (window.location.href = "/")}
+                    className="text-[#0A3161] font-semibold hover:underline flex items-center gap-2 text-sm"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
                     Back to Home
-                  </span>
-                  <div className="absolute inset-0 bg-[#0A3161] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
-                </button>
-
-                <button
-                  onClick={() => {
-                    if (paymentHash) {
-                      setShowPaymentModal(true);
-                    } else {
-                      toast.error("Payment hash not available. Please try booking again.");
-                    }
-                  }}
-                  className="
-                    relative
-                    group
-                    bg-white 
-                    text-[#0A3161] 
-                    px-6 py-3 
-                    rounded-2xl 
-                    transition-all 
-                    duration-300
-                    font-bold 
-                    shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]
-                    hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)]
-                    hover:-translate-y-0.5
-                    flex 
-                    items-center 
-                    justify-center 
-                    gap-4
-                    flex-1
-                    border border-transparent
-                    hover:border-[#82D0F5]/30
-                    bg-gradient-to-r from-white to-white
-                  "
-                >
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#82D0F5] to-[#1C603B] opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
-                  <div className="relative flex items-center gap-3">
-                    <div className="w-14 h-14 rounded-xl overflow-hidden group-hover:scale-105 transition-transform duration-300">
-                      <img
-                        src="/assets/telebirr2.jpg"
-                        alt="Telebirr"
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-sm font-bold text-[#0A3161] whitespace-nowrap">Pay with telebirr</span>
-                    </div>
-                  </div>
-                  <div className="ml-auto opacity-0 group-hover:opacity-100 transform translate-x-2 group-hover:translate-x-0 transition-all duration-300">
-                    <i className="fas fa-arrow-right text-[#1C603B]"></i>
-                  </div>
-                </button>
-              </div>
-
-              <div className="mt-8 border-t pt-6">
-                <h3 className="text-[#0A3161] font-semibold mb-4 text-center">Coming Soon</h3>
-                <div className="flex justify-center gap-6 items-center">
-                  <div className="flex flex-col items-center group cursor-default">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
-                      <img src="/assets/dashen.png" alt="Dashen Bank" className="h-10 w-10 object-contain" />
-                    </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
-                  </div>
-                  <div className="flex flex-col items-center group cursor-default">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
-                      <img src="/assets/cbe.jpeg" alt="CBE" className="h-14 w-14 object-cover" />
-                    </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
-                  </div>
-                  <div className="flex flex-col items-center group cursor-default">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-2 shadow-sm border border-gray-100 group-hover:shadow-md transition-all overflow-hidden">
-                      <img src="/assets/mpessa.png" alt="M-Pesa" className="h-10 w-10 object-contain" />
-                    </div>
-                    <span className="text-xs text-gray-500 font-medium group-hover:text-[#0A3161] transition-colors"></span>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
