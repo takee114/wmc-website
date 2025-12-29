@@ -18,7 +18,7 @@ const SecondNavBar = () => {
   }, []);
 
   return (
-    <header className="bg-[#0A3161] text-white px-4 shadow z-10 sticky top-0">
+    <header className="bg-[#0A3161] text-white px-4 shadow z-50 sticky top-0">
       <div className="relative max-w-6xl mx-auto flex items-center h-20">
         {/* ✅ Centered on mobile, normal on desktop */}
         <Link

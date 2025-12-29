@@ -28,8 +28,15 @@ export default function PackageDetailPage({ params }) {
     );
   }
 
+  // Remove date check and enable discount always
+  const isDiscountActive = true;
+
+  const originalPackagePrice = parseFloat(currentPackage.price.replace(/,/g, ""));
+  const displayPriceValue = isDiscountActive ? originalPackagePrice * 0.5 : originalPackagePrice;
+  const displayPrice = displayPriceValue.toLocaleString();
+
   return (
-    <div className="min-h-screen bg-gradient-to-tr from-emerald-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gray-50/30">
       {/* Header */}
       <SecondNavBar />
 
@@ -37,8 +44,8 @@ export default function PackageDetailPage({ params }) {
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-10 items-stretch">
           {/* Left Column - Package Details */}
           <div className="xl:col-span-3 flex flex-col h-full">
-            <div className="bg-white rounded-3xl shadow-2xl p-6 relative overflow-visible animate-fadeIn h-full flex flex-col">
-              <div className="relative -mx-6 -mt-6 mb-6 h-48 md:h-64 rounded-t-3xl overflow-hidden">
+            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 relative overflow-visible animate-fadeIn h-full flex flex-col">
+              <div className="relative -mx-8 -mt-8 mb-8 h-64 md:h-80 rounded-t-3xl overflow-hidden group">
                 <Image
                   src={currentPackage.image}
                   alt={currentPackage.name}
@@ -47,27 +54,51 @@ export default function PackageDetailPage({ params }) {
                   sizes="(min-width: 1280px) 960px, 100vw"
                   priority
                 />
+                {isDiscountActive && (
+                  <div className="absolute top-6 right-6 z-10">
+                    <div className="bg-white/95 backdrop-blur-md px-5 py-2 rounded-full shadow-lg ring-1 ring-black/5 flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span className="text-gray-900 font-bold text-base">50% OFF</span>
+                    </div>
+                  </div>
+                )}
               </div>
-              <h2 className="text-4xl font-extrabold text-emerald-700 mb-3 text-center tracking-tight">
+              <h2 className="text-4xl font-bold text-gray-900 mb-4 text-center tracking-tight leading-tight">
                 {currentPackage.name}
               </h2>
               <div className="flex justify-center mb-8">
-                <span className="block w-24 h-1 rounded-full bg-gradient-to-r from-emerald-400 via-emerald-200 to-blue-300"></span>
+                <span className="block w-16 h-1 rounded-full bg-gray-200"></span>
               </div>
-              <div className="text-4xl font-bold text-emerald-600 mb-8 text-center">
-                ETB {currentPackage.price}
+
+              <div className="flex flex-col items-center mb-8">
+                {isDiscountActive && (
+                  <span className="text-xl text-gray-400 line-through font-medium mb-1 translate-y-2">
+                    ETB {currentPackage.price}
+                  </span>
+                )}
+                <div className="text-6xl font-extrabold text-gray-900 tracking-tight text-center">
+                  <span className="text-2xl font-semibold text-gray-400 align-top mr-2 mt-4 inline-block">ETB</span>
+                  {displayPrice}
+                </div>
+                {isDiscountActive && (
+                  <div className="mt-4 bg-emerald-50 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-emerald-100">
+                    From January 1 to 31
+                  </div>
+                )}
               </div>
-              <p className="text-gray-600 text-lg mb-8 text-center">
+
+              <p className="text-gray-500 text-lg mb-10 text-center leading-relaxed">
                 {currentPackage.description}
               </p>
-              <div className="flex flex-wrap justify-center gap-4 mb-8">
-                <span className="bg-emerald-50 text-emerald-700 text-sm font-semibold px-4 py-2 rounded-full border border-emerald-100">
+
+              <div className="flex flex-wrap justify-center gap-3 mb-10">
+                <span className="bg-gray-100 text-gray-700 text-sm font-semibold px-5 py-2.5 rounded-full">
                   {currentPackage.ageGroup}
                 </span>
-                <span className="bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-2 rounded-full border border-blue-100">
+                <span className="bg-blue-50 text-blue-700 text-sm font-semibold px-5 py-2.5 rounded-full">
                   {currentPackage.duration}
                 </span>
-                <span className="bg-amber-50 text-amber-700 text-sm font-semibold px-4 py-2 rounded-full border border-amber-100">
+                <span className="bg-emerald-50 text-emerald-700 text-sm font-semibold px-5 py-2.5 rounded-full">
                   {currentPackage.tests}+ tests
                 </span>
               </div>
@@ -75,19 +106,23 @@ export default function PackageDetailPage({ params }) {
               {/* Discount Information Section */}
               {currentPackage.detailedBreakdown &&
                 currentPackage.detailedBreakdown.items && (
-                  <div className="border-t border-dashed border-emerald-200 pt-10 mt-10">
-                    <h3 className="text-2xl font-bold text-emerald-700 mb-6 flex items-center gap-2">
-                      <span className="text-emerald-500 text-2xl">💰</span>
+                  <div className="border-t border-gray-100 pt-10 mt-6">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                        <span className="text-xl">💰</span>
+                      </div>
                       Package Pricing
                     </h3>
-                    <div className="bg-emerald-50 rounded-xl p-6">
+                    <div className="bg-gray-50 rounded-2xl p-8 border border-gray-100">
                       {(() => {
                         const originalTotal =
                           currentPackage.detailedBreakdown.items
                             .filter((item) => item.unitPrice !== null)
                             .reduce((sum, item) => sum + item.unitPrice, 0);
-                        const packagePrice =
-                          currentPackage.detailedBreakdown.subtotal;
+
+                        const basePackagePrice = currentPackage.detailedBreakdown.subtotal;
+                        const packagePrice = isDiscountActive ? basePackagePrice * 0.5 : basePackagePrice;
+
                         const totalSavings = originalTotal - packagePrice;
                         const discountPercentage =
                           originalTotal > 0
@@ -96,46 +131,41 @@ export default function PackageDetailPage({ params }) {
 
                         return (
                           <div className="text-center">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                              <div>
-                                <span className="block text-sm text-gray-600 mb-2">
-                                  Individual Services Total
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                              <div className="text-left p-4 bg-white rounded-xl shadow-sm border border-gray-100">
+                                <span className="block text-sm font-semibold text-gray-500 mb-1 uppercase tracking-wider">
+                                  Individual Services
                                 </span>
-                                <span className="text-2xl font-bold text-gray-500 line-through">
+                                <span className="text-2xl font-bold text-gray-400 line-through">
                                   ETB {originalTotal.toLocaleString()}
                                 </span>
                               </div>
-                              <div>
-                                <span className="block text-sm text-gray-600 mb-2">
-                                  Package Price
+                              <div className="text-left p-4 bg-white rounded-xl shadow-sm border border-gray-100 ring-1 ring-emerald-500/20">
+                                <span className="block text-sm font-semibold text-emerald-600 mb-1 uppercase tracking-wider">
+                                  {isDiscountActive ? "January Special Price" : "Package Price"}
                                 </span>
-                                <span className="text-3xl font-bold text-emerald-600">
+                                <span className="text-3xl font-bold text-gray-900">
                                   ETB {packagePrice.toLocaleString()}
                                 </span>
                               </div>
                             </div>
 
-                            <div className="bg-red-100 rounded-lg p-4 border-l-4 border-red-400 shadow-sm mb-4">
-                              <div className="flex items-center justify-center gap-2">
-                                <span className="text-2xl">🎉</span>
-                                <div>
-                                  <p className="text-red-700 font-bold text-lg">
-                                    You Save {discountPercentage}%!
-                                  </p>
-                                  <p className="text-red-600 font-semibold">
-                                    Total Savings: ETB{" "}
-                                    {totalSavings.toLocaleString()}
-                                  </p>
-                                </div>
+                            <div className="bg-white rounded-xl p-6 border border-emerald-100 shadow-sm mb-6 flex items-center justify-center gap-4">
+                              <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-0">
+                                <span className="text-2xl">🎁</span>
+                              </div>
+                              <div className="text-left">
+                                <p className="text-gray-900 font-bold text-lg">
+                                  You Save <span className="text-emerald-600">{discountPercentage}%</span>
+                                </p>
+                                <p className="text-gray-500 font-medium">
+                                  Total Savings: ETB {totalSavings.toLocaleString()}
+                                </p>
                               </div>
                             </div>
 
-                            <div className="bg-white rounded-lg p-4 border-l-4 border-emerald-400 shadow-sm">
-                              <p className="text-gray-700 font-medium">
-                                ✨ This package includes all services listed in
-                                the inclusions at a significantly discounted
-                                rate
-                              </p>
+                            <div className="text-gray-500 text-sm italic">
+                              * This package includes all services listed in the inclusions.
                             </div>
                           </div>
                         );
