@@ -8,6 +8,8 @@ const Testimonials = () => {
   const carouselRef = useRef(null);
   const startX = useRef(0);
   const currentX = useRef(0);
+  const testimonialVideoRef = useRef(null);
+  const [generatedPoster, setGeneratedPoster] = useState(null);
 
   // Brand accent colors
   const colors = {
@@ -309,6 +311,50 @@ const Testimonials = () => {
     }
   }, [isDragging]);
 
+  // Capture the first frame of the testimonial video to use as a poster (avoid black thumbnail)
+  useEffect(() => {
+    const vid = testimonialVideoRef.current;
+    if (!vid) return;
+    let cancelled = false;
+
+    const handleSeeked = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = vid.videoWidth || 480;
+        canvas.height = vid.videoHeight || 640;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+        const data = canvas.toDataURL("image/jpeg");
+        if (!cancelled) setGeneratedPoster(data);
+        // rewind to start
+        try {
+          vid.currentTime = 0;
+          vid.pause();
+        } catch (e) {}
+      } catch (e) {}
+    };
+
+    const handleLoaded = () => {
+      try {
+        vid.crossOrigin = "anonymous";
+        const seekTime = Math.min(0.05, vid.duration || 0.05);
+        // seeking will trigger 'seeked' where we capture
+        vid.currentTime = seekTime;
+      } catch (e) {}
+    };
+
+    vid.addEventListener("loadedmetadata", handleLoaded);
+    vid.addEventListener("seeked", handleSeeked);
+    vid.addEventListener("canplay", handleLoaded);
+
+    return () => {
+      cancelled = true;
+      vid.removeEventListener("loadedmetadata", handleLoaded);
+      vid.removeEventListener("seeked", handleSeeked);
+      vid.removeEventListener("canplay", handleLoaded);
+    };
+  }, []);
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 md:py-24">
       {/* Soft background accents */}
@@ -320,10 +366,7 @@ const Testimonials = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight"
-            style={{ color: colors.navy }}
-          >
+          <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#0A3161] mb-3 md:mb-4">
             What Our Clients Say
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-gray-600">
@@ -332,6 +375,109 @@ const Testimonials = () => {
             compassionate healthcare.
           </p>
           <div className="mx-auto mt-6 h-1 w-28 rounded-full bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+        </div>
+
+        {/* Video testimonial — modern, responsive */}
+        <div className="mx-auto mt-10 max-w-5xl">
+          <div className="rounded-3xl overflow-hidden bg-white shadow-2xl">
+            <div className="grid gap-0 items-stretch md:grid-cols-2">
+              {/* Text Section */}
+              <div className="relative p-8 sm:p-10 md:p-12 flex items-center justify-center bg-gradient-to-br from-white via-gray-50 to-blue-50/30">
+                {/* Decorative accent */}
+                <div
+                  className="absolute top-0 left-0 w-20 h-20 opacity-10"
+                  style={{
+                    background: `radial-gradient(circle at top left, ${colors.blue}, transparent)`,
+                  }}
+                />
+                <div
+                  className="absolute bottom-0 right-0 w-24 h-24 opacity-10"
+                  style={{
+                    background: `radial-gradient(circle at bottom right, ${colors.gold}, transparent)`,
+                  }}
+                />
+
+                <div className="relative max-w-md">
+                  {/* Icon with gradient background */}
+                  <div
+                    className="inline-flex p-3 rounded-2xl mb-6"
+                    style={{
+                      background: `linear-gradient(135deg, ${colors.blue}15, ${colors.gold}15)`,
+                    }}
+                  >
+                    <svg
+                      className="w-7 h-7"
+                      style={{ color: colors.blue }}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M9 12h.01M15 12h.01M12 12h.01M21 12c0 4.418-4.03 8-9 8s-9-3.582-9-8 4.03-8 9-8 9 3.582 9 8z"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Text with color accents */}
+                  <p className="text-base sm:text-lg leading-relaxed text-gray-700">
+                    <span
+                      className="font-semibold"
+                      style={{ color: colors.navy }}
+                    >
+                      ⏱️ When it mattered most, help arrived on time.
+                    </span>{" "}
+                    In this heartfelt testimonial, our patient shares their
+                    experience with our rapid ambulance response and dedicated
+                    ICU care, where every second, every decision, and every act
+                    of compassion made a difference.{" "}
+                    <span
+                      className="font-medium"
+                      style={{ color: colors.green }}
+                    >
+                      At Washington Healthcare, we stand by our patients in
+                      their most critical moments.
+                    </span>{" "}
+                    When emergencies happen, trust the team that's ready 24/7.
+                  </p>
+
+                  {/* Subtle bottom accent line */}
+                  <div
+                    className="mt-6 h-1 w-16 rounded-full"
+                    style={{
+                      background: `linear-gradient(90deg, ${colors.blue}, ${colors.gold})`,
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Video Section */}
+              <div className="relative bg-gray-900 flex items-center justify-center p-6 sm:p-8 md:p-10">
+                <div className="relative rounded-xl overflow-hidden shadow-lg w-full">
+                  <div className="w-full aspect-video bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                    <video
+                      ref={testimonialVideoRef}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      crossOrigin="anonymous"
+                      controlsList="nodownload"
+                      poster={generatedPoster || undefined}
+                      className="h-full w-auto object-contain"
+                    >
+                      <source
+                        src="https://res.cloudinary.com/dsj6yxaqa/video/upload/v1767005667/testimonial_vid_jr02e1.mp4"
+                        type="video/mp4"
+                      />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Carousel */}
