@@ -1,4 +1,5 @@
 import packageData from "../package";
+import PatientForm from "@/components/PatientForm";
 import SecondNavBar from "@/components/SecondNavBar";
 import Link from "next/link";
 import Image from "next/image";
@@ -196,17 +197,20 @@ export default function PackageDetailPage({ params }) {
                   ))}
                 </ul>
               </div>
-              <div className="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+
+              {/* Patient Information Form Section */}
+              <div className="mt-12 pt-10 border-t border-gray-100">
+                <PatientForm />
+              </div>
+
+              <div className="mt-8 text-center">
                 <Link
                   href="/packages"
-                  className="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-colors shadow text-center"
+                  className="inline-flex items-center text-gray-500 hover:text-emerald-600 font-medium transition-colors"
                 >
-                  <span className="ml-2 text-2xl">👈</span>
-                  Back to Packages
+                  <span className="mr-2">←</span>
+                  Back to All Packages
                 </Link>
-                <button className="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors shadow text-center">
-                  Book Now
-                </button>
               </div>
             </div>
           </div>
@@ -275,7 +279,7 @@ export default function PackageDetailPage({ params }) {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 }
