@@ -97,6 +97,33 @@ const TESTIMONIALS = [
   },
 ];
 
+const VIDEO_TESTIMONIALS = [
+  {
+    id: "video-1",
+    src: "https://res.cloudinary.com/dsj6yxaqa/video/upload/v1767005667/testimonial_vid_jr02e1.mp4",
+    icon: "⏱️",
+    headline: "When it mattered most, help arrived on time.",
+    description:
+      "In this heartfelt testimonial, our patient shares their experience with our rapid ambulance response and dedicated ICU care, where every second, every decision, and every act of compassion made a difference.",
+    footer:
+      "At Washington Healthcare, we stand by our patients in their most critical moments. When emergencies happen, trust the team that's ready 24/7.",
+    primaryColor: COLORS.blue,
+    secondaryColor: COLORS.gold,
+  },
+  {
+    id: "video-2",
+    src: "https://res.cloudinary.com/dsj6yxaqa/video/upload/v1773310096/Testimonial_vuvoqu.mp4",
+    icon: "💙",
+    headline: "Care that goes beyond treatment.",
+    description:
+      "Hear directly from our patient about their journey with Washington Healthcare.",
+    footer:
+      "Our commitment to excellence means treating every patient like family. Your health, your story, our priority.",
+    primaryColor: COLORS.green,
+    secondaryColor: COLORS.navy,
+  },
+];
+
 const CAROUSEL_CONFIG = {
   autoplayInterval: 5000,
   transitionDuration: 600,
@@ -122,7 +149,7 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
         ? "none"
         : `transform ${config.transitionDuration}ms ease-out`;
     },
-    [config.transitionDuration]
+    [config.transitionDuration],
   );
 
   const handleLoopReset = useCallback(
@@ -133,7 +160,7 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
         setTimeout(() => resetTransition(false), 50);
       }, config.transitionDuration);
     },
-    [config.transitionDuration, resetTransition]
+    [config.transitionDuration, resetTransition],
   );
 
   const scrollToNext = useCallback(() => {
@@ -160,7 +187,7 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
       setActiveIndex(index + config.cloneCount);
       setTimeout(() => setPaused(false), 1000);
     },
-    [config.cloneCount]
+    [config.cloneCount],
   );
 
   const getActualIndex = useCallback(() => {
@@ -177,7 +204,7 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
       dragRef.current = { startX: clientX, currentX: clientX };
       resetTransition(true);
     },
-    [resetTransition]
+    [resetTransition],
   );
 
   const handleDragMove = useCallback(
@@ -185,7 +212,7 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
       if (!isDragging) return;
       dragRef.current.currentX = clientX;
     },
-    [isDragging]
+    [isDragging],
   );
 
   const handleDragEnd = useCallback(() => {
@@ -248,56 +275,102 @@ const useCarousel = (itemCount, config = CAROUSEL_CONFIG) => {
     handleDragStart,
     handleDragMove,
     handleDragEnd,
+    scrollToNext,
+    scrollToPrev,
   };
 };
 
-const useVideoAutoResume = (videoRef, threshold = 0.3) => {
-  const wasPlayingRef = useRef(false);
+// Simple slider hook for video testimonials (no infinite loop)
+const useVideoSlider = (itemCount) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  const goToSlide = useCallback(
+    (index) => {
+      if (isAnimating || index === activeIndex) return;
+      setIsAnimating(true);
+      setActiveIndex(index);
+      setTimeout(() => setIsAnimating(false), 500);
+    },
+    [activeIndex, isAnimating],
+  );
+
+  const goToNext = useCallback(() => {
+    const nextIndex = (activeIndex + 1) % itemCount;
+    goToSlide(nextIndex);
+  }, [activeIndex, itemCount, goToSlide]);
+
+  const goToPrev = useCallback(() => {
+    const prevIndex = (activeIndex - 1 + itemCount) % itemCount;
+    goToSlide(prevIndex);
+  }, [activeIndex, itemCount, goToSlide]);
+
+  return {
+    activeIndex,
+    goToSlide,
+    goToNext,
+    goToPrev,
+    isAnimating,
+  };
+};
+
+const useVideoAutoResume = (videoRefs, activeIndex, threshold = 0.3) => {
+  const wasPlayingRef = useRef({});
 
   useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid || typeof IntersectionObserver === "undefined") return;
+    if (!videoRefs || typeof IntersectionObserver === "undefined") return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) {
-            if (!vid.paused) {
-              wasPlayingRef.current = true;
-              vid.pause();
+    const observers = [];
+
+    videoRefs.forEach((ref, index) => {
+      const vid = ref.current;
+      if (!vid) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              if (!vid.paused) {
+                wasPlayingRef.current[index] = true;
+                vid.pause();
+              }
+            } else if (wasPlayingRef.current[index] && index === activeIndex) {
+              vid.play().catch(() => {
+                wasPlayingRef.current[index] = false;
+              });
             }
-          } else if (wasPlayingRef.current) {
-            vid.play().catch(() => {
-              wasPlayingRef.current = false;
-            });
-          }
-        });
-      },
-      { threshold }
-    );
+          });
+        },
+        { threshold },
+      );
 
-    const handleEnded = () => {
-      wasPlayingRef.current = false;
-    };
+      const handleEnded = () => {
+        wasPlayingRef.current[index] = false;
+      };
 
-    const handlePause = () => {
-      if (vid.currentTime > 0 && !vid.ended) {
-        const rect = vid.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-        if (isVisible) wasPlayingRef.current = false;
-      }
-    };
+      const handlePause = () => {
+        if (vid.currentTime > 0 && !vid.ended) {
+          const rect = vid.getBoundingClientRect();
+          const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+          if (isVisible) wasPlayingRef.current[index] = false;
+        }
+      };
 
-    vid.addEventListener("ended", handleEnded);
-    vid.addEventListener("pause", handlePause);
-    observer.observe(vid);
+      vid.addEventListener("ended", handleEnded);
+      vid.addEventListener("pause", handlePause);
+      observer.observe(vid);
+
+      observers.push({ observer, vid, handleEnded, handlePause });
+    });
 
     return () => {
-      vid.removeEventListener("ended", handleEnded);
-      vid.removeEventListener("pause", handlePause);
-      observer.disconnect();
+      observers.forEach(({ observer, vid, handleEnded, handlePause }) => {
+        vid.removeEventListener("ended", handleEnded);
+        vid.removeEventListener("pause", handlePause);
+        observer.disconnect();
+      });
     };
-  }, [videoRef, threshold]);
+  }, [videoRefs, activeIndex, threshold]);
 };
 
 // ============================================
@@ -377,7 +450,7 @@ const AccentLine = ({ colors: lineColors }) => (
     className="absolute top-0 left-0 right-0 h-[3px]"
     style={{
       background: `linear-gradient(90deg, transparent, ${lineColors.join(
-        ", "
+        ", ",
       )}, transparent)`,
     }}
   />
@@ -397,7 +470,7 @@ const DecorativeGradient = ({ position, color }) => {
       style={{
         background: `radial-gradient(circle at ${position.replace(
           "-",
-          " "
+          " ",
         )}, ${color}, transparent)`,
       }}
     />
@@ -428,99 +501,262 @@ const VideoIcon = ({ color }) => (
   </div>
 );
 
-const VideoTestimonialCard = ({ videoRef }) => (
-  <div className="group relative">
-    <GlowBackground color={COLORS.blue} scale="scale-105" />
-    <GradientBorder
-      colors={[`${COLORS.blue}55`, `${COLORS.gold}40`, "rgba(255,255,255,0.6)"]}
+const SliderArrowButton = ({ direction, onClick, color }) => (
+  <button
+    onClick={onClick}
+    className="absolute top-1/2 -translate-y-1/2 z-20 p-2 sm:p-3 rounded-full bg-white/90 shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-xl group"
+    style={{
+      [direction === "left" ? "left" : "right"]: "-12px",
+      border: `2px solid ${color}30`,
+    }}
+    aria-label={direction === "left" ? "Previous video" : "Next video"}
+  >
+    <svg
+      className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-300"
+      style={{ color }}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
     >
-      <div className="relative rounded-3xl bg-white/90 backdrop-blur-md overflow-hidden">
-        <AccentLine colors={[COLORS.blue, COLORS.gold]} />
+      {direction === "left" ? (
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M15.75 19.5L8.25 12l7.5-7.5"
+        />
+      ) : (
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M8.25 4.5l7.5 7.5-7.5 7.5"
+        />
+      )}
+    </svg>
+  </button>
+);
 
-        <div className="grid gap-0 items-stretch md:grid-cols-2">
-          {/* Text Section */}
-          <div className="relative p-6 sm:p-8 md:p-10 flex items-center justify-center">
-            <DecorativeGradient position="top-left" color={COLORS.blue} />
-            <DecorativeGradient position="bottom-right" color={COLORS.gold} />
+const VideoSliderDots = ({ items, activeIndex, onDotClick }) => (
+  <div className="flex items-center justify-center gap-3 mt-6">
+    {items.map((item, idx) => {
+      const isActive = activeIndex === idx;
+      return (
+        <button
+          key={item.id}
+          onClick={() => onDotClick(idx)}
+          className="group relative inline-flex items-center justify-center p-1"
+          aria-label={`Go to video testimonial ${idx + 1}`}
+        >
+          <span
+            className={`h-2.5 rounded-full transition-all duration-300 ${
+              isActive ? "w-8" : "w-2.5 opacity-50 hover:opacity-75"
+            }`}
+            style={{
+              backgroundColor: isActive ? item.primaryColor : "#d1d5db",
+            }}
+          />
+        </button>
+      );
+    })}
+  </div>
+);
 
-            <div className="relative max-w-md">
-              <VideoIcon color={COLORS.blue} />
+const VideoTestimonialCard = ({ videoRef, testimonial, isActive }) => {
+  const {
+    src,
+    icon,
+    headline,
+    description,
+    footer,
+    primaryColor,
+    secondaryColor,
+  } = testimonial;
 
-              <blockquote className="mb-6">
-                <p className="text-base sm:text-lg leading-relaxed text-gray-700 italic">
-                  <span
-                    className="font-semibold not-italic"
-                    style={{ color: COLORS.navy }}
-                  >
-                    ⏱️ When it mattered most, help arrived on time.
-                  </span>{" "}
-                  In this heartfelt testimonial, our patient shares their
-                  experience with our rapid ambulance response and dedicated ICU
-                  care, where every second, every decision, and every act of
-                  compassion made a difference.
-                </p>
-              </blockquote>
+  return (
+    <div
+      className={`group relative transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+    >
+      <GlowBackground color={primaryColor} scale="scale-105" />
+      <GradientBorder
+        colors={[
+          `${primaryColor}55`,
+          `${secondaryColor}40`,
+          "rgba(255,255,255,0.6)",
+        ]}
+      >
+        <div className="relative rounded-3xl bg-white/90 backdrop-blur-md overflow-hidden">
+          <AccentLine colors={[primaryColor, secondaryColor]} />
 
-              <p
-                className="text-sm sm:text-base font-medium"
-                style={{ color: COLORS.green }}
-              >
-                At Washington Healthcare, we stand by our patients in their most
-                critical moments. When emergencies happen, trust the team that's
-                ready 24/7.
-              </p>
-
-              <div
-                className="mt-6 h-1 w-16 rounded-full"
-                style={{
-                  background: `linear-gradient(90deg, ${COLORS.blue}, ${COLORS.gold})`,
-                }}
+          <div className="grid gap-0 items-stretch md:grid-cols-2">
+            {/* Text Section */}
+            <div className="relative p-6 sm:p-8 md:p-10 flex items-center justify-center">
+              <DecorativeGradient position="top-left" color={primaryColor} />
+              <DecorativeGradient
+                position="bottom-right"
+                color={secondaryColor}
               />
+
+              <div className="relative max-w-md">
+                <VideoIcon color={primaryColor} />
+
+                <blockquote className="mb-6">
+                  <p className="text-base sm:text-lg leading-relaxed text-gray-700 italic">
+                    <span
+                      className="font-semibold not-italic"
+                      style={{ color: COLORS.navy }}
+                    >
+                      {icon} {headline}
+                    </span>{" "}
+                    {description}
+                  </p>
+                </blockquote>
+
+                <p
+                  className="text-sm sm:text-base font-medium"
+                  style={{ color: COLORS.green }}
+                >
+                  {footer}
+                </p>
+
+                <div
+                  className="mt-6 h-1 w-16 rounded-full"
+                  style={{
+                    background: `linear-gradient(90deg, ${primaryColor}, ${secondaryColor})`,
+                  }}
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Video Section */}
-          <div className="relative p-4 sm:p-6 md:p-8 flex items-center justify-center bg-gradient-to-br from-transparent via-gray-50/50 to-blue-50/30">
-            <DecorativeGradient position="top-right" color={COLORS.navy} />
-            <DecorativeGradient position="bottom-left" color={COLORS.gold} />
+            {/* Video Section */}
+            <div className="relative p-4 sm:p-6 md:p-8 flex items-center justify-center bg-gradient-to-br from-transparent via-gray-50/50 to-blue-50/30">
+              <DecorativeGradient position="top-right" color={COLORS.navy} />
+              <DecorativeGradient
+                position="bottom-left"
+                color={secondaryColor}
+              />
 
-            <div className="relative w-full">
-              <div
-                className="relative rounded-2xl p-[1px] shadow-lg overflow-hidden"
-                style={{
-                  background: `linear-gradient(135deg, ${COLORS.gold}40, ${COLORS.blue}30, rgba(255,255,255,0.4))`,
-                }}
-              >
-                <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-gray-900 to-slate-800">
-                  <div
-                    className="absolute inset-0 opacity-20 pointer-events-none"
-                    style={{
-                      background: `radial-gradient(circle at center, ${COLORS.gold}40, transparent 70%)`,
-                    }}
-                  />
-                  <video
-                    ref={videoRef}
-                    controls
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="h-full w-full object-contain relative z-10"
-                  >
-                    <source
-                      src="https://res.cloudinary.com/dsj6yxaqa/video/upload/v1767005667/testimonial_vid_jr02e1.mp4"
-                      type="video/mp4"
+              <div className="relative w-full">
+                <div
+                  className="relative rounded-2xl p-[1px] shadow-lg overflow-hidden"
+                  style={{
+                    background: `linear-gradient(135deg, ${secondaryColor}40, ${primaryColor}30, rgba(255,255,255,0.4))`,
+                  }}
+                >
+                  <div className="relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-gray-900 to-slate-800">
+                    <div
+                      className="absolute inset-0 opacity-20 pointer-events-none"
+                      style={{
+                        background: `radial-gradient(circle at center, ${secondaryColor}40, transparent 70%)`,
+                      }}
                     />
-                    Your browser does not support the video tag.
-                  </video>
+                    <video
+                      ref={videoRef}
+                      controls
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-contain relative z-10"
+                    >
+                      <source src={src} type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </GradientBorder>
+    </div>
+  );
+};
+
+const VideoTestimonialSlider = ({ videoRefs }) => {
+  const { activeIndex, goToSlide, goToNext, goToPrev } = useVideoSlider(
+    VIDEO_TESTIMONIALS.length,
+  );
+
+  // Pause videos when switching slides
+  useEffect(() => {
+    videoRefs.forEach((ref, index) => {
+      if (ref.current && index !== activeIndex) {
+        ref.current.pause();
+      }
+    });
+  }, [activeIndex, videoRefs]);
+
+  useVideoAutoResume(videoRefs, activeIndex);
+
+  const currentColor =
+    VIDEO_TESTIMONIALS[activeIndex]?.primaryColor || COLORS.blue;
+
+  return (
+    <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
+      {/* Slider Container */}
+      <div className="relative">
+        {/* Arrow Buttons */}
+        <SliderArrowButton
+          direction="left"
+          onClick={goToPrev}
+          color={currentColor}
+        />
+        <SliderArrowButton
+          direction="right"
+          onClick={goToNext}
+          color={currentColor}
+        />
+
+        {/* Slides */}
+        <div className="relative overflow-hidden">
+          <div className="relative">
+            {VIDEO_TESTIMONIALS.map((testimonial, index) => (
+              <div
+                key={testimonial.id}
+                className={`transition-all duration-500 ease-out ${
+                  index === activeIndex
+                    ? "relative opacity-100 translate-x-0"
+                    : "absolute inset-0 opacity-0 pointer-events-none"
+                } ${
+                  index < activeIndex
+                    ? "-translate-x-full"
+                    : index > activeIndex
+                      ? "translate-x-full"
+                      : ""
+                }`}
+              >
+                <VideoTestimonialCard
+                  videoRef={videoRefs[index]}
+                  testimonial={testimonial}
+                  isActive={index === activeIndex}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </GradientBorder>
-  </div>
-);
+
+      {/* Dots Navigation */}
+      <VideoSliderDots
+        items={VIDEO_TESTIMONIALS}
+        activeIndex={activeIndex}
+        onDotClick={goToSlide}
+      />
+
+      {/* Slide Counter */}
+      <div className="flex justify-center mt-3">
+        <span
+          className="text-sm font-medium px-3 py-1 rounded-full"
+          style={{
+            backgroundColor: `${currentColor}10`,
+            color: currentColor,
+          }}
+        >
+          {activeIndex + 1} / {VIDEO_TESTIMONIALS.length}
+        </span>
+      </div>
+    </div>
+  );
+};
 
 const TestimonialCard = ({ testimonial }) => {
   const { name, avatar, quote, rating, color } = testimonial;
@@ -646,7 +882,9 @@ const BackgroundDecor = () => (
 // Main Component
 // ============================================
 const Testimonials = () => {
-  const videoRef = useRef(null);
+  const videoRef1 = useRef(null);
+  const videoRef2 = useRef(null);
+  const videoRefs = [videoRef1, videoRef2];
 
   // Create extended testimonials for infinite loop
   const extendedTestimonials = [
@@ -668,8 +906,6 @@ const Testimonials = () => {
     handleDragEnd,
   } = useCarousel(TESTIMONIALS.length);
 
-  useVideoAutoResume(videoRef);
-
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white py-16 sm:py-20 md:py-24">
       <BackgroundDecor />
@@ -680,12 +916,12 @@ const Testimonials = () => {
           description="Testimonials collected from across our community share honest perspectives on what it feels like to receive dedicated, compassionate healthcare."
         />
 
-        {/* Video Testimonial */}
-        <div className="mx-auto mt-10 max-w-5xl">
-          <VideoTestimonialCard videoRef={videoRef} />
+        {/* Video Testimonials Slider */}
+        <div className="mt-10">
+          <VideoTestimonialSlider videoRefs={videoRefs} />
         </div>
 
-        {/* Carousel */}
+        {/* Text Testimonials Carousel */}
         <div className="relative mx-auto mt-12 max-w-md sm:max-w-lg md:max-w-2xl lg:max-w-3xl">
           <div
             className="overflow-hidden select-none cursor-grab active:cursor-grabbing"
