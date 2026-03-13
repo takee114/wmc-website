@@ -18,63 +18,64 @@ export async function GET(request) {
       specialty: doctor.specialityTitle || doctor.doctorDepartment,
       department: doctor.doctorDepartment,
       experience: doctor.doctorExperience || null,
+      price: doctor.price || "0",
       photo: `https://appointment.whethiopia.com/images/${doctor.id}.png`,
       schedule: {
         monday:
           doctor.monday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeMonday,
-                endTime: doctor.availableEndTimeMonday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeMonday,
+              endTime: doctor.availableEndTimeMonday,
+            }
             : { available: false },
         tuesday:
           doctor.tuesday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeTuesday,
-                endTime: doctor.availableEndTimeTuesday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeTuesday,
+              endTime: doctor.availableEndTimeTuesday,
+            }
             : { available: false },
         wednesday:
           doctor.wednesday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeWednesday,
-                endTime: doctor.availableEndTimeWednesday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeWednesday,
+              endTime: doctor.availableEndTimeWednesday,
+            }
             : { available: false },
         thursday:
           doctor.thursday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeThursday,
-                endTime: doctor.availableEndTimeThursday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeThursday,
+              endTime: doctor.availableEndTimeThursday,
+            }
             : { available: false },
         friday:
           doctor.friday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeFriday,
-                endTime: doctor.availableEndTimeFriday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeFriday,
+              endTime: doctor.availableEndTimeFriday,
+            }
             : { available: false },
         saturday:
           doctor.saturday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeSaturday,
-                endTime: doctor.availableEndTimeSaturday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeSaturday,
+              endTime: doctor.availableEndTimeSaturday,
+            }
             : { available: false },
         sunday:
           doctor.sunday === "1"
             ? {
-                available: true,
-                startTime: doctor.availableStartTimeSunday,
-                endTime: doctor.availableEndTimeSunday,
-              }
+              available: true,
+              startTime: doctor.availableStartTimeSunday,
+              endTime: doctor.availableEndTimeSunday,
+            }
             : { available: false },
       },
     }));

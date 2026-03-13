@@ -1,11 +1,40 @@
 "use client";
 import SecondNavBar from "@/components/SecondNavBar";
 import React from "react";
+import Image from "next/image";
 
 function MainComponent() {
   const [selectedCategory, setSelectedCategory] = React.useState("all");
   const [searchTerm, setSearchTerm] = React.useState("");
   const [sortBy, setSortBy] = React.useState("date");
+  const [expandedActivities, setExpandedActivities] = React.useState({});
+  const [imageIndexes, setImageIndexes] = React.useState({});
+
+  const getImageForActivity = (activity) => {
+    if (Array.isArray(activity.images) && activity.images.length) {
+      const idx = imageIndexes[activity.id] ?? 0;
+      return activity.images[idx];
+    }
+    return activity.image;
+  };
+
+  const nextImage = (activity) => {
+    if (!Array.isArray(activity.images) || activity.images.length <= 1) return;
+    setImageIndexes((prev) => {
+      const cur = prev[activity.id] ?? 0;
+      const next = (cur + 1) % activity.images.length;
+      return { ...prev, [activity.id]: next };
+    });
+  };
+
+  const prevImage = (activity) => {
+    if (!Array.isArray(activity.images) || activity.images.length <= 1) return;
+    setImageIndexes((prev) => {
+      const cur = prev[activity.id] ?? 0;
+      const next = (cur - 1 + activity.images.length) % activity.images.length;
+      return { ...prev, [activity.id]: next };
+    });
+  };
 
 
   const activities = [
@@ -72,7 +101,7 @@ function MainComponent() {
     {
       id: 4,
       title:
-        "Washington Healthcare Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
+        "We are Honored for 10-Day Medical Outreach at Eka Kotebe General Hospital",
       category: "community",
       date: "Aug 2025",
       dateSort: "2025-08",
@@ -94,6 +123,32 @@ function MainComponent() {
       duration: "10 day",
       budget: "$30,000",
       partners: ["Eka Kotebe General Hospital"],
+    },
+    {
+      id: 5,
+      title:
+        "Inspiring the Next Generation of Medical Leaders",
+      category: "education",
+      date: "October 2025",
+      dateSort: "2025-10",
+      images: ["/assets/csr/outoftheashes_visit.webp", "/assets/csr/outoftheashes_visit2.webp", "/assets/csr/outoftheashes_visit1.webp"],
+      description: `Washington Healthcare was delighted to welcome the bright students of Out of the Ashes Foundation at our Bullbula MCH & Surgical Center and Rwanda Multispecialty Branch. The visit was part of the organization’s mission to inspire young minds who demonstrate academic excellence and aspire to make a difference in their communities.
+
+During their time with us, the students were introduced to the wide spectrum of healthcare services we provide. They observed key areas such as laboratory diagnostics, radiology, and specialized medical care, and also had the opportunity to engage directly with our doctors. The sessions allowed the students to ask thoughtful questions, gain valuable insights, and experience firsthand how different healthcare services come together to support patient care.
+
+As Out of the Ashes motivates each student with the character, commitment, and capacity to one day lift their communities out of the ashes, we were proud to contribute to this vision by offering meaningful exposure to the world of medicine.
+
+Washington Healthcare remains committed to supporting initiatives that encourage the next generation of healthcare leaders. We look forward to welcoming more young achievers and continuing to inspire brilliant minds, big dreams, and the future of medicine.`,
+      impact: {
+        metric: "30+ Students",
+        detail: "Exposure to clinical departments and interaction with doctors",
+        number: 30,
+      },
+      tags: ["Education", "Student Visit", "Healthcare Exposure"],
+      location: "Bulbula MCH & Surgical Center; Rwanda Multispecialty Branch",
+      duration: "1 day",
+      budget: "$1,000",
+      partners: ["Out of the Ashes Foundation"],
     },
   ];
 
@@ -228,18 +283,26 @@ function MainComponent() {
       {/* Activities Grid */}
       <main className="max-w-6xl mx-auto px-4 py-8 sm:px-6 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredAndSortedActivities.map((activity, index) => (
+          {filteredAndSortedActivities.map((activity, index) => {
+            const primaryImage = getImageForActivity(activity);
+            const isExpanded = !!expandedActivities[activity.id];
+
+            return (
             <div
               key={activity.id}
               className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Image */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={activity.image}
+              <div className="relative overflow-hidden h-40 sm:h-48">
+                <Image
+                  src={primaryImage}
                   alt={activity.title}
-                  className="w-full h-40 sm:h-48 object-cover transition-transform duration-300 hover:scale-110"
+                  fill
+                  style={{ objectFit: "cover" }}
+                  className="transition-transform duration-300 hover:scale-110"
+                  quality={80}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                 <div
@@ -259,6 +322,50 @@ function MainComponent() {
                     style={{ color: getCategoryColor(activity.category) }}
                   ></i>
                 </div>
+
+                {Array.isArray(activity.images) && activity.images.length > 1 && (
+                  <>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        prevImage(activity);
+                      }}
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1.5 shadow-md"
+                      aria-label="Previous image"
+                    >
+                      <i className="fas fa-chevron-left text-sm text-gray-700"></i>
+                    </button>
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        nextImage(activity);
+                      }}
+                      className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 rounded-full p-1.5 shadow-md"
+                      aria-label="Next image"
+                    >
+                      <i className="fas fa-chevron-right text-sm text-gray-700"></i>
+                    </button>
+
+                    <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 flex gap-2">
+                      {activity.images.map((_, i) => (
+                        <button
+                          key={i}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setImageIndexes((p) => ({ ...p, [activity.id]: i }));
+                          }}
+                          className={`w-2.5 h-2.5 rounded-full ${
+                            (imageIndexes[activity.id] ?? 0) === i
+                              ? "bg-white"
+                              : "bg-white/60"
+                          }`}
+                          aria-label={`Go to image ${i + 1}`}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Content */}
@@ -266,9 +373,19 @@ function MainComponent() {
                 <h3 className="text-lg sm:text-xl font-bold text-[#0A3161] mb-2 line-clamp-2">
                   {activity.title}
                 </h3>
-                <p className="text-gray-600 mb-3 text-sm leading-relaxed line-clamp-3">
+                <p className={`text-gray-600 mb-3 text-sm leading-relaxed ${isExpanded ? "" : "line-clamp-3"}`}>
                   {activity.description}
                 </p>
+                {activity.description && activity.description.length > 220 && (
+                  <button
+                    onClick={() =>
+                      setExpandedActivities((p) => ({ ...p, [activity.id]: !p[activity.id] }))
+                    }
+                    className="text-sm text-[#1362A1] font-semibold"
+                  >
+                    {isExpanded ? "Show less" : "Read more"}
+                  </button>
+                )}
 
                 {/* Impact Section */}
                 <div
@@ -341,7 +458,7 @@ function MainComponent() {
                 </div>
               </div>
             </div>
-          ))}
+          )})}
         </div>
       </main>
     </div>
