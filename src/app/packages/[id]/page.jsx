@@ -33,7 +33,7 @@ export default function PackageDetailPage({ params }) {
   const isDiscountActive = true;
 
   const originalPackagePrice = parseFloat(currentPackage.price.replace(/,/g, ""));
-  const displayPriceValue = isDiscountActive ? originalPackagePrice * 0.5 : originalPackagePrice;
+  const displayPriceValue = isDiscountActive ? originalPackagePrice * 0.7 : originalPackagePrice;
   const displayPrice = displayPriceValue.toLocaleString();
 
   return (
@@ -59,7 +59,7 @@ export default function PackageDetailPage({ params }) {
                   <div className="absolute top-6 right-6 z-10">
                     <div className="bg-white/95 backdrop-blur-md px-5 py-2 rounded-full shadow-lg ring-1 ring-black/5 flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                      <span className="text-gray-900 font-bold text-base">50% OFF</span>
+                      <span className="text-gray-900 font-bold text-base">30% OFF</span>
                     </div>
                   </div>
                 )}
@@ -83,7 +83,7 @@ export default function PackageDetailPage({ params }) {
                 </div>
                 {isDiscountActive && (
                   <div className="mt-4 bg-emerald-50 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-semibold border border-emerald-100">
-                    From January 1 to 31
+                    From April 13 to 27
                   </div>
                 )}
               </div>
@@ -122,7 +122,7 @@ export default function PackageDetailPage({ params }) {
                             .reduce((sum, item) => sum + item.unitPrice, 0);
 
                         const basePackagePrice = currentPackage.detailedBreakdown.subtotal;
-                        const packagePrice = isDiscountActive ? basePackagePrice * 0.5 : basePackagePrice;
+                        const packagePrice = isDiscountActive ? basePackagePrice * 0.7 : basePackagePrice;
 
                         const totalSavings = originalTotal - packagePrice;
                         const discountPercentage =
@@ -143,7 +143,7 @@ export default function PackageDetailPage({ params }) {
                               </div>
                               <div className="text-left p-4 bg-white rounded-xl shadow-sm border border-gray-100 ring-1 ring-emerald-500/20">
                                 <span className="block text-sm font-semibold text-emerald-600 mb-1 uppercase tracking-wider">
-                                  {isDiscountActive ? "January Special Price" : "Package Price"}
+                                  {isDiscountActive ? "April Special Price" : "Package Price"}
                                 </span>
                                 <span className="text-3xl font-bold text-gray-900">
                                   ETB {packagePrice.toLocaleString()}

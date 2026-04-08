@@ -9,7 +9,7 @@ export default function PackagesPage() {
   // Convert packages object to array with id
   const packageList = Object.entries(packages).map(([id, pkg]) => {
     const originalPrice = parseFloat(pkg.price.replace(/,/g, ""));
-    const displayPrice = isDiscountActive ? originalPrice * 0.5 : originalPrice;
+    const displayPrice = isDiscountActive ? originalPrice * 0.7 : originalPrice;
     return {
       ...pkg,
       id,
@@ -40,10 +40,10 @@ export default function PackagesPage() {
                   Limited Time Offer
                 </span>
                 <div className="text-gray-900 font-serif font-bold text-3xl mb-1">
-                  From January 1 to 31
+                  From April 13 to 27
                 </div>
                 <div className="text-emerald-600 font-extrabold text-4xl mb-2 drop-shadow-sm">
-                  50% OFF
+                  30% OFF
                 </div>
                 <div className="text-gray-500 font-medium tracking-wide text-sm uppercase">
                   Starting at ETB {minPrice.toLocaleString()}
@@ -70,7 +70,7 @@ export default function PackagesPage() {
                     <div className="absolute top-4 right-4 z-10">
                       <div className="bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full shadow-lg ring-1 ring-black/5 flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span className="text-gray-900 font-bold text-sm tracking-wide">50% OFF</span>
+                        <span className="text-gray-900 font-bold text-sm tracking-wide">30% OFF</span>
                       </div>
                     </div>
                   )}
