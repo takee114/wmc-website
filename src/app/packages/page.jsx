@@ -40,7 +40,7 @@ export default function PackagesPage() {
                   Limited Time Offer
                 </span>
                 <div className="text-gray-900 font-serif font-bold text-3xl mb-1">
-                  From April 13 to 27
+                  Starting From April 13 to 27
                 </div>
                 <div className="text-emerald-600 font-extrabold text-4xl mb-2 drop-shadow-sm">
                   30% OFF
