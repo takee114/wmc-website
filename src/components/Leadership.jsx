@@ -48,7 +48,7 @@ const Leadership = () => {
     {
       id: 6,
       name: "Alodia Zeru",
-      title: "Director, Buisness Development & Partnerships",
+      title: "Director, Business Development & Partnerships",
       subtitle: "",
       image: "/assets/leadership/alodia.webp",
       level: 2,
@@ -61,6 +61,14 @@ const Leadership = () => {
       image: "/assets/leadership/biruk.webp",
       level: 2,
     },
+    {
+      id: 8,
+      name: "Fekadu Tamirate",
+      title: "Director of People and Culture",
+      subtitle: "",
+      image: "/assets/leadership/fekadu.webp",
+      level: 2,
+    },
   ];
 
   useEffect(() => {
@@ -70,7 +78,7 @@ const Leadership = () => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (sectionRef.current) {
@@ -81,27 +89,22 @@ const Leadership = () => {
   }, []);
 
   const LeaderCard = ({ leader, index }) => {
-    // Size based on level
     const getImageSize = () => {
       if (leader.level === 0) {
-        // Board leader - largest
         return "w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 lg:w-40 lg:h-40";
       } else {
-        // Both executives and department heads - same size
         return "w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-30 lg:h-30";
       }
     };
 
     const getTextSize = () => {
       if (leader.level === 0) {
-        // Board leader - largest text
         return {
           name: "text-lg sm:text-xl md:text-2xl lg:text-2xl font-bold",
           title:
             "text-sm sm:text-base md:text-lg max-w-[180px] sm:max-w-[200px] md:max-w-[220px]",
         };
       } else {
-        // Both executive level and department heads - same text size
         return {
           name: "text-sm sm:text-base md:text-lg font-semibold",
           title:
@@ -121,7 +124,6 @@ const Leadership = () => {
           transition: `all 0.6s ease-out ${index * 0.1}s`,
         }}
       >
-        {/* Profile Picture */}
         <div className="relative mb-2 md:mb-3">
           <div
             className={`relative rounded-full overflow-hidden shadow-lg transition-all duration-300 group-hover:shadow-xl group-hover:scale-105 ring-2 md:ring-4 ring-[#0A3161]/20 ${getImageSize()}`}
@@ -132,21 +134,19 @@ const Leadership = () => {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               onError={(e) => {
                 e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                  leader.name
+                  leader.name,
                 )}&size=150&background=0A3161&color=fff&bold=true`;
               }}
             />
           </div>
         </div>
 
-        {/* Name */}
         <h3
           className={`mb-1 text-[#0A3161] transition-colors duration-300 px-1 ${textSizes.name}`}
         >
           {leader.name}
         </h3>
 
-        {/* Title */}
         <p
           className={`text-[#0A3161] leading-tight opacity-80 px-1 ${textSizes.title}`}
         >
@@ -156,7 +156,6 @@ const Leadership = () => {
     );
   };
 
-  // Organize leaders by level
   const boardLeader = leaders.filter((l) => l.level === 0);
   const executiveLeaders = leaders.filter((l) => l.level === 1);
   const departmentHeads = leaders.filter((l) => l.level === 2);
@@ -167,7 +166,6 @@ const Leadership = () => {
       className="py-6 sm:py-8 md:py-12 bg-white min-h-screen flex flex-col justify-center"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center mb-8 sm:mb-10 md:mb-12">
           <div
             style={{
@@ -187,9 +185,8 @@ const Leadership = () => {
           </div>
         </div>
 
-        {/* Leadership Structure - Grid-based for consistency on all devices */}
         <div className="flex flex-col items-center space-y-10 sm:space-y-12 md:space-y-16">
-          {/* Level 0 - Board Leader */}
+          {/* Level 0 */}
           <div className="w-full">
             <div className="flex justify-center">
               {boardLeader.map((leader, index) => (
@@ -198,7 +195,7 @@ const Leadership = () => {
             </div>
           </div>
 
-          {/* Level 1 - Executive Leaders */}
+          {/* Level 1 */}
           <div className="w-full">
             <div className="grid grid-cols-3 gap-10 sm:gap-16 md:gap-20 lg:gap-24 justify-items-center max-w-[400px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] mx-auto">
               {executiveLeaders.map((leader, index) => (
@@ -207,9 +204,9 @@ const Leadership = () => {
             </div>
           </div>
 
-          {/* Level 2 - Department Heads - Using identical structure as Level 1 */}
+          {/* Level 2 */}
           <div className="w-full">
-            <div className="grid grid-cols-3 gap-10 sm:gap-16 md:gap-20 lg:gap-24 justify-items-center max-w-[400px] sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 sm:gap-16 md:gap-12 lg:gap-16 justify-items-center max-w-[800px] mx-auto">
               {departmentHeads.map((leader, index) => (
                 <LeaderCard key={leader.id} leader={leader} index={index + 4} />
               ))}
