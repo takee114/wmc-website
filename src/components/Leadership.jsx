@@ -55,20 +55,19 @@ const Leadership = () => {
     },
     {
       id: 7,
-      name: "Biruk Nikodimos",
-      title: "Director, ICT & Digital Health",
-      subtitle: "",
-      image: "/assets/leadership/biruk.webp",
-      level: 2,
-    },
-    {
-      id: 8,
       name: "Fekadu Tamirate",
       title: "Director of People and Culture",
       subtitle: "",
       image: "/assets/leadership/fekadu.webp",
       level: 2,
-    },
+    },   /* {
+      id: 7,
+      name: "Biruk Nikodimos",
+      title: "Director, ICT & Digital Health",
+      subtitle: "",
+      image: "/assets/leadership/biruk.webp",
+      level: 2,
+    },*
   ];
 
   useEffect(() => {
