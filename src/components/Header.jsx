@@ -171,6 +171,16 @@ const handleCloseMenu = useCallback(() => {
               <span>CSR</span>
             </Link>
 
+            <a
+              href="https://career.whcethiopia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-150 hover:scale-105 shadow-lg flex items-center space-x-2"
+            >
+              <i className="fas fa-briefcase text-tertiary" />
+              <span>Careers</span>
+            </a>
+
             <button
               onClick={handleDownloadClick}
               className="bg-gradient-to-r from-[#1C603B] to-[#28965B] hover:from-[#28965B] hover:to-[#1C603B] px-4 py-2 rounded-full transition-all duration-150 hover:scale-105 shadow-lg flex items-center space-x-2"
@@ -242,6 +252,22 @@ const handleCloseMenu = useCallback(() => {
       <p className="text-xs text-gray-300">Social responsibility</p>
     </div>
   </Link>
+
+  {/* Careers */}
+  <a
+    href="https://career.whcethiopia.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group flex items-center w-full px-4 py-3 rounded-xl transition-all duration-150 transform hover:scale-102 bg-white/10 hover:bg-white/20 text-white"
+  >
+    <div className="w-10 h-10 rounded-lg bg-[#28965B] flex items-center justify-center mr-4 transition-transform duration-150 group-hover:scale-110">
+      <i className="fas fa-briefcase text-white" />
+    </div>
+    <div className="flex-1">
+      <h4 className="font-semibold text-sm">Careers</h4>
+      <p className="text-xs text-gray-300">Join our team</p>
+    </div>
+  </a>
 
   {/* Download */}
   <button

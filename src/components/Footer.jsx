@@ -27,7 +27,12 @@ const Footer = () => {
     },
     { name: "Our Doctors", href: "/doctors", icon: "fas fa-user-md" },
     { name: "CSR", href: "/csr", icon: "fas fa-hands-helping" },
-    { name: "Careers", href: "/careers", icon: "fa-solid fa-briefcase " },
+    {
+      name: "Careers",
+      href: "https://career.whcethiopia.com/",
+      icon: "fa-solid fa-briefcase ",
+      external: true,
+    },
   ];
 
   const currentDate = new Date();
@@ -114,6 +119,16 @@ const Footer = () => {
                     <a
                       href="/#branches"
                       onClick={scrollToBranches}
+                      className="hover:text-tertiary transition-colors duration-300 flex items-center gap-3"
+                    >
+                      <i className={`${link.icon} text-tertiary`}></i>
+                      {link.name}
+                    </a>
+                  ) : link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="hover:text-tertiary transition-colors duration-300 flex items-center gap-3"
                     >
                       <i className={`${link.icon} text-tertiary`}></i>
